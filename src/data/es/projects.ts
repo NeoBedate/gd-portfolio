@@ -13,6 +13,7 @@
  */
 
 import type {
+  AnnotatedMap,
   Comparison,
   ProjectDetails,
   ProjectResponsibilities,
@@ -37,6 +38,8 @@ export type SectionTranslation = Partial<
         'beforeLabel' | 'afterLabel' | 'beforeAlt' | 'afterAlt' | 'caption'
       >
     >;
+    /** The text of each of the section's `maps`: one label per annotation. */
+    maps: Array<Pick<AnnotatedMap, 'alt' | 'caption'> & { labels: string[] }>;
   }
 >;
 
@@ -268,6 +271,27 @@ const projects: Record<string, ProjectTranslation> = {
           '3. HK_01, los muelles, en la tercera pasada y en la versión final, tras una pasada de arte posterior. El contenedor del centro era interesante, pero acabó dando muchos problemas de cámara.',
           '4. DT_06 en la segunda pasada y en la versión final. Su plaza redonda funcionó como un espacio abierto poco habitual para el primer combate contra el hipopótamo.',
           '5. BK_05, The Mall, en la primera pasada y en la versión final. Los personajes se leen mucho mejor en la versión final, en un nivel que se presta a lanzar objetos a los enemigos.',
+        ],
+      },
+      {
+        task: 'Mapas de niveles',
+        taskExecution: [
+          'Vistas cenitales de los niveles, renderizadas desde las escenas de Unity del juego y anotadas con las rutas de las misiones, las arenas y los coleccionables.',
+        ],
+        alts: [],
+        captions: [],
+        maps: [
+          {
+            alt: 'Vista cenital de DT_06: calles flanqueadas por edificios que se encuentran en una plaza redonda en el centro del nivel.',
+            caption:
+              'DT_06 desde arriba, renderizado desde la escena de Unity del nivel, con las rutas de sus dos primeras misiones a través de la plaza redonda.',
+            labels: [
+              'Primera misión',
+              'Segunda misión',
+              'Presentación del hipopótamo',
+              'Grafiti',
+            ],
+          },
         ],
       },
     ],

@@ -99,6 +99,30 @@ export interface ProjectResponsibilities {
   captions: string[];
   /** The same view at two stages, compared with a slider. */
   comparisons?: Comparison[];
+  /** Top-down views of levels with routes and places marked on them. */
+  maps?: AnnotatedMap[];
+}
+
+/**
+ * One mark on an annotated map. Points are fractions (0 to 1) of the
+ * image's width and height, from its top-left corner. Routes start at
+ * their first point, where the map shows the mark's number.
+ */
+export interface MapAnnotation {
+  kind: 'route' | 'alt-route' | 'arena' | 'secret' | 'camera' | 'beat';
+  points: Array<[number, number]>;
+  label: string;
+}
+
+/** A top-down view of a level, with numbered marks and a key below it. */
+export interface AnnotatedMap {
+  image: string;
+  alt: string;
+  caption: string;
+  /** Size of the image, for the frame's aspect ratio. */
+  width: number;
+  height: number;
+  annotations: MapAnnotation[];
 }
 
 /**
@@ -435,6 +459,86 @@ const data: ProjectDetails[] = [
           '3. HK_01, the docks, in pass 3 and in the final, after a later art pass. The container in the middle was interesting, but it ended up causing a lot of camera issues.',
           '4. DT_06 in pass 2 and in the final. Its round plaza worked as a rare open space for the first fight against the hippo.',
           '5. BK_05, The Mall, in pass 1 and in the final. The characters read far more clearly in the final, in a level that suits throwing objects at enemies.',
+        ],
+      },
+      {
+        task: 'Level maps',
+        taskExecution: [
+          "Top-down views of the levels, rendered from the game's Unity scenes and annotated with mission routes, arenas and collectibles.",
+        ],
+        pageSize: 1,
+        gifs: [],
+        alts: [],
+        captions: [],
+        maps: [
+          {
+            image: '/images/projects/12_tmnt/dt-06-map.webp',
+            width: 1600,
+            height: 1604,
+            alt: 'Top-down view of DT_06: streets lined with buildings meet at a round plaza in the middle of the level.',
+            caption:
+              "DT_06 from above, rendered from the level's Unity scene, with the routes of its first two missions through the round plaza.",
+            annotations: [
+              {
+                kind: 'route',
+                label: 'First mission',
+                points: [
+                  [0.527, 0.239],
+                  [0.526, 0.31],
+                  [0.535, 0.375],
+                  [0.547, 0.424],
+                  [0.532, 0.476],
+                  [0.549, 0.531],
+                  [0.564, 0.606],
+                  [0.598, 0.657],
+                  [0.635, 0.687],
+                  [0.664, 0.733],
+                  [0.689, 0.761],
+                ],
+              },
+              {
+                kind: 'alt-route',
+                label: 'Second mission',
+                points: [
+                  [0.681, 0.761],
+                  [0.657, 0.737],
+                  [0.633, 0.7],
+                  [0.606, 0.675],
+                  [0.579, 0.648],
+                  [0.559, 0.614],
+                  [0.533, 0.564],
+                  [0.503, 0.548],
+                  [0.455, 0.524],
+                  [0.407, 0.509],
+                  [0.381, 0.498],
+                  [0.333, 0.482],
+                  [0.3, 0.469],
+                ],
+              },
+              {
+                kind: 'arena',
+                label: "Hippo's introduction",
+                points: [
+                  [0.504, 0.474],
+                  [0.462, 0.505],
+                  [0.45, 0.545],
+                  [0.463, 0.585],
+                  [0.521, 0.613],
+                  [0.571, 0.604],
+                  [0.599, 0.555],
+                  [0.598, 0.513],
+                  [0.592, 0.483],
+                  [0.553, 0.467],
+                  [0.51, 0.462],
+                ],
+              },
+              {
+                kind: 'secret',
+                label: 'Graffiti',
+                points: [[0.468, 0.622]],
+              },
+            ],
+          },
         ],
       },
       // {
