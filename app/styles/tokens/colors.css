@@ -76,4 +76,19 @@
   --color-overlay-darker: rgba(14, 17, 22, 0.45);
 
   --grid-line: rgba(200, 169, 110, 0.04);
+
+  /* ===================
+     MAP OVERLAY
+     Drawn over a game render, not over the page, so the same in both
+     themes: saturated marks with a dark casing read on light and dark
+     ground alike.
+     =================== */
+  --color-map-route: #e5484d;
+  --color-map-alt-route: #ffb224;
+  --color-map-arena: #3e63dd;
+  --color-map-secret: #ab4aba;
+  --color-map-camera: #12a594;
+  --color-map-beat: #f0f0f0;
+  --color-map-casing: #0e1116;
+  --color-map-label: #ffffff;
 }

@@ -1025,3 +1025,140 @@ video.lightbox-media {
   outline: var(--rule-strong) solid var(--color-accent);
   outline-offset: 3px;
 }
+
+/* ========================================
+   ANNOTATED MAP
+   A level render with routes and areas drawn over it, a number on each
+   mark, and a numbered key below.
+   ======================================== */
+
+.annotated-map {
+  margin: 0 0 var(--spacing-6);
+}
+
+.annotated-map-frame {
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid var(--color-accent-border);
+  background: var(--color-map-casing);
+}
+
+.annotated-map-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.annotated-map-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.annotated-map-overlay polyline,
+.annotated-map-overlay polygon {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.annotated-map-casing {
+  stroke: var(--color-map-casing);
+  stroke-width: 7px;
+  stroke-opacity: 0.7;
+}
+
+.annotated-map-route {
+  stroke: var(--color-map-route);
+  stroke-width: 4px;
+}
+
+.annotated-map-alt-route {
+  stroke: var(--color-map-alt-route);
+  stroke-width: 4px;
+  stroke-dasharray: 10 7;
+}
+
+.annotated-map-overlay .annotated-map-arena {
+  fill: var(--color-map-arena);
+  fill-opacity: 0.28;
+  stroke: var(--color-map-arena);
+  stroke-width: 3px;
+}
+
+/* The number on each mark, and the same badge in the key. */
+.annotated-map-badge {
+  --badge-ring: var(--color-map-beat);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 3px solid var(--badge-ring);
+  border-radius: 50%;
+  background: var(--color-map-casing);
+  color: var(--color-map-label);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+}
+
+.annotated-map-frame .annotated-map-badge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.annotated-map-badge--route {
+  --badge-ring: var(--color-map-route);
+}
+
+.annotated-map-badge--alt-route {
+  --badge-ring: var(--color-map-alt-route);
+  border-style: dashed;
+}
+
+.annotated-map-badge--arena {
+  --badge-ring: var(--color-map-arena);
+}
+
+.annotated-map-badge--secret {
+  --badge-ring: var(--color-map-secret);
+}
+
+.annotated-map-badge--camera {
+  --badge-ring: var(--color-map-camera);
+}
+
+.annotated-map-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-3) var(--spacing-5);
+  max-width: 48rem;
+  margin: var(--spacing-3) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.annotated-map-key-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+/* On a phone the map is narrow, so the numbers shrink to keep the routes visible. */
+@media (max-width: 480px) {
+  .annotated-map-frame .annotated-map-badge {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-width: 2px;
+  }
+}

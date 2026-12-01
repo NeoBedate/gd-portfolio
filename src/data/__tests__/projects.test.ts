@@ -42,6 +42,9 @@ function mediaPaths(): string[] {
       for (const comparison of section.comparisons ?? []) {
         paths.push(comparison.before, comparison.after);
       }
+      for (const map of section.maps ?? []) {
+        paths.push(map.image);
+      }
     }
   }
   for (const company of companies) {
@@ -179,6 +182,35 @@ describe('projects data', () => {
           expect(alts.length, `${where} #${index + 1}`).toBe(pair.length);
           expect(alts.every(hasText), `${where} #${index + 1}`).toBe(true);
         });
+      }
+    }
+  });
+
+  it('gives every map mark a label and keeps its points on the image', () => {
+    for (const project of projects) {
+      for (const section of project.sections ?? []) {
+        for (const map of section.maps ?? []) {
+          const where = `${project.id}: ${map.image}`;
+          expect(map.alt.trim(), where).not.toBe('');
+          expect(map.caption.trim(), where).not.toBe('');
+          const labels = map.annotations.map((a) => a.label.trim());
+          expect(labels.every(Boolean), where).toBe(true);
+          // Labels double as React keys and key entries, so they must differ.
+          expect(new Set(labels).size, where).toBe(labels.length);
+          for (const annotation of map.annotations) {
+            const min = annotation.kind === 'arena' ? 3 : 1;
+            expect(
+              annotation.points.length,
+              annotation.label,
+            ).toBeGreaterThanOrEqual(min);
+            for (const [x, y] of annotation.points) {
+              expect(
+                x >= 0 && x <= 1 && y >= 0 && y <= 1,
+                annotation.label,
+              ).toBe(true);
+            }
+          }
+        }
       }
     }
   });

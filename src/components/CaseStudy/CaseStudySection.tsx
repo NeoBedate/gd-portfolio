@@ -1,6 +1,7 @@
 import ProjectMedia from '@/components/Projects/ProjectMedia';
 import type { ProjectResponsibilities } from '@/data/projects';
 
+import AnnotatedMap from './AnnotatedMap';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import { LightboxLink } from './Lightbox';
 import SectionGallery from './SectionGallery';
@@ -52,6 +53,9 @@ export default function CaseStudySection({
           </figure>
         )}
       </div>
+      {section.maps?.map((map) => (
+        <AnnotatedMap key={map.image} map={map} />
+      ))}
       {section.comparisons?.map((comparison) => (
         <BeforeAfterSlider key={comparison.after} comparison={comparison} />
       ))}

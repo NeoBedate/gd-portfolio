@@ -79,7 +79,7 @@ export function localizeProject(
       ...videos?.[index],
     })),
     sections: project.sections?.map((section, index) => {
-      const { comparisons, ...sectionText } = sections?.[index] ?? {};
+      const { comparisons, maps, ...sectionText } = sections?.[index] ?? {};
       return {
         ...section,
         ...sectionText,
@@ -87,6 +87,18 @@ export function localizeProject(
           ...comparison,
           ...comparisons?.[i],
         })),
+        maps: section.maps?.map((map, i) => {
+          const mapText = maps?.[i];
+          return {
+            ...map,
+            alt: mapText?.alt ?? map.alt,
+            caption: mapText?.caption ?? map.caption,
+            annotations: map.annotations.map((annotation, j) => ({
+              ...annotation,
+              label: mapText?.labels[j] ?? annotation.label,
+            })),
+          };
+        }),
       };
     }),
   };

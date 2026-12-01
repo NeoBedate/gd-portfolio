@@ -135,7 +135,10 @@ describe('case-study outline', () => {
 
     expect(list).toHaveLength(expected);
     expect(list.every((item) => item.alt.trim() !== '')).toBe(true);
-    expect(list.at(-1)?.caption).toBe(sections.at(-1)?.captions.at(-1));
+    // Maps carry their own key and stay out of the lightbox, so the last item
+    // is the last gallery's last caption.
+    const lastGallery = sections.filter((s) => s.gifs.length > 0).at(-1);
+    expect(list.at(-1)?.caption).toBe(lastGallery?.captions.at(-1));
   });
 
   it('links the table of contents to headings that exist', () => {

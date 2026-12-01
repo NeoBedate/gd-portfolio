@@ -123,6 +123,10 @@ describe('Spanish content', () => {
         expect(text?.comparisons?.length ?? 0, `${at}.comparisons`).toBe(
           section.comparisons?.length ?? 0,
         );
+        expect(
+          text?.maps?.map((map) => map.labels.length),
+          `${at}.maps`,
+        ).toEqual(section.maps?.map((map) => map.annotations.length));
       });
     }
   });

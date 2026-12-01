@@ -99,6 +99,30 @@ export interface ProjectResponsibilities {
   captions: string[];
   /** The same view at two stages, compared with a slider. */
   comparisons?: Comparison[];
+  /** Top-down views of levels with routes and places marked on them. */
+  maps?: AnnotatedMap[];
+}
+
+/**
+ * One mark on an annotated map. Points are fractions (0 to 1) of the
+ * image's width and height, from its top-left corner. Routes start at
+ * their first point, where the map shows the mark's number.
+ */
+export interface MapAnnotation {
+  kind: 'route' | 'alt-route' | 'arena' | 'secret' | 'camera' | 'beat';
+  points: Array<[number, number]>;
+  label: string;
+}
+
+/** A top-down view of a level, with numbered marks and a key below it. */
+export interface AnnotatedMap {
+  image: string;
+  alt: string;
+  caption: string;
+  /** Size of the image, for the frame's aspect ratio. */
+  width: number;
+  height: number;
+  annotations: MapAnnotation[];
 }
 
 /**
@@ -435,6 +459,232 @@ const data: ProjectDetails[] = [
           '3. HK_01, the docks, in pass 3 and in the final, after a later art pass. The container in the middle was interesting, but it ended up causing a lot of camera issues.',
           '4. DT_06 in pass 2 and in the final. Its round plaza worked as a rare open space for the first fight against the hippo.',
           '5. BK_05, The Mall, in pass 1 and in the final. The characters read far more clearly in the final, in a level that suits throwing objects at enemies.',
+        ],
+      },
+      {
+        task: 'Level maps',
+        taskExecution: [
+          "Top-down views of the levels, rendered from the game's Unity scenes and annotated with mission routes, arenas and collectibles.",
+        ],
+        pageSize: 1,
+        gifs: [],
+        alts: [],
+        captions: [],
+        maps: [
+          {
+            image: '/images/projects/12_tmnt/dt-06-map.webp',
+            width: 1600,
+            height: 1604,
+            alt: 'Top-down view of DT_06: streets lined with buildings meet at a round plaza in the middle of the level.',
+            caption:
+              "DT_06 from above, rendered from the level's Unity scene, with the routes of its first two missions through the round plaza.",
+            annotations: [
+              {
+                kind: 'route',
+                label: 'First mission',
+                points: [
+                  [0.527, 0.239],
+                  [0.526, 0.31],
+                  [0.535, 0.375],
+                  [0.547, 0.424],
+                  [0.532, 0.476],
+                  [0.549, 0.531],
+                  [0.564, 0.606],
+                  [0.598, 0.657],
+                  [0.635, 0.687],
+                  [0.664, 0.733],
+                  [0.689, 0.761],
+                ],
+              },
+              {
+                kind: 'alt-route',
+                label: 'Second mission',
+                points: [
+                  [0.681, 0.761],
+                  [0.657, 0.737],
+                  [0.633, 0.7],
+                  [0.606, 0.675],
+                  [0.579, 0.648],
+                  [0.559, 0.614],
+                  [0.533, 0.564],
+                  [0.503, 0.548],
+                  [0.455, 0.524],
+                  [0.407, 0.509],
+                  [0.381, 0.498],
+                  [0.333, 0.482],
+                  [0.3, 0.469],
+                ],
+              },
+              {
+                kind: 'arena',
+                label: "Hippo's introduction",
+                points: [
+                  [0.504, 0.474],
+                  [0.462, 0.505],
+                  [0.45, 0.545],
+                  [0.463, 0.585],
+                  [0.521, 0.613],
+                  [0.571, 0.604],
+                  [0.599, 0.555],
+                  [0.598, 0.513],
+                  [0.592, 0.483],
+                  [0.553, 0.467],
+                  [0.51, 0.462],
+                ],
+              },
+              {
+                kind: 'secret',
+                label: 'Graffiti',
+                points: [[0.468, 0.622]],
+              },
+            ],
+          },
+          {
+            image: '/images/projects/12_tmnt/hk-03-map.webp',
+            width: 1346,
+            height: 1600,
+            alt: 'Top-down view of HK_03: streets around a small garden in the middle of the block, with colourful awnings along the street that crosses it and a long diagonal structure in the bottom left.',
+            caption:
+              "HK_03 from above, rendered from the level's Unity scene, with the routes of its Arc 1 and Arc 3 main missions and a combat arena.",
+            annotations: [
+              {
+                kind: 'route',
+                label: 'Arc 1 main mission',
+                points: [
+                  [0.695, 0.231],
+                  [0.652, 0.251],
+                  [0.65, 0.289],
+                  [0.627, 0.29],
+                  [0.614, 0.326],
+                  [0.601, 0.376],
+                  [0.58, 0.398],
+                  [0.566, 0.424],
+                  [0.557, 0.485],
+                  [0.567, 0.527],
+                  [0.567, 0.565],
+                  [0.54, 0.56],
+                  [0.521, 0.542],
+                  [0.498, 0.542],
+                  [0.449, 0.55],
+                  [0.417, 0.549],
+                  [0.366, 0.538],
+                  [0.351, 0.509],
+                  [0.35, 0.461],
+                  [0.326, 0.405],
+                  [0.255, 0.403],
+                ],
+              },
+              {
+                kind: 'alt-route',
+                label: 'Arc 3 main mission',
+                points: [
+                  [0.302, 0.582],
+                  [0.341, 0.564],
+                  [0.396, 0.567],
+                  [0.429, 0.564],
+                  [0.46, 0.559],
+                  [0.512, 0.555],
+                  [0.543, 0.556],
+                  [0.582, 0.564],
+                  [0.616, 0.562],
+                  [0.644, 0.55],
+                  [0.706, 0.567],
+                  [0.777, 0.564],
+                ],
+              },
+              {
+                kind: 'arena',
+                label: 'Combat arena',
+                points: [
+                  [0.338, 0.522],
+                  [0.336, 0.586],
+                  [0.394, 0.594],
+                  [0.435, 0.587],
+                  [0.429, 0.529],
+                  [0.404, 0.51],
+                  [0.335, 0.519],
+                ],
+              },
+            ],
+          },
+          {
+            image: '/images/projects/12_tmnt/bridge-map-top.webp',
+            width: 1536,
+            height: 432,
+            alt: 'Top-down view of a stretch of BRIDGE: two carriageways with a walkway between them, a tower at each end, and wooden platforms along both sides.',
+            caption:
+              "BRIDGE's top deck, rendered from the level's Unity scene and cropped to the stretch the missions use. The Arc 2 main mission crosses it to a combat arena.",
+            annotations: [
+              {
+                kind: 'route',
+                label: 'Arc 2 main mission',
+                points: [
+                  [0.119, 0.538],
+                  [0.226, 0.53],
+                  [0.327, 0.523],
+                  [0.357, 0.519],
+                  [0.373, 0.553],
+                  [0.399, 0.519],
+                  [0.421, 0.496],
+                  [0.602, 0.504],
+                  [0.629, 0.393],
+                  [0.637, 0.248],
+                  [0.709, 0.244],
+                ],
+              },
+              {
+                kind: 'arena',
+                label: 'Combat arena',
+                points: [
+                  [0.597, 0.484],
+                  [0.594, 0.29],
+                  [0.706, 0.29],
+                  [0.703, 0.492],
+                  [0.597, 0.484],
+                ],
+              },
+            ],
+          },
+          {
+            image: '/images/projects/12_tmnt/bridge-map-under.webp',
+            width: 1536,
+            height: 432,
+            alt: 'The same stretch below the road deck: railway tracks between the girders, crossed by two walkways, with the wooden platforms along both sides.',
+            caption:
+              'The same stretch under the road deck, where the Arc 2 main mission continues, with the route of an Arc 2 optional mission and a graffiti.',
+            annotations: [
+              {
+                kind: 'route',
+                label: 'Arc 2 main mission',
+                points: [
+                  [0.714, 0.248],
+                  [0.717, 0.82],
+                  [0.874, 0.847],
+                  [0.935, 0.832],
+                ],
+              },
+              {
+                kind: 'alt-route',
+                label: 'Arc 2 optional mission',
+                points: [
+                  [0.946, 0.839],
+                  [0.834, 0.859],
+                  [0.719, 0.813],
+                  [0.714, 0.385],
+                  [0.285, 0.378],
+                  [0.282, 0.244],
+                  [0.221, 0.08],
+                  [0.103, 0.236],
+                  [0.045, 0.217],
+                ],
+              },
+              {
+                kind: 'secret',
+                label: 'Graffiti',
+                points: [[0.714, 0.862]],
+              },
+            ],
+          },
         ],
       },
       // {
