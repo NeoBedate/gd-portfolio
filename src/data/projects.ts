@@ -70,11 +70,27 @@ export interface ProjectDetails {
   trailer?: string;
   /** Videos shown in full, with sound and controls (not looping clips). */
   videos?: ProjectVideo[];
+  /** My narrated walkthrough on YouTube: the full version first, then the short one. */
+  walkthroughs?: Walkthrough[];
   sections?: ProjectResponsibilities[];
   tech?: string[];
   selected?: boolean;
   other?: boolean;
   learning?: boolean;
+}
+
+/** One version of a narrated walkthrough, hosted on YouTube. */
+export interface Walkthrough {
+  version: 'full' | 'short';
+  /** The YouTube video id, as in `https://youtu.be/<id>`. */
+  youtubeId: string;
+  /** Running time as shown, e.g. '2:26'. */
+  duration: string;
+  /**
+   * A still from the video, served from this site, so nothing loads from
+   * YouTube until the visitor presses play.
+   */
+  poster: string;
 }
 
 export interface ProjectVideo {
@@ -181,6 +197,20 @@ const data: ProjectDetails[] = [
         label: 'Steam',
         href: 'https://store.steampowered.com/app/2460130/Teenage_Mutant_Ninja_Turtles_Mutants_Unleashed/',
         kind: 'steam',
+      },
+    ],
+    walkthroughs: [
+      {
+        version: 'full',
+        youtubeId: '8d0w3CoEpj0',
+        duration: '2:25',
+        poster: '/images/projects/12_tmnt/walkthrough-full.webp',
+      },
+      {
+        version: 'short',
+        youtubeId: 'DoTWaAVGAyo',
+        duration: '0:56',
+        poster: '/images/projects/12_tmnt/walkthrough-short.webp',
       },
     ],
     publisher: 'Outright Games',

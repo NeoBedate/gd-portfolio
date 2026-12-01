@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import CaseStudyList from '@/components/CaseStudy/CaseStudyList';
 import CaseStudyRole from '@/components/CaseStudy/CaseStudyRole';
+import CaseStudyWalkthrough from '@/components/CaseStudy/CaseStudyWalkthrough';
 import ProblemCards from '@/components/CaseStudy/ProblemCards';
 import ScreenshotViewer from '@/components/CaseStudy/ScreenshotViewer';
 import SectionGallery from '@/components/CaseStudy/SectionGallery';
@@ -10,7 +11,7 @@ import CaseStudyPage, {
   caseStudyMetadata,
   caseStudyStaticParams,
 } from '@/components/Pages/CaseStudyPage';
-import type { ProjectDetails } from '@/data/projects';
+import type { ProjectDetails, Walkthrough } from '@/data/projects';
 import { caseStudyNeighbours, getCaseStudies } from '@/lib/caseStudies';
 
 const TMNT = 'tmnt-mutants-unleashed';
@@ -200,6 +201,105 @@ describe('CaseStudyPage: the template', () => {
       expect.stringContaining('store.steampowered.com'),
     );
     expect(steam).toHaveAttribute('target', '_blank');
+  });
+});
+
+describe('CaseStudyWalkthrough', () => {
+  const walkthroughs: Walkthrough[] = [
+    {
+      version: 'full',
+      youtubeId: 'fullId00000',
+      duration: '2:26',
+      poster: '/full.webp',
+    },
+    {
+      version: 'short',
+      youtubeId: 'shortId0000',
+      duration: '0:56',
+      poster: '/short.webp',
+    },
+  ];
+  const renderWalkthrough = () =>
+    render(
+      <CaseStudyWalkthrough
+        name="Game"
+        walkthroughs={walkthroughs}
+        lang="en"
+      />,
+    );
+
+  it('loads nothing from YouTube until play is pressed', () => {
+    const { container } = renderWalkthrough();
+
+    expect(container.querySelector('iframe')).toBeNull();
+    expect(container.querySelector('img')).toHaveAttribute('src', '/full.webp');
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Play the walkthrough: Full, 2:26' }),
+    );
+    const iframe = screen.getByTitle('Narrated walkthrough: Game (Full, 2:26)');
+    expect(iframe.getAttribute('src')).toBe(
+      'https://www.youtube-nocookie.com/embed/fullId00000?autoplay=1&rel=0',
+    );
+  });
+
+  it('switches versions, stopping the one that plays', () => {
+    const { container } = renderWalkthrough();
+    const full = screen.getByRole('button', { name: 'Full 2:26' });
+    const short = screen.getByRole('button', { name: 'Short 0:56' });
+    expect(full).toHaveAttribute('aria-pressed', 'true');
+    expect(short).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(screen.getByRole('button', { name: /^Play/ }));
+    fireEvent.click(short);
+
+    expect(container.querySelector('iframe')).toBeNull();
+    expect(short).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelector('img')).toHaveAttribute(
+      'src',
+      '/short.webp',
+    );
+    expect(
+      screen.getByRole('link', { name: /Watch on YouTube/ }),
+    ).toHaveAttribute('href', 'https://youtu.be/shortId0000');
+  });
+
+  it('opens on the TMNT page, linked from the top and the table of contents', () => {
+    const { container } = render(<CaseStudyPage slug={TMNT} lang="en" />);
+
+    const heading = screen.getByRole('heading', {
+      level: 2,
+      name: 'Narrated walkthrough',
+    });
+    expect(
+      screen.getByRole('link', { name: 'Narrated walkthrough 2:25' }),
+    ).toHaveAttribute('href', `#${heading.id}`);
+    const toc = screen.getByRole('navigation', { name: 'On this page' });
+    expect(within(toc).getAllByRole('link')[0]).toHaveAttribute(
+      'href',
+      `#${heading.id}`,
+    );
+    expect(container.querySelector('iframe')).toBeNull();
+  });
+
+  it('says in Spanish that the narration is in English', () => {
+    render(<CaseStudyPage slug={TMNT} lang="es" />);
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Recorrido narrado' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Narrado por mí, en inglés\./)).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Completa 2:25' }),
+    ).toBeInTheDocument();
+  });
+
+  it('is left out of pages without one', () => {
+    render(<CaseStudyPage slug={DRAGONS} lang="en" />);
+
+    expect(
+      screen.queryByRole('heading', { name: 'Narrated walkthrough' }),
+    ).toBeNull();
   });
 });
 

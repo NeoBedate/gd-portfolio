@@ -19,6 +19,9 @@ export interface TocEntry {
   label: string;
 }
 
+/** The narrated walkthrough's heading, linked from the top of the page. */
+export const WALKTHROUGH_ID = 'case-study-walkthrough';
+
 /** Every screenshot, image and clip on the page, in the order they appear. */
 export function lightboxItems(project: ProjectDetails): LightboxItem[] {
   const items: LightboxItem[] = (project.images ?? []).map((src, index) => ({
@@ -49,8 +52,9 @@ export function lightboxItems(project: ProjectDetails): LightboxItem[] {
 }
 
 /**
- * The page's sections, by the ids their headings carry (see CaseStudyList,
- * ProjectVideoPlayer, CaseStudySection and ProblemCards).
+ * The page's sections, by the ids their headings carry (see
+ * CaseStudyWalkthrough, CaseStudyList, ProjectVideoPlayer, CaseStudySection
+ * and ProblemCards).
  */
 export function tocEntries(
   project: ProjectDetails,
@@ -59,6 +63,9 @@ export function tocEntries(
   const entries: TocEntry[] = [];
   const has = (list?: unknown[]) => Boolean(list && list.length > 0);
 
+  if (has(project.walkthroughs)) {
+    entries.push({ id: WALKTHROUGH_ID, label: text.walkthrough });
+  }
   if (has(project.context)) {
     entries.push({ id: 'case-study-context', label: text.context });
   }

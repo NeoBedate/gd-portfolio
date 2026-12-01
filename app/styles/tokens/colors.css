@@ -91,4 +91,12 @@
   --color-map-beat: #f0f0f0;
   --color-map-casing: #0e1116;
   --color-map-label: #ffffff;
+
+  /* ===================
+     VIDEO OVERLAY
+     Text laid over a video still (a running time), the same in both
+     themes for the same reason as the map marks.
+     =================== */
+  --color-video-badge: rgba(14, 17, 22, 0.8);
+  --color-video-badge-text: #ffffff;
 }

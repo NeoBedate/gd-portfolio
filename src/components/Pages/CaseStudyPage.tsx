@@ -8,6 +8,7 @@ import CaseStudyPager from '@/components/CaseStudy/CaseStudyPager';
 import CaseStudyRole from '@/components/CaseStudy/CaseStudyRole';
 import CaseStudySection from '@/components/CaseStudy/CaseStudySection';
 import CaseStudyToc from '@/components/CaseStudy/CaseStudyToc';
+import CaseStudyWalkthrough from '@/components/CaseStudy/CaseStudyWalkthrough';
 import {
   lightboxItems,
   tocEntries,
@@ -148,6 +149,14 @@ export default function CaseStudyPage({
 
           {/* Short pages don't need one. */}
           {toc.length >= MIN_TOC_ENTRIES && <CaseStudyToc entries={toc} />}
+
+          {project.walkthroughs && (
+            <CaseStudyWalkthrough
+              name={name}
+              walkthroughs={project.walkthroughs}
+              lang={lang}
+            />
+          )}
 
           <CaseStudyList
             id="context"
