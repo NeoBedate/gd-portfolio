@@ -36,6 +36,9 @@ function mediaPaths(): string[] {
     for (const video of project.videos ?? []) {
       paths.push(video.src, video.poster);
     }
+    for (const walkthrough of project.walkthroughs ?? []) {
+      paths.push(walkthrough.poster);
+    }
     for (const section of project.sections ?? []) {
       if (section.taskImage) paths.push(section.taskImage);
       for (const group of section.gifs) paths.push(...group);
@@ -91,6 +94,21 @@ describe('projects data', () => {
       }
       if (project.trailer) {
         expect(project.trailer, project.id).toMatch(/^https:\/\/.+/);
+      }
+    }
+  });
+
+  it('lists each walkthrough version once, full first, as a YouTube id and a running time', () => {
+    for (const project of projects) {
+      const walkthroughs = project.walkthroughs ?? [];
+      if (walkthroughs.length === 0) continue;
+      expect(walkthroughs[0].version, project.id).toBe('full');
+      expect(new Set(walkthroughs.map((w) => w.version)).size, project.id).toBe(
+        walkthroughs.length,
+      );
+      for (const walkthrough of walkthroughs) {
+        expect(walkthrough.youtubeId, project.id).toMatch(/^[\w-]{11}$/);
+        expect(walkthrough.duration, project.id).toMatch(/^\d+:[0-5]\d$/);
       }
     }
   });

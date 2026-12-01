@@ -34,7 +34,11 @@ export default function CaseStudyRole({ project, lang }: CaseStudyRoleProps) {
           <li key={item}>{item}</li>
         ))}
       </ul>
-      <ProjectLinks links={project.links ?? []} lang={lang} />
+      <ProjectLinks
+        links={project.links ?? []}
+        lang={lang}
+        walkthrough={project.walkthroughs?.[0]}
+      />
     </div>
   );
 }

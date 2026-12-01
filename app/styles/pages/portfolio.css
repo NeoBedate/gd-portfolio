@@ -567,6 +567,93 @@
   color: var(--color-fg-light);
 }
 
+/* The narrated walkthrough: a version switch, then a still from the video
+   with a play button until YouTube's player is asked for. */
+.case-study-walkthrough-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  margin: 0 0 var(--spacing-4);
+  padding: 0;
+  border: 0;
+}
+
+.case-study-walkthrough-version {
+  height: 2.75rem;
+  padding: 0 1.25rem;
+}
+
+/* The jump to it, next to the store link: one line on a 375px phone,
+   and on narrower ones it grows to two lines instead of overflowing. */
+.case-study-walkthrough-jump {
+  height: auto;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.25rem;
+}
+
+/* "Watch on YouTube": underlined like a prose link, so it reads as one
+   before it is hovered. */
+.case-study-walkthrough .case-study-video-caption a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 2px;
+  background-image: none;
+}
+
+.case-study-walkthrough-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--color-bg-alt);
+}
+
+.case-study-walkthrough-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.case-study-walkthrough-poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-study-walkthrough-poster .game-detail-play-btn-icon {
+  position: relative;
+}
+
+.case-study-walkthrough-poster:hover .game-detail-play-btn-icon,
+.case-study-walkthrough-poster:focus-visible .game-detail-play-btn-icon {
+  transform: scale(1.2);
+}
+
+.case-study-walkthrough-poster:focus-visible {
+  outline: var(--rule-strong) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Like the running time on a video thumbnail. */
+.case-study-walkthrough-duration {
+  position: absolute;
+  right: var(--spacing-3);
+  bottom: var(--spacing-3);
+  padding: 0.1rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-video-badge-text);
+  background: var(--color-video-badge);
+}
+
 /* Previous / next case study, like the devlog's pager. */
 .case-study-footer {
   margin-top: var(--spacing-10);

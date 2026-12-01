@@ -129,6 +129,12 @@ const en = {
     previousMedia: 'Previous images',
     nextMedia: 'Next images',
     videoCredit: 'Official video. All rights belong to their owners.',
+    walkthrough: 'Narrated walkthrough',
+    walkthroughVersions: 'Version',
+    walkthroughVersion: { full: 'Full', short: 'Short' },
+    playWalkthrough: 'Play the walkthrough',
+    walkthroughNote: 'Narrated by me, in English.',
+    watchOnYouTube: 'Watch on YouTube',
   },
   archive: {
     title: 'Archive',
@@ -266,6 +272,12 @@ const es: UiStrings = {
     nextMedia: 'Imágenes siguientes',
     videoCredit:
       'Vídeo oficial. Todos los derechos pertenecen a sus propietarios.',
+    walkthrough: 'Recorrido narrado',
+    walkthroughVersions: 'Versión',
+    walkthroughVersion: { full: 'Completa', short: 'Corta' },
+    playWalkthrough: 'Ver el recorrido',
+    walkthroughNote: 'Narrado por mí, en inglés.',
+    watchOnYouTube: 'Ver en YouTube',
   },
   archive: {
     title: 'Archivo',
