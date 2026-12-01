@@ -49,6 +49,20 @@ describe('BeatChart', () => {
     );
   });
 
+  it('right-aligns a tick only when it falls at the very end', () => {
+    const { container, rerender } = render(<BeatChart chart={chart} />);
+    expect(container.querySelector('.beat-chart-tick--end')).toBeNull();
+
+    const ending = {
+      ...chart,
+      beats: [...chart.beats.slice(0, 2), { ...chart.beats[2], end: 90 }],
+    };
+    rerender(<BeatChart chart={ending} />);
+    expect(container.querySelector('.beat-chart-tick--end')?.textContent).toBe(
+      '1:30',
+    );
+  });
+
   it('formats times and places a tick every 15 seconds', () => {
     expect(clock(0)).toBe('0:00');
     expect(clock(75)).toBe('1:15');

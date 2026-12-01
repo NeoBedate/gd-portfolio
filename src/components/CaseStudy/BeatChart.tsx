@@ -81,7 +81,11 @@ export default function BeatChart({ chart }: BeatChartProps) {
           {ticksFor(total).map((tick) => (
             <span
               key={tick}
-              className="beat-chart-tick"
+              className={
+                tick === total
+                  ? 'beat-chart-tick beat-chart-tick--end'
+                  : 'beat-chart-tick'
+              }
               style={{ left: percent(tick / total) }}
             >
               {clock(tick)}

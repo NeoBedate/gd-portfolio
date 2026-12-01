@@ -1261,7 +1261,8 @@ video.lightbox-media {
   color: var(--color-fg-light);
 }
 
-.beat-chart-tick:last-child {
+/* A tick at the very end of the axis would hang past it, so it ends there instead. */
+.beat-chart-tick--end {
   transform: translateX(-100%);
 }
 
