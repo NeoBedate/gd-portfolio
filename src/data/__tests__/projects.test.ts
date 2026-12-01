@@ -215,6 +215,31 @@ describe('projects data', () => {
     }
   });
 
+  it('runs each beat chart from 0:00 without gaps, rated 1 to 5', () => {
+    for (const project of projects) {
+      for (const section of project.sections ?? []) {
+        for (const map of section.maps ?? []) {
+          const chart = map.beatChart;
+          if (!chart) continue;
+          expect(chart.title.trim(), map.image).not.toBe('');
+          expect(chart.caption.trim(), map.image).not.toBe('');
+          expect(chart.beats[0]?.start, map.image).toBe(0);
+          chart.beats.forEach((beat, i) => {
+            expect(beat.end, beat.label).toBeGreaterThan(beat.start);
+            expect(Number.isInteger(beat.intensity), beat.label).toBe(true);
+            expect(beat.intensity, beat.label).toBeGreaterThanOrEqual(1);
+            expect(beat.intensity, beat.label).toBeLessThanOrEqual(5);
+            if (i > 0) {
+              expect(beat.start, beat.label).toBe(chart.beats[i - 1].end);
+            }
+          });
+          const labels = chart.beats.map((beat) => beat.label);
+          expect(new Set(labels).size, map.image).toBe(labels.length);
+        }
+      }
+    }
+  });
+
   it('tech is a non-empty array when present', () => {
     for (const project of projects) {
       if (project.tech) {

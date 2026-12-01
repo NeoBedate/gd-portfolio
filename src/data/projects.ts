@@ -123,6 +123,23 @@ export interface AnnotatedMap {
   width: number;
   height: number;
   annotations: MapAnnotation[];
+  /** How a mission through this level paces itself, shown under the map. */
+  beatChart?: BeatChart;
+}
+
+/** One stretch of a mission, from `start` to `end` seconds, rated 1 to 5. */
+export interface Beat {
+  label: string;
+  start: number;
+  end: number;
+  intensity: number;
+}
+
+/** A mission's intensity over time, beat by beat, in order and without gaps. */
+export interface BeatChart {
+  title: string;
+  caption: string;
+  beats: Beat[];
 }
 
 /**
@@ -538,6 +555,33 @@ const data: ProjectDetails[] = [
                 points: [[0.468, 0.622]],
               },
             ],
+            beatChart: {
+              title: 'DT_06, first mission: intensity beat by beat',
+              caption:
+                'Timings come from a capture of a development build, so they differ from the released game: times always vary between development builds and the final implementation. Intensity is my rating, from 1 to 5.',
+              beats: [
+                {
+                  label: 'Street run toward the plaza',
+                  start: 0,
+                  end: 12,
+                  intensity: 1,
+                },
+                {
+                  label: "El Hippo's entrance",
+                  start: 12,
+                  end: 27,
+                  intensity: 4,
+                },
+                {
+                  label: 'Fight on the round plaza',
+                  start: 27,
+                  end: 54,
+                  intensity: 5,
+                },
+                { label: 'Finisher', start: 54, end: 57, intensity: 4 },
+                { label: 'Aftermath', start: 57, end: 90, intensity: 2 },
+              ],
+            },
           },
           {
             image: '/images/projects/12_tmnt/hk-03-map.webp',

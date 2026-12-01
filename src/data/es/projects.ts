@@ -14,6 +14,7 @@
 
 import type {
   AnnotatedMap,
+  BeatChart,
   Comparison,
   ProjectDetails,
   ProjectResponsibilities,
@@ -39,7 +40,13 @@ export type SectionTranslation = Partial<
       >
     >;
     /** The text of each of the section's `maps`: one label per annotation. */
-    maps: Array<Pick<AnnotatedMap, 'alt' | 'caption'> & { labels: string[] }>;
+    maps: Array<
+      Pick<AnnotatedMap, 'alt' | 'caption'> & {
+        labels: string[];
+        /** The map's beat chart: its title, caption and one label per beat. */
+        beatChart?: Pick<BeatChart, 'title' | 'caption'> & { labels: string[] };
+      }
+    >;
   }
 >;
 
@@ -291,6 +298,18 @@ const projects: Record<string, ProjectTranslation> = {
               'Presentación del hipopótamo',
               'Grafiti',
             ],
+            beatChart: {
+              title: 'DT_06, primera misión: intensidad momento a momento',
+              caption:
+                'Los tiempos proceden de una captura de una build de desarrollo, así que difieren del juego publicado: los tiempos siempre varían entre las builds de desarrollo y la implementación final. La intensidad es mi valoración, de 1 a 5.',
+              labels: [
+                'Carrera por la calle hacia la plaza',
+                'Entrada de El Hippo',
+                'Combate en la plaza redonda',
+                'Golpe final',
+                'Desenlace',
+              ],
+            },
           },
           {
             alt: 'Vista cenital de HK_03: calles alrededor de un pequeño jardín en el centro de la manzana, con toldos de colores a lo largo de la calle que la cruza y una larga estructura en diagonal abajo a la izquierda.',
