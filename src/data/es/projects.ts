@@ -320,22 +320,53 @@ const projects: Record<string, ProjectTranslation> = {
               'Misión principal del arco 3',
               'Arena de combate',
             ],
+            beatChart: {
+              title:
+                'HK_03, misión principal del arco 1: intensidad momento a momento',
+              caption:
+                'Los tiempos proceden de una captura de una build de desarrollo, así que difieren del juego publicado: los tiempos siempre varían entre las builds de desarrollo y la implementación final. La intensidad es mi valoración, de 1 a 5.',
+              labels: [
+                'Llegada a las calles',
+                'Primera escaramuza',
+                'Carrera por la calle',
+                'Segunda escaramuza',
+                'A través del mercado',
+                'Combate en la arena de la calle principal',
+                'Golpe final',
+                'Desenlace',
+              ],
+            },
           },
           {
             alt: 'Vista cenital de un tramo de BRIDGE: dos calzadas con una pasarela entre ellas, una torre en cada extremo y plataformas de madera a ambos lados.',
             caption:
-              'La plataforma superior de BRIDGE, renderizada desde la escena de Unity del nivel y recortada al tramo que usan las misiones. La misión principal del arco 2 la cruza hasta una arena de combate.',
-            labels: ['Misión principal del arco 2', 'Arena de combate'],
+              'La plataforma superior de BRIDGE, renderizada desde la escena de Unity del nivel y recortada al tramo que usan las misiones. La misión principal del arco 1 la cruza hasta una arena de combate.',
+            labels: ['Misión principal del arco 1', 'Arena de combate'],
           },
           {
             alt: 'El mismo tramo bajo la calzada: vías de tren entre las vigas, cruzadas por dos pasarelas, con las plataformas de madera a ambos lados.',
             caption:
-              'El mismo tramo bajo la calzada, donde continúa la misión principal del arco 2, con la ruta de una misión opcional del arco 2 y un grafiti.',
+              'El mismo tramo bajo la calzada, donde continúa la misión principal del arco 1, con la ruta de una misión opcional del arco 2 y un grafiti.',
             labels: [
-              'Misión principal del arco 2',
+              'Misión principal del arco 1',
               'Misión opcional del arco 2',
               'Grafiti',
             ],
+            beatChart: {
+              title:
+                'BRIDGE, misión principal del arco 1: intensidad momento a momento',
+              caption:
+                'Los tiempos proceden de una captura de una build de desarrollo, así que difieren del juego publicado: los tiempos siempre varían entre las builds de desarrollo y la implementación final. La intensidad es mi valoración, de 1 a 5.',
+              labels: [
+                'Subida al puente',
+                'Escaramuza en la pasarela',
+                'Hacia la calzada',
+                'Combate entre los taxis',
+                'Bajo la calzada',
+                'Combate bajo la calzada',
+                'Pasarelas sobre el agua',
+              ],
+            },
           },
         ],
       },

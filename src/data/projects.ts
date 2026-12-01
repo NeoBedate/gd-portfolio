@@ -650,6 +650,36 @@ const data: ProjectDetails[] = [
                 ],
               },
             ],
+            beatChart: {
+              title: 'HK_03, Arc 1 main mission: intensity beat by beat',
+              caption:
+                'Timings come from a capture of a development build, so they differ from the released game: times always vary between development builds and the final implementation. Intensity is my rating, from 1 to 5.',
+              beats: [
+                {
+                  label: 'Arrival in the streets',
+                  start: 0,
+                  end: 12,
+                  intensity: 1,
+                },
+                { label: 'First skirmish', start: 12, end: 27, intensity: 3 },
+                { label: 'Street run', start: 27, end: 33, intensity: 2 },
+                { label: 'Second skirmish', start: 33, end: 42, intensity: 2 },
+                {
+                  label: 'Through the market',
+                  start: 42,
+                  end: 54,
+                  intensity: 3,
+                },
+                {
+                  label: 'Arena fight on the main street',
+                  start: 54,
+                  end: 99,
+                  intensity: 5,
+                },
+                { label: 'Finisher', start: 99, end: 102, intensity: 4 },
+                { label: 'Aftermath', start: 102, end: 129, intensity: 2 },
+              ],
+            },
           },
           {
             image: '/images/projects/12_tmnt/bridge-map-top.webp',
@@ -657,11 +687,11 @@ const data: ProjectDetails[] = [
             height: 432,
             alt: 'Top-down view of a stretch of BRIDGE: two carriageways with a walkway between them, a tower at each end, and wooden platforms along both sides.',
             caption:
-              "BRIDGE's top deck, rendered from the level's Unity scene and cropped to the stretch the missions use. The Arc 2 main mission crosses it to a combat arena.",
+              "BRIDGE's top deck, rendered from the level's Unity scene and cropped to the stretch the missions use. The Arc 1 main mission crosses it to a combat arena.",
             annotations: [
               {
                 kind: 'route',
-                label: 'Arc 2 main mission',
+                label: 'Arc 1 main mission',
                 points: [
                   [0.119, 0.538],
                   [0.226, 0.53],
@@ -695,11 +725,11 @@ const data: ProjectDetails[] = [
             height: 432,
             alt: 'The same stretch below the road deck: railway tracks between the girders, crossed by two walkways, with the wooden platforms along both sides.',
             caption:
-              'The same stretch under the road deck, where the Arc 2 main mission continues, with the route of an Arc 2 optional mission and a graffiti.',
+              'The same stretch under the road deck, where the Arc 1 main mission continues, with the route of an Arc 2 optional mission and a graffiti.',
             annotations: [
               {
                 kind: 'route',
-                label: 'Arc 2 main mission',
+                label: 'Arc 1 main mission',
                 points: [
                   [0.714, 0.248],
                   [0.717, 0.82],
@@ -728,6 +758,50 @@ const data: ProjectDetails[] = [
                 points: [[0.714, 0.862]],
               },
             ],
+            beatChart: {
+              title: 'BRIDGE, Arc 1 main mission: intensity beat by beat',
+              caption:
+                'Timings come from a capture of a development build, so they differ from the released game: times always vary between development builds and the final implementation. Intensity is my rating, from 1 to 5.',
+              beats: [
+                { label: 'Onto the bridge', start: 0, end: 15, intensity: 1 },
+                {
+                  label: 'Skirmish on the walkway',
+                  start: 15,
+                  end: 27,
+                  intensity: 3,
+                },
+                {
+                  label: 'Across to the road',
+                  start: 27,
+                  end: 36,
+                  intensity: 4,
+                },
+                {
+                  label: 'Fight among the taxis',
+                  start: 36,
+                  end: 60,
+                  intensity: 5,
+                },
+                {
+                  label: 'Down under the deck',
+                  start: 60,
+                  end: 69,
+                  intensity: 3,
+                },
+                {
+                  label: 'Fight under the deck',
+                  start: 69,
+                  end: 81,
+                  intensity: 5,
+                },
+                {
+                  label: 'Walkways over the water',
+                  start: 81,
+                  end: 105,
+                  intensity: 2,
+                },
+              ],
+            },
           },
         ],
       },
