@@ -97,6 +97,15 @@ export function localizeProject(
               ...annotation,
               label: mapText?.labels[j] ?? annotation.label,
             })),
+            beatChart: map.beatChart && {
+              ...map.beatChart,
+              title: mapText?.beatChart?.title ?? map.beatChart.title,
+              caption: mapText?.beatChart?.caption ?? map.beatChart.caption,
+              beats: map.beatChart.beats.map((beat, j) => ({
+                ...beat,
+                label: mapText?.beatChart?.labels[j] ?? beat.label,
+              })),
+            },
           };
         }),
       };

@@ -1162,3 +1162,140 @@ video.lightbox-media {
     border-width: 2px;
   }
 }
+
+/* ========================================
+   BEAT CHART
+   A mission's intensity over time: one bar per beat, as wide as it lasts
+   and as tall as its rating, with a numbered list below.
+   ======================================== */
+
+.beat-chart {
+  max-width: 48rem;
+  margin: 0 auto var(--spacing-8);
+}
+
+.beat-chart-title {
+  margin: 0 0 var(--spacing-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-fg-light);
+}
+
+.beat-chart-frame {
+  position: relative;
+  padding: var(--spacing-5) 0 0 var(--spacing-6);
+}
+
+.beat-chart-axis-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-fg-light);
+}
+
+.beat-chart-plot {
+  position: relative;
+  height: 10rem;
+  border-bottom: var(--rule) solid var(--color-fg-light);
+}
+
+/* Recessive guides for the five levels. */
+.beat-chart-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: var(--rule) solid var(--color-border);
+}
+
+.beat-chart-level {
+  position: absolute;
+  right: 100%;
+  margin-right: var(--spacing-3);
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-fg-light);
+}
+
+.beat-chart-bar {
+  position: absolute;
+  bottom: 0;
+  box-sizing: border-box;
+  /* The page colour between neighbours keeps beats apart. */
+  border-left: 1px solid var(--color-bg-alt);
+  border-right: 1px solid var(--color-bg-alt);
+  border-radius: 4px 4px 0 0;
+  background: var(--color-accent-fill);
+  transition: background-color 0.15s ease;
+}
+
+.beat-chart-bar:hover {
+  background: var(--color-accent-fill-hover);
+}
+
+.beat-chart-number {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -0.25rem);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-fg);
+}
+
+.beat-chart-ticks {
+  position: relative;
+  height: 1.5rem;
+}
+
+.beat-chart-tick {
+  position: absolute;
+  top: var(--spacing-3);
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-fg-light);
+}
+
+.beat-chart-tick:last-child {
+  transform: translateX(-100%);
+}
+
+.beat-chart-list {
+  display: grid;
+  gap: var(--spacing-3);
+  margin: var(--spacing-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beat-chart-list-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-3);
+}
+
+.beat-chart-list-number {
+  flex: none;
+  min-width: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-fg-light);
+}
+
+.beat-chart-list-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-fg-light);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat-chart-bar {
+    transition: none;
+  }
+}

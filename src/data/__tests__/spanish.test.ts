@@ -127,6 +127,10 @@ describe('Spanish content', () => {
           text?.maps?.map((map) => map.labels.length),
           `${at}.maps`,
         ).toEqual(section.maps?.map((map) => map.annotations.length));
+        expect(
+          text?.maps?.map((map) => map.beatChart?.labels.length ?? 0),
+          `${at}.maps beat charts`,
+        ).toEqual(section.maps?.map((map) => map.beatChart?.beats.length ?? 0));
       });
     }
   });

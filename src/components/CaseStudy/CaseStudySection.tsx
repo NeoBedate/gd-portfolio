@@ -1,7 +1,10 @@
+import { Fragment } from 'react';
+
 import ProjectMedia from '@/components/Projects/ProjectMedia';
 import type { ProjectResponsibilities } from '@/data/projects';
 
 import AnnotatedMap from './AnnotatedMap';
+import BeatChart from './BeatChart';
 import BeforeAfterSlider from './BeforeAfterSlider';
 import { LightboxLink } from './Lightbox';
 import SectionGallery from './SectionGallery';
@@ -54,7 +57,10 @@ export default function CaseStudySection({
         )}
       </div>
       {section.maps?.map((map) => (
-        <AnnotatedMap key={map.image} map={map} />
+        <Fragment key={map.image}>
+          <AnnotatedMap map={map} />
+          {map.beatChart && <BeatChart chart={map.beatChart} />}
+        </Fragment>
       ))}
       {section.comparisons?.map((comparison) => (
         <BeforeAfterSlider key={comparison.after} comparison={comparison} />
