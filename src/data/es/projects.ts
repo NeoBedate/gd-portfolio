@@ -292,6 +292,32 @@ const projects: Record<string, ProjectTranslation> = {
               'Grafiti',
             ],
           },
+          {
+            alt: 'Vista cenital de HK_03: calles alrededor de un pequeño jardín en el centro de la manzana, con toldos de colores a lo largo de la calle que la cruza y una larga estructura en diagonal abajo a la izquierda.',
+            caption:
+              'HK_03 desde arriba, renderizado desde la escena de Unity del nivel, con las rutas de las misiones principales de los arcos 1 y 3 y una arena de combate.',
+            labels: [
+              'Misión principal del arco 1',
+              'Misión principal del arco 3',
+              'Arena de combate',
+            ],
+          },
+          {
+            alt: 'Vista cenital de un tramo de BRIDGE: dos calzadas con una pasarela entre ellas, una torre en cada extremo y plataformas de madera a ambos lados.',
+            caption:
+              'La plataforma superior de BRIDGE, renderizada desde la escena de Unity del nivel y recortada al tramo que usan las misiones. La misión principal del arco 2 la cruza hasta una arena de combate.',
+            labels: ['Misión principal del arco 2', 'Arena de combate'],
+          },
+          {
+            alt: 'El mismo tramo bajo la calzada: vías de tren entre las vigas, cruzadas por dos pasarelas, con las plataformas de madera a ambos lados.',
+            caption:
+              'El mismo tramo bajo la calzada, donde continúa la misión principal del arco 2, con la ruta de una misión opcional del arco 2 y un grafiti.',
+            labels: [
+              'Misión principal del arco 2',
+              'Misión opcional del arco 2',
+              'Grafiti',
+            ],
+          },
         ],
       },
     ],
