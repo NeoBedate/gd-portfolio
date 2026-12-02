@@ -19,6 +19,7 @@ import ProjectVideoPlayer from '@/components/CaseStudy/ProjectVideoPlayer';
 import ScreenshotViewer from '@/components/CaseStudy/ScreenshotViewer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import Testimonial from '@/components/Testimonial/Testimonial';
 import { t } from '@/data/i18n/ui';
 import { localizeProject } from '@/data/localized';
 import type { ProjectDetails } from '@/data/projects';
@@ -202,6 +203,13 @@ export default function CaseStudyPage({
           ))}
 
           <ProblemCards cards={project.problems} lang={lang} />
+          {project.quote && (
+            <Testimonial
+              testimonial={project.quote}
+              lang={lang}
+              className="case-study-quote"
+            />
+          )}
           <CaseStudyList
             id="results"
             title={text.portfolio.results}

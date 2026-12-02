@@ -1,3 +1,5 @@
+import { type Testimonial, tmntTestimonial } from './testimonials';
+
 export type ProjectLinkKind =
   | 'steam'
   | 'itch'
@@ -63,7 +65,8 @@ export interface ProjectDetails {
   position: string;
   summary?: string;
   highlights: string[];
-  quote?: string;
+  /** A colleague's words about my work on this game, shown before the results. */
+  quote?: Testimonial;
   images?: string[];
   /** Alt text for each of `images`, in the same order. */
   imageAlts?: string[];
@@ -329,6 +332,7 @@ const data: ProjectDetails[] = [
     engine: 'Unity',
     team: '31 people',
     roleDetail: 'Level design team of 4, including me',
+    quote: tmntTestimonial,
     ownership: [
       '12 of the 40 levels end-to-end, and direct supervision of the other 28.',
       "The level design team's guidelines, processes and deadlines.",

@@ -1,0 +1,75 @@
+/* ========================================
+   TESTIMONIAL — a colleague's words, who said them, and a link to the rest
+   On the home page and in case studies.
+   ======================================== */
+
+.testimonial {
+  max-width: 44rem;
+  margin: 0;
+}
+
+/* Two classes, to win over the dark theme's grey `blockquote` border. */
+.testimonial .testimonial-quote {
+  margin: 0;
+  padding: 0 0 0 1rem;
+  border-left: var(--rule-strong) solid var(--color-accent);
+}
+
+.testimonial-quote p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-fg-bold);
+}
+
+/* Curly quotes around the words, in the colour of the rule. */
+.testimonial-quote p::before {
+  content: '“';
+  color: var(--color-accent);
+}
+
+.testimonial-quote p::after {
+  content: '”';
+  color: var(--color-accent);
+}
+
+.testimonial-credit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1rem;
+  padding-left: calc(1rem + var(--rule-strong));
+}
+
+.testimonial-author {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-fg-bold);
+}
+
+.testimonial-role {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-fg-light);
+}
+
+/* A persistent underline, like links in prose, so it reads as a link. */
+.testimonial-source {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+  background-image: linear-gradient(
+    transparent calc(100% - 1.5px),
+    var(--color-accent-underline) 1.5px
+  );
+  background-size: 100% 100%;
+}
+
+.testimonial-source:hover {
+  background-image: linear-gradient(transparent calc(100% - 1.5px), var(--color-accent) 1.5px);
+}
+
+/* In a case study, between the problem cards and the results. */
+.case-study-quote {
+  margin-block: var(--spacing-8);
+}

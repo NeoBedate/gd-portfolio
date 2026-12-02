@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import FeaturedGames from '@/components/Home/FeaturedGames';
 import NumbersStrip from '@/components/Home/NumbersStrip';
+import Testimonials from '@/components/Home/Testimonials';
 import WhatIBring from '@/components/Home/WhatIBring';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
@@ -62,6 +63,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <FeaturedGames lang={lang} />
       <NumbersStrip lang={lang} />
       <WhatIBring lang={lang} />
+      <Testimonials lang={lang} />
     </PageWrapper>
   );
 }

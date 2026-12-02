@@ -54,6 +54,12 @@ const en = {
     allProjects: 'All projects',
     byTheNumbers: 'By the numbers',
     whatIBring: 'What I bring',
+    testimonials: 'What colleagues say',
+  },
+  testimonial: {
+    /** "Level Designer at AHEARTFULOFGAMES" */
+    at: 'at',
+    readFull: 'Read the full recommendation on LinkedIn',
   },
   footer: {
     source: 'Source',
@@ -200,6 +206,11 @@ const es: UiStrings = {
     allProjects: 'Todos los proyectos',
     byTheNumbers: 'En cifras',
     whatIBring: 'Qué aporto',
+    testimonials: 'Lo que dicen mis compañeros',
+  },
+  testimonial: {
+    at: 'en',
+    readFull: 'Leer la recomendación completa en LinkedIn',
   },
   footer: {
     source: 'Código fuente',
