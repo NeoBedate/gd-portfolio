@@ -117,6 +117,50 @@ export interface ProjectResponsibilities {
   comparisons?: Comparison[];
   /** Top-down views of levels with routes and places marked on them. */
   maps?: AnnotatedMap[];
+  /** The hard numbers the section's levels were built to. */
+  metrics?: MetricsSheet;
+}
+
+/**
+ * The rules a game's levels were built to, from its level design guide:
+ * a side view of the traversal limits on the tile grid, then every rule,
+ * in groups. The drawing shows nothing the rules don't say, so screen
+ * readers and print get the rules alone.
+ */
+export interface MetricsSheet {
+  title: string;
+  /** Where the rules come from. */
+  intro: string;
+  /** What the drawing shows and the size of its grid, e.g. 'Side view. One square is 1 tile.' */
+  scale: string;
+  /** Gaps between platforms at the same height, left to right. */
+  gaps: TraversalMark[];
+  /** Height changes from one platform to the next, left to right. */
+  heights: TraversalMark[];
+  groups: MetricGroup[];
+}
+
+/** One gap or height change in the drawing, and whether a player may cross it. */
+export interface TraversalMark {
+  /** In tiles: a gap's width, or a change of height (negative for a drop). */
+  tiles: number;
+  /** 'yes': cross it as it is. 'marked': only where something bridges it. 'no': never. */
+  verdict: 'yes' | 'marked' | 'no';
+  /** The size as shown under the drawing, e.g. '0–2 tiles'. */
+  value: string;
+  /** What the size means for the player, e.g. 'Fly across'. */
+  label: string;
+}
+
+export interface MetricGroup {
+  title: string;
+  rules: MetricRule[];
+}
+
+/** One rule: the number or limit first, then what it means. */
+export interface MetricRule {
+  metric: string;
+  rule: string;
 }
 
 /**
@@ -1055,6 +1099,111 @@ const data: ProjectDetails[] = [
           '1. We pulled back on the camera every time we could in order to make the levels feel bigger and richer.',
           '2. Traversal puzzles imply tracking blocks and the crystals involved in activating/unlocking them.',
         ],
+        metrics: {
+          title: 'Level design metrics',
+          intro:
+            'From the level design guide we wrote as a team, for every level in the game.',
+          scale: 'Side view. One square is 1 tile.',
+          gaps: [
+            {
+              tiles: 2,
+              verdict: 'yes',
+              value: '0–2 tiles',
+              label: 'Fly across',
+            },
+            { tiles: 3, verdict: 'no', value: '3 tiles', label: 'Never' },
+            {
+              tiles: 4,
+              verdict: 'marked',
+              value: '4+ tiles',
+              label: 'Only over roots',
+            },
+          ],
+          heights: [
+            { tiles: 1, verdict: 'yes', value: '1 tile up', label: 'Fly up' },
+            {
+              tiles: 2,
+              verdict: 'no',
+              value: '2 tiles up',
+              label: 'Out of reach',
+            },
+            {
+              tiles: -3,
+              verdict: 'yes',
+              value: '2+ tiles down',
+              label: 'One way only',
+            },
+          ],
+          groups: [
+            {
+              title: 'Traversal',
+              rules: [
+                {
+                  metric: '1 tile = 1 m',
+                  rule: 'The grid every level is built on. A tile is also one Unity unit.',
+                },
+                {
+                  metric: '0–2 tiles',
+                  rule: 'Any dragon flies across a gap this wide, in half-tile steps. It needs no marking, but it must read clearly from the camera at that spot.',
+                },
+                {
+                  metric: 'Never 3 tiles',
+                  rule: 'Gaps are 2 tiles or less, or 4 or more, so a player never wonders whether one can be crossed.',
+                },
+                {
+                  metric: '4+ tiles',
+                  rule: 'A gap this wide can be crossed only where roots, or another visual cue, bridge it.',
+                },
+                {
+                  metric: '1 tile up',
+                  rule: 'The highest any dragon climbs, whatever the gap. 2 tiles up is out of reach on purpose.',
+                },
+                {
+                  metric: '2+ tiles down',
+                  rule: 'Drops this big work only one way: down.',
+                },
+              ],
+            },
+            {
+              title: 'Level structure',
+              rules: [
+                {
+                  metric: '3 areas per level',
+                  rule: 'Each with one clear theme, like "fly between islands" or "reach the top of the mountain", and at least 3 steps of rising difficulty.',
+                },
+                {
+                  metric: 'Fixed camera',
+                  rule: "Within an area the camera doesn't turn: each area is a diorama with one clear viewing position.",
+                },
+                {
+                  metric: '10–20 s',
+                  rule: 'The transition zones between areas: easy movement, and the only place the camera turns.',
+                },
+                {
+                  metric: 'Side paths',
+                  rule: 'Paths that need an upgrade split off at the end of an area. Hidden optional paths sit in the transition zones.',
+                },
+                {
+                  metric: '1–2 waves per arena',
+                  rule: 'Fights stay bite-sized. A combat area pairs a small arena that introduces an enemy with a bigger two-wave one, 3 waves in all, and each arena has its own twist: snow, strong winds, columns that block projectiles.',
+                },
+              ],
+            },
+            {
+              title: 'Cameras',
+              rules: [
+                {
+                  metric: 'At least 45°',
+                  rule: 'Cameras never tilt flatter: the game has no horizons, and flatter shots cost too much performance.',
+                },
+                {
+                  metric: 'Play it backwards',
+                  rule: 'Each new camera position gets a copy of the previous one placed just before it, and every level is played backwards to check its cameras.',
+                },
+              ],
+            },
+          ],
+        },
       },
     ],
     trailer: 'https://www.youtube.com/embed/BQY01xBqb1o?si=Ok8Fn9os5_xFJmMj',

@@ -99,4 +99,15 @@
      =================== */
   --color-video-badge: rgba(14, 17, 22, 0.8);
   --color-video-badge-text: #ffffff;
+
+  /* ===================
+     METRICS DRAWING
+     Side views of a level's traversal rules, drawn on the page: ground in
+     the ink, jumps in the accent, and two colours of their own for a
+     banned gap and the roots that bridge a wide one. Both hold 3:1 or
+     more against the page in either theme.
+     =================== */
+  --color-metric-ground: color-mix(in srgb, var(--color-fg) 12%, transparent);
+  --color-metric-no: #c4323a;
+  --color-metric-roots: #8a5a2b;
 }

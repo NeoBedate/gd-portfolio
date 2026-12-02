@@ -79,10 +79,26 @@ export function localizeProject(
       ...videos?.[index],
     })),
     sections: project.sections?.map((section, index) => {
-      const { comparisons, maps, ...sectionText } = sections?.[index] ?? {};
+      const { comparisons, maps, metrics, ...sectionText } =
+        sections?.[index] ?? {};
       return {
         ...section,
         ...sectionText,
+        metrics: section.metrics && {
+          ...section.metrics,
+          title: metrics?.title ?? section.metrics.title,
+          intro: metrics?.intro ?? section.metrics.intro,
+          scale: metrics?.scale ?? section.metrics.scale,
+          gaps: section.metrics.gaps.map((gap, i) => ({
+            ...gap,
+            ...metrics?.gaps[i],
+          })),
+          heights: section.metrics.heights.map((height, i) => ({
+            ...height,
+            ...metrics?.heights[i],
+          })),
+          groups: metrics?.groups ?? section.metrics.groups,
+        },
         comparisons: section.comparisons?.map((comparison, i) => ({
           ...comparison,
           ...comparisons?.[i],

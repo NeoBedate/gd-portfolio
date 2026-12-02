@@ -62,6 +62,10 @@
   --color-surface-hover: rgba(255, 255, 255, 0.07);
   --color-fg-muted: rgba(255, 255, 255, 0.5);
 
+  /* Metrics drawing: the banned-gap red and the roots, lifted for ink. */
+  --color-metric-no: #f2686e;
+  --color-metric-roots: #c4955f;
+
   /* Shadows */
 }
 

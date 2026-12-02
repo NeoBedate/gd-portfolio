@@ -1387,3 +1387,203 @@ video.lightbox-media {
     transition: none;
   }
 }
+
+/* ========================================
+   METRICS SHEET
+   A level design guide's hard numbers: side views of the traversal limits
+   on the tile grid, then every rule, number first, like a datasheet.
+   ======================================== */
+
+.metrics-sheet {
+  max-width: 48rem;
+  margin: 0 auto var(--spacing-8);
+  padding: var(--spacing-5) 0 0;
+  border-top: var(--rule) solid var(--color-border);
+}
+
+.metrics-sheet-title,
+.metrics-group-title,
+.metrics-drawing-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-fg-light);
+}
+
+.metrics-sheet-title {
+  color: var(--color-accent);
+}
+
+.metrics-sheet-intro {
+  margin: 0.5rem 0 var(--spacing-6);
+  color: var(--color-fg-light);
+}
+
+/* Side by side at one scale on wide screens (each grows by its width in
+   tiles), stacked on narrow ones. */
+.metrics-drawings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6) var(--spacing-8);
+}
+
+.metrics-drawing {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 52rem) {
+  .metrics-drawing {
+    flex-basis: 0;
+  }
+}
+
+.metrics-drawing-title {
+  margin-bottom: 0.5rem;
+}
+
+.metrics-drawing-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.metrics-drawing-svg path,
+.metrics-drawing-svg rect {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.metrics-drawing-svg .metrics-grid {
+  stroke: var(--color-border);
+  stroke-width: 1px;
+}
+
+.metrics-drawing-svg .metrics-platform {
+  fill: var(--color-metric-ground);
+  stroke: var(--color-fg-light);
+  stroke-width: 1.5px;
+}
+
+.metrics-drawing-svg .metrics-jump {
+  stroke: var(--color-accent);
+  stroke-width: 2px;
+}
+
+.metrics-drawing-svg .metrics-jump--short,
+.metrics-drawing-svg .metrics-cross {
+  stroke: var(--color-metric-no);
+  stroke-width: 2px;
+}
+
+.metrics-drawing-svg .metrics-cross {
+  stroke-width: 2.5px;
+}
+
+.metrics-drawing-svg .metrics-span-no {
+  stroke: var(--color-metric-no);
+  stroke-width: 2px;
+  stroke-dasharray: 4 4;
+}
+
+.metrics-drawing-svg .metrics-roots {
+  stroke: var(--color-metric-roots);
+  stroke-width: 2.5px;
+}
+
+/* One column per gap, from the middle of one platform to the middle of the
+   next, so each label sits under its gap and wraps before it meets the next. */
+.metrics-drawing-labels {
+  display: grid;
+  margin-top: 0.5rem;
+}
+
+.metrics-drawing-label:first-child {
+  grid-column-start: 2;
+}
+
+.metrics-drawing-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0.25rem;
+  text-align: center;
+  font-size: var(--text-2xs);
+  line-height: 1.35;
+}
+
+.metrics-drawing-value {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg);
+}
+
+.metrics-drawing-verdict {
+  color: var(--color-fg-light);
+}
+
+.metrics-sign {
+  font-weight: var(--font-weight-semibold);
+}
+
+.metrics-sign--yes {
+  color: var(--color-accent);
+}
+
+.metrics-sign--no {
+  color: var(--color-metric-no);
+}
+
+.metrics-sign--marked {
+  color: var(--color-metric-roots);
+}
+
+.metrics-drawings-scale {
+  flex-basis: 100%;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-fg-light);
+}
+
+.metrics-groups {
+  display: grid;
+  gap: var(--spacing-6);
+  margin-top: var(--spacing-8);
+}
+
+.metrics-rules {
+  margin: 0.5rem 0 0;
+}
+
+/* The number in a column of its own, then what it means. */
+.metrics-rule {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.25rem var(--spacing-5);
+  padding: var(--spacing-3) 0;
+  border-top: var(--rule) solid var(--color-border);
+}
+
+.metrics-rule-metric {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-fg-bold);
+}
+
+.metrics-rule-text {
+  margin: 0;
+  color: var(--color-fg);
+}
+
+@media (max-width: 36rem) {
+  .metrics-rule {
+    grid-template-columns: 1fr;
+  }
+}
