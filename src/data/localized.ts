@@ -79,11 +79,23 @@ export function localizeProject(
       ...videos?.[index],
     })),
     sections: project.sections?.map((section, index) => {
-      const { comparisons, maps, metrics, ...sectionText } =
+      const { comparisons, maps, metrics, pipeline, ...sectionText } =
         sections?.[index] ?? {};
       return {
         ...section,
         ...sectionText,
+        // The text comes from Spanish; the days and owners stay English.
+        pipeline: section.pipeline && {
+          ...section.pipeline,
+          title: pipeline?.title ?? section.pipeline.title,
+          intro: pipeline?.intro ?? section.pipeline.intro,
+          owners: pipeline?.owners ?? section.pipeline.owners,
+          total: pipeline?.total ?? section.pipeline.total,
+          tasks: section.pipeline.tasks.map((task, i) => ({
+            ...task,
+            ...pipeline?.tasks[i],
+          })),
+        },
         metrics: section.metrics && {
           ...section.metrics,
           title: metrics?.title ?? section.metrics.title,

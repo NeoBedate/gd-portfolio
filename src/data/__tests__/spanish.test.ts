@@ -137,6 +137,9 @@ describe('Spanish content', () => {
         expect(Boolean(text?.cameraDiagrams), `${at}.cameraDiagrams`).toBe(
           Boolean(section.cameraDiagrams),
         );
+        expect(text?.pipeline?.tasks.length ?? 0, `${at}.pipeline`).toBe(
+          section.pipeline?.tasks.length ?? 0,
+        );
         if (section.metrics) {
           const sheet = text?.metrics;
           expect(sheet?.gaps, `${at}.metrics.gaps`).toHaveLength(

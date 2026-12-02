@@ -17,6 +17,8 @@ import type {
   BeatChart,
   Comparison,
   MetricsSheet,
+  PipelineChart,
+  PipelineTask,
   ProjectDetails,
   ProjectResponsibilities,
   ProjectVideo,
@@ -54,6 +56,12 @@ export type SectionTranslation = Partial<
     metrics: Pick<MetricsSheet, 'title' | 'intro' | 'scale' | 'groups'> & {
       gaps: Array<Pick<TraversalMark, 'value' | 'label'>>;
       heights: Array<Pick<TraversalMark, 'value' | 'label'>>;
+    };
+    /** The text of the section's pipeline chart, task for task. */
+    pipeline: Pick<PipelineChart, 'title' | 'intro' | 'owners' | 'total'> & {
+      tasks: Array<
+        Pick<PipelineTask, 'name' | 'duration' | 'steps' | 'review'>
+      >;
     };
   }
 >;
@@ -287,6 +295,68 @@ const projects: Record<string, ProjectTranslation> = {
           '4. DT_06 en la segunda pasada y en la versión final. Su plaza redonda funcionó como un espacio abierto poco habitual para el primer combate contra el hipopótamo.',
           '5. BK_05, The Mall, en la primera pasada y en la versión final. Los personajes se leen mucho mejor en la versión final, en un nivel que se presta a lanzar objetos a los enemigos.',
         ],
+      },
+      {
+        task: 'Pipeline de producción',
+        taskExecution: [
+          'Con un objetivo de 40 a 50 niveles, 18 meses y un equipo de diseño de niveles de 4 personas, necesitábamos un pipeline que todo el mundo pudiera seguir y que producción pudiera controlar. Lo pusimos por escrito en <b>17 pasos</b>, del blockout básico a los vídeos para clientes, cada uno con su estimación de tiempo y su departamento: Diseño de Niveles, Dirección Creativa o Arte de Entornos. No todas las tareas tenía que hacerlas la misma persona, pero para tener un proceso de validación riguroso, seguirlo paso a paso era de suma importancia.',
+          'Nuestro proceso de diseño seguía tres grandes bloques de iteración: <b>Crear, Refinar y Pulir</b>. En Jira se convirtieron en seis tareas por nivel (Create Blockout, Refine Blockout, Refine Dressing, 1st Art Pass, Polish Blockout y 2nd Art Pass), que suman 20 días laborables por nivel sobre el papel. En la práctica, el trabajo de diseño de niveles solía llevarnos entre 2 y 3 semanas, según el feedback del cliente.',
+          'Cada fase de blockout se cerraba con una muestra en vídeo y una Creative Review. El primer vídeo tenía que cubrir cada ruta de un portal a otro, <b>en los dos sentidos</b>; el segundo eran dos, uno con las arenas desactivadas para ver el blockout refinado y otro para las arenas; y el tercero enseñaba el nivel entero. Solo cuando un nivel estaba aprobado del todo grabábamos los vídeos finales para clientes internos y externos. Por el camino, una única hoja de estado seguía cada nivel y cada hangout por todas las fases, de Create Blockout a Final Approval.',
+          'En nuestro post-mortem de diseño de niveles, los vídeos de review resultaron muy útiles y nuestra documentación siguió vigente durante bastante tiempo. Sin embargo, no respetamos nuestras propias métricas, y eso nos mordió a menudo; los niveles tuvieron muy poca iteración, dados los tiempos de desarrollo; la documentación se quedó obsoleta hacia el final; y desarrollamos las herramientas a mitad de desarrollo. Por último, <b>QA tiene que entrar antes</b>.',
+        ],
+        alts: [],
+        captions: [],
+        pipeline: {
+          title: 'Un nivel, sobre el papel',
+          intro:
+            'Días laborables previstos por nivel, según nuestro pipeline de diseño de niveles. Cada Creative Review llevaba un día.',
+          owners: {
+            design: 'Diseño de Niveles',
+            art: 'Arte de Entornos',
+            review: 'Review o aprobación',
+          },
+          total: '20 días laborables sobre el papel',
+          tasks: [
+            {
+              name: 'Create Blockout',
+              duration: '3 días',
+              steps:
+                'Blockout básico, offsets y colocación de cámaras, ajustes de multijugador, 1.ª muestra en vídeo.',
+              review: '1.ª Creative Review',
+            },
+            {
+              name: 'Refine Blockout',
+              duration: '3,5 días',
+              steps:
+                'Refinado del blockout, bloqueos de portales y multibloqueos, arenas, patrullas enemigas, navmesh, 2.ª muestra en vídeo.',
+              review: '2.ª Creative Review',
+            },
+            {
+              name: 'Refine Dressing',
+              duration: '2,5 días',
+              steps:
+                'Refinado del dressing y deformaciones, 3.ª muestra en vídeo.',
+              review: '3.ª Creative Review',
+            },
+            {
+              name: '1st Art Pass',
+              duration: '3 días',
+              steps: 'El nivel pasa a arte para vestirlo.',
+            },
+            {
+              name: 'Polish Blockout',
+              duration: '5 días',
+              steps:
+                'Pulido con el pase de arte y el feedback de gameplay, variaciones del nivel, refinado del multijugador, coleccionables y mecánicas secundarias.',
+            },
+            {
+              name: '2nd Art Pass',
+              duration: '3 días',
+              steps: 'Vuelve a arte para pulirlo.',
+              review: 'Aprobación final, y después vídeos para clientes',
+            },
+          ],
+        },
       },
       {
         task: 'Mapas de niveles',
