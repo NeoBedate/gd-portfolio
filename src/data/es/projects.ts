@@ -16,9 +16,11 @@ import type {
   AnnotatedMap,
   BeatChart,
   Comparison,
+  MetricsSheet,
   ProjectDetails,
   ProjectResponsibilities,
   ProjectVideo,
+  TraversalMark,
 } from '../projects';
 
 /** The text of one case-study section. */
@@ -47,6 +49,11 @@ export type SectionTranslation = Partial<
         beatChart?: Pick<BeatChart, 'title' | 'caption'> & { labels: string[] };
       }
     >;
+    /** The text of the section's metrics sheet, item for item. */
+    metrics: Pick<MetricsSheet, 'title' | 'intro' | 'scale' | 'groups'> & {
+      gaps: Array<Pick<TraversalMark, 'value' | 'label'>>;
+      heights: Array<Pick<TraversalMark, 'value' | 'label'>>;
+    };
   }
 >;
 
@@ -492,6 +499,91 @@ const projects: Record<string, ProjectTranslation> = {
           '1. Alejábamos la cámara siempre que podíamos para que los niveles parecieran más grandes y ricos.',
           '2. Los puzles de traversal consisten en seguir la pista de los bloques y de los cristales que los activan o desbloquean.',
         ],
+        metrics: {
+          title: 'Métricas de diseño de niveles',
+          intro:
+            'De la guía de diseño de niveles que escribimos en equipo, para todos los niveles del juego.',
+          scale: 'Vista lateral. Cada cuadrado es 1 casilla.',
+          gaps: [
+            { value: '0–2 casillas', label: 'Se cruza volando' },
+            { value: '3 casillas', label: 'Nunca' },
+            { value: '4+ casillas', label: 'Solo con raíces' },
+          ],
+          heights: [
+            { value: '1 casilla arriba', label: 'Se sube volando' },
+            { value: '2 casillas arriba', label: 'Fuera de alcance' },
+            { value: '2+ casillas abajo', label: 'Solo de bajada' },
+          ],
+          groups: [
+            {
+              title: 'Traversal',
+              rules: [
+                {
+                  metric: '1 casilla = 1 m',
+                  rule: 'La cuadrícula sobre la que se construye cada nivel. Una casilla es también una unidad de Unity.',
+                },
+                {
+                  metric: '0–2 casillas',
+                  rule: 'Cualquier dragón cruza volando un hueco así, en pasos de media casilla. No necesita marca, pero tiene que leerse con claridad desde la cámara en ese punto.',
+                },
+                {
+                  metric: 'Nunca 3 casillas',
+                  rule: 'Los huecos miden 2 casillas o menos, o 4 o más, para que el jugador nunca dude de si se pueden cruzar.',
+                },
+                {
+                  metric: '4+ casillas',
+                  rule: 'Un hueco así solo se cruza donde lo atraviesan raíces u otra pista visual.',
+                },
+                {
+                  metric: '1 casilla arriba',
+                  rule: 'Lo más alto que sube cualquier dragón, sea cual sea el hueco. 2 casillas hacia arriba quedan fuera de alcance a propósito.',
+                },
+                {
+                  metric: '2+ casillas abajo',
+                  rule: 'Las caídas así solo funcionan en un sentido: hacia abajo.',
+                },
+              ],
+            },
+            {
+              title: 'Estructura de los niveles',
+              rules: [
+                {
+                  metric: '3 áreas por nivel',
+                  rule: 'Cada una con un tema claro, como «volar entre islas» o «llegar a la cima de la montaña», y al menos 3 pasos de dificultad creciente.',
+                },
+                {
+                  metric: 'Cámara fija',
+                  rule: 'Dentro de un área la cámara no gira: cada área es un diorama con un punto de vista claro.',
+                },
+                {
+                  metric: '10–20 s',
+                  rule: 'Las zonas de transición entre áreas: movimiento sencillo, y el único lugar donde gira la cámara.',
+                },
+                {
+                  metric: 'Caminos alternativos',
+                  rule: 'Los caminos que necesitan una mejora se separan al final de un área. Los caminos opcionales ocultos están en las zonas de transición.',
+                },
+                {
+                  metric: '1–2 oleadas por arena',
+                  rule: 'Los combates son breves. Un área de combate combina una arena pequeña que presenta a un enemigo con otra más grande de dos oleadas, 3 oleadas en total, y cada arena tiene su propio giro: nieve, vientos fuertes, columnas que bloquean proyectiles.',
+                },
+              ],
+            },
+            {
+              title: 'Cámaras',
+              rules: [
+                {
+                  metric: 'Al menos 45°',
+                  rule: 'Las cámaras nunca se inclinan menos: el juego no tiene horizonte, y los planos más bajos cuestan demasiado rendimiento.',
+                },
+                {
+                  metric: 'Jugarlo al revés',
+                  rule: 'Cada nueva posición de cámara lleva justo antes una copia de la anterior, y cada nivel se juega al revés para comprobar sus cámaras.',
+                },
+              ],
+            },
+          ],
+        },
       },
     ],
   },

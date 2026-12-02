@@ -258,6 +258,46 @@ describe('projects data', () => {
     }
   });
 
+  it('draws each metrics sheet from real gaps and rises, with unique labels', () => {
+    const unique = (list: string[], at: string) =>
+      expect(new Set(list).size, at).toBe(list.length);
+
+    for (const project of projects) {
+      for (const section of project.sections ?? []) {
+        const sheet = section.metrics;
+        if (!sheet) continue;
+        const at = `${project.id}: ${sheet.title}`;
+        expect(sheet.intro.trim(), at).not.toBe('');
+        expect(sheet.gaps.length, at).toBeGreaterThan(0);
+        expect(sheet.heights.length, at).toBeGreaterThan(0);
+        for (const gap of sheet.gaps) {
+          expect(gap.tiles, gap.value).toBeGreaterThan(0);
+        }
+        for (const height of sheet.heights) {
+          expect(height.tiles, height.value).not.toBe(0);
+        }
+        unique(
+          sheet.gaps.map((mark) => mark.value),
+          `${at} gaps`,
+        );
+        unique(
+          sheet.heights.map((mark) => mark.value),
+          `${at} heights`,
+        );
+        unique(
+          sheet.groups.map((group) => group.title),
+          `${at} groups`,
+        );
+        for (const group of sheet.groups) {
+          unique(
+            group.rules.map((rule) => rule.metric),
+            `${at} ${group.title}`,
+          );
+        }
+      }
+    }
+  });
+
   it('tech is a non-empty array when present', () => {
     for (const project of projects) {
       if (project.tech) {

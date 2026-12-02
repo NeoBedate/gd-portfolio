@@ -131,6 +131,22 @@ describe('Spanish content', () => {
           text?.maps?.map((map) => map.beatChart?.labels.length ?? 0),
           `${at}.maps beat charts`,
         ).toEqual(section.maps?.map((map) => map.beatChart?.beats.length ?? 0));
+        expect(Boolean(text?.metrics), `${at}.metrics`).toBe(
+          Boolean(section.metrics),
+        );
+        if (section.metrics) {
+          const sheet = text?.metrics;
+          expect(sheet?.gaps, `${at}.metrics.gaps`).toHaveLength(
+            section.metrics.gaps.length,
+          );
+          expect(sheet?.heights, `${at}.metrics.heights`).toHaveLength(
+            section.metrics.heights.length,
+          );
+          expect(
+            sheet?.groups.map((group) => group.rules.length),
+            `${at}.metrics.groups`,
+          ).toEqual(section.metrics.groups.map((group) => group.rules.length));
+        }
       });
     }
   });
