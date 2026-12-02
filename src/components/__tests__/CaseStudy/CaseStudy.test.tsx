@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
@@ -55,6 +58,33 @@ describe('case-study pages', () => {
     expect(caseStudyMetadata(TMNT, 'es').alternates?.canonical).toBe(
       'https://www.santibedate.com/es/portfolio/tmnt-mutants-unleashed/',
     );
+  });
+
+  it('give each page its own link-preview image, small enough for WhatsApp', () => {
+    for (const { slug } of getCaseStudies()) {
+      const images = [
+        caseStudyMetadata(slug as string, 'en').openGraph?.images,
+        caseStudyMetadata(slug as string, 'es').openGraph?.images,
+      ];
+      for (const list of images) {
+        expect(list, slug).toEqual([
+          expect.objectContaining({
+            url: `/images/og/${slug}.jpg`,
+            width: 1200,
+            height: 630,
+          }),
+        ]);
+      }
+      const file = path.join(
+        process.cwd(),
+        'public',
+        'images',
+        'og',
+        `${slug}.jpg`,
+      );
+      expect(fs.existsSync(file), file).toBe(true);
+      expect(fs.statSync(file).size, file).toBeLessThan(300 * 1024);
+    }
   });
 });
 

@@ -15,6 +15,15 @@ interface PageMetadataOptions {
   /** The page's English path; the Spanish one is derived from it. */
   path?: `/${string}`;
   lang?: Lang;
+  /** The page's own link-preview image, instead of the site-wide one. */
+  image?: ShareImage;
+}
+
+export interface ShareImage {
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
 }
 
 /**
@@ -22,7 +31,7 @@ interface PageMetadataOptions {
  * `scripts/og-card.html`; keep the file under 300 KB, or WhatsApp drops it
  * and shows no preview at all.
  */
-export const SHARE_IMAGE = {
+export const SHARE_IMAGE: ShareImage = {
   url: '/images/og-image.png',
   width: 1200,
   height: 630,
@@ -62,6 +71,7 @@ export function createPageMetadata({
   description,
   path,
   lang = 'en',
+  image,
 }: PageMetadataOptions): Metadata {
   const absoluteUrl = path
     ? new URL(localizePath(path, lang), SITE_URL).toString()
@@ -76,6 +86,7 @@ export function createPageMetadata({
     ...(path ? { alternates: pageAlternates(path, lang) } : {}),
     openGraph: {
       ...sharedOpenGraph,
+      ...(image ? { images: [image] } : {}),
       locale: OG_LOCALE[lang],
       type: 'website',
       title: pageTitle,
