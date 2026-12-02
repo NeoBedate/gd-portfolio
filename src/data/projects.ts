@@ -1469,7 +1469,7 @@ const data: ProjectDetails[] = [
     highlights: [
       'Built production workflows and led day to day operations within the team, managing milestones and reporting to internal and external stakeholders.',
       'Mentored artists and game designers alike, built trust with the Art & Code teams and helped to nurture a healthy culture within the company.',
-      'Assumed direct control of Level Design, taking full ownership of the world map: developed the feature from concept to final implementation.',
+      'Shared level design with another designer, and took ownership of the world map: developed the feature from concept to final implementation.',
       'Created several traversal puzzles, animals and collectibles, populating the world map.',
     ],
     images: [
