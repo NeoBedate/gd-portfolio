@@ -119,6 +119,34 @@ export interface ProjectResponsibilities {
   maps?: AnnotatedMap[];
   /** The hard numbers the section's levels were built to. */
   metrics?: MetricsSheet;
+  /** Schematic drawings of how the cameras were set up. */
+  cameraDiagrams?: CameraDiagrams;
+}
+
+/**
+ * Two schematic drawings of a camera setup, with their labels: how a shot
+ * is framed on screen, and the two rigs seen from above. They show ideas,
+ * not measurements, and the section's text says everything they show.
+ */
+export interface CameraDiagrams {
+  title: string;
+  /** Says the drawings are schematic, e.g. 'Schematic, not to scale.' */
+  note: string;
+  framing: {
+    title: string;
+    pivot: string;
+    softEdges: string;
+    zoom: string;
+    entities: string;
+    caption: string;
+  };
+  rigs: {
+    title: string;
+    arena: string;
+    confiner: string;
+    dolly: string;
+    caption: string;
+  };
 }
 
 /**
@@ -879,33 +907,76 @@ const data: ProjectDetails[] = [
           },
         ],
       },
-      // {
-      //   task: 'Camera work',
-      //   taskExecution: [
-      //     'We took an hibrid approach to cameras, making them more cinematic while providing a sense of sturdiness needed for quick-pace action. Up to 15 entities could be on screen competing for player attention, so cameras had a pivot that anchor the center of the screen while we handcrafted camera angles, soft edges for panning and zoom levels.',
-      //    '1st pass for constrains: biome selection, blockout and camera set-up (more on this later). With these basics, we could start placing traversal challenges and their cameras. Narrative passes could place their first iterations of story bits or tutorials, and artists could make a pass on environment feel and camera issues that may arise.',
-      //    '2nd pass for arenas: once the basic blockout of the level is done, we place arenas on the selected spaces and start to tweak both enemy selection and cameras to serve the story. We later ditched the enemy selection part, as the dynamic difficulty system could change enemies depending on player performance during the game.',
-      //    '3rd pass for art & gameplay corrections: once the level is sound on gameplay, goes straight for art dressing and lighting work. Then it comes back to level design for camera corrections, collision checks and narrative adjustments.',
-      //    'After these passes, the level is done and goes to testing. This usually took us between 2-3 weeks, depending on client feedback.',
-      //     'On small spaces this proved to be a challenge, as the need to keep the camera close to avoid out-of-bounds shenanigans was paramount. We resolved this by playing with the aperture of the lenses, less camera movement and having some latitude on black planes that cover empty spaces.',
-      //     'Lastly, cameras were always thought with forward action in mind. Painting invisible lines that guide the player towards the next place was of utmost importance, as we prioritize a natural pathfinding by camera rather than extradiegetic help.'
-      //     /////////////'Now, levels weren´t built on the air. Well except for the Airship. Ehem.',
-      //   ],
-      //   pageSize: 1,
-      //   taskImage: '/images/projects/12_tmnt/sub-start.mp4',
-      //   taskCaption: 'In this instance, the camera takes us from the bottom left to the upper right of the screen.',
-      //   gifs:[
-      //     ['/images/projects/12_tmnt/bx-05-run.mp4', '/images/projects/12_tmnt/bx-05-run-02.mp4'],
-      //     ['/images/projects/12_tmnt/bx-05-battle.mp4', '/images/projects/12_tmnt/bx-05-battle-02.mp4'],
-      //     ['/images/projects/12_tmnt/mt-04-combat.mp4', '/images/projects/12_tmnt/airship-grind.mp4'],
-      //   ],
-      //   captions: [
-      //     'While we tried to preserve vector movement on screen, sometimes we went for a more cinematic feel during combat',
-      //     'One of the first decisions was to have some cameras from behind to support reveals. Our first pass was crude...',
-      //     '...but the second played better on the following cutscene.',
-      //     'And of course, to power some special movements and situations like high stakes combats or dangerous grinds.'
-      //   ],
-      // },
+      {
+        task: 'Camera work',
+        taskExecution: [
+          'We took a <b>hybrid approach</b> to cameras, making them more cinematic while providing a sense of sturdiness needed for quick-paced action. Up to 15 entities could be on screen competing for player attention, so cameras had a pivot that anchored the center of the screen while we handcrafted camera angles, soft edges for panning and zoom levels.',
+          'Each area had as many camera triggers as needed to make traversal both fun and interesting to look at, using whichever rig suited it best: Cinemachine confiners, which keep the camera within some bounds, or dolly shots, a cart that follows a spline. Portals needed some extra care, though: each one had two camera triggers, one for when the player comes in and one for when they leave, so the camera could guide them both ways (and yes, we tested every route in both directions).',
+          "Arenas, on the other hand, have no visible walls: <b>the camera border is the wall</b>. Arena cameras take over from the ones of the area, with a fixed look direction that just touches the limits of the arena. With this in mind, a camera should never suggest a path that isn't there, so surfaces the player can't walk on were cut off with colliders and given a different look. If a camera showed cut geometry, more out-of-bounds meshes went in.",
+          'On small spaces this proved to be a challenge, as the need to keep the camera close to avoid out-of-bounds shenanigans was paramount. We resolved this by playing with the aperture of the lenses, less camera movement and having some latitude on black planes that cover empty spaces.',
+          'Lastly, cameras were always thought with forward action in mind. Painting invisible lines that guide the player towards the next place was of utmost importance, as we prioritized a <b>natural pathfinding by camera</b> rather than extradiegetic help.',
+        ],
+        pageSize: 1,
+        taskImage: '/images/projects/12_tmnt/sub-start.mp4',
+        taskImageAlt:
+          'Leo runs through a subway car and up onto its roof to fight, as the camera moves across the screen.',
+        taskCaption:
+          'In this instance, the camera takes us from the bottom left to the upper right of the screen.',
+        gifs: [
+          [
+            '/images/projects/12_tmnt/bx-05-run.mp4',
+            '/images/projects/12_tmnt/bx-05-run-02.mp4',
+          ],
+          [
+            '/images/projects/12_tmnt/bx-05-battle.mp4',
+            '/images/projects/12_tmnt/bx-05-battle-02.mp4',
+          ],
+          [
+            '/images/projects/12_tmnt/mt-04-combat.mp4',
+            '/images/projects/12_tmnt/airship-grind.mp4',
+          ],
+        ],
+        alts: [
+          [
+            'Leo crosses a plaza of food stalls as the camera pans with him.',
+            'Donnie fights in the same plaza, and the camera swings round to a more cinematic angle.',
+          ],
+          [
+            'Blockout: the camera follows Leo from behind down a grey corridor towards an opening.',
+            'Final art: after a fight, the camera swings behind Leo as he heads down an alley towards a lit clearing.',
+          ],
+          [
+            'Mikey fights across a street and leaps onto a moving taxi.',
+            "Mikey grinds along rails on the airship's hull and out onto its deck.",
+          ],
+        ],
+        captions: [
+          '1. On the same plaza, we tried to preserve vector movement on screen while running around, but went for a more cinematic feel once combat kicked in.',
+          '2. One of the first decisions was to have some cameras from behind to support reveals. Our first pass was crude... but the second played better on the following cutscene.',
+          '3. And of course, cameras helped to power some special movements and situations, like high stakes combats or dangerous grinds.',
+        ],
+        cameraDiagrams: {
+          title: 'How the cameras were set up',
+          note: 'Schematic, not to scale.',
+          framing: {
+            title: 'Framing',
+            pivot: 'Pivot',
+            softEdges: 'Soft edges: pan',
+            zoom: 'Zoom',
+            entities: 'Up to 15 entities',
+            caption:
+              'The pivot anchors the action at the center of the screen, the soft edges tell the camera when to pan, and each camera has its own zoom level.',
+          },
+          rigs: {
+            title: 'Arena rigs, from above',
+            arena: 'Arena',
+            confiner: 'Confiner',
+            dolly: 'Dolly on a spline',
+            caption:
+              'Arena cameras used either a confiner or a dolly on a spline, but always with a fixed look direction that just touches the limits of the arena.',
+          },
+        },
+      },
     ],
     trailer: 'https://www.youtube.com/embed/8XZhhctEr9s?si=MENWcazhr_6P71aW',
     tech: [

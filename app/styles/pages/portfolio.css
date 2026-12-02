@@ -1587,3 +1587,149 @@ video.lightbox-media {
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================
+   CAMERA DIAGRAMS
+   Two schematics of a camera setup: framing on screen, and the arena rigs
+   from above. Drawn in the ink and the accent, like the metrics sheet.
+   ======================================== */
+
+.camera-diagrams {
+  max-width: 48rem;
+  margin: 0 auto var(--spacing-8);
+  padding-top: var(--spacing-5);
+  border-top: var(--rule) solid var(--color-border);
+}
+
+.camera-diagrams-title,
+.camera-diagram-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-fg-light);
+}
+
+.camera-diagrams-title {
+  color: var(--color-accent);
+}
+
+.camera-diagrams-note {
+  margin: 0.5rem 0 var(--spacing-5);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-fg-light);
+}
+
+.camera-diagrams-figures {
+  display: grid;
+  gap: var(--spacing-6) var(--spacing-8);
+}
+
+@media (min-width: 44rem) {
+  .camera-diagrams-figures {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.camera-diagram {
+  margin: 0;
+  min-width: 0;
+}
+
+.camera-diagram-title {
+  margin-bottom: 0.5rem;
+}
+
+.camera-diagram-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.camera-diagram-svg path,
+.camera-diagram-svg circle,
+.camera-diagram-svg rect {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.camera-diagram-svg .camera-screen {
+  stroke: var(--color-fg-light);
+  stroke-width: 1.5;
+}
+
+.camera-diagram-svg .camera-soft-band {
+  fill: var(--color-accent-dim);
+}
+
+.camera-diagram-svg .camera-soft-edge {
+  stroke: var(--color-accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+}
+
+.camera-diagram-svg .camera-arrow {
+  stroke: var(--color-accent);
+  stroke-width: 1.75;
+}
+
+.camera-diagram-svg .camera-entity {
+  fill: var(--color-fg-light);
+}
+
+.camera-diagram-svg .camera-pivot {
+  stroke: var(--color-fg-bold);
+  stroke-width: 1.75;
+}
+
+.camera-diagram-svg .camera-arena {
+  fill: var(--color-surface-hover);
+  stroke: var(--color-fg-light);
+  stroke-width: 1.5;
+}
+
+.camera-diagram-svg .camera-view {
+  fill: var(--color-accent-dim);
+}
+
+.camera-diagram-svg .camera-view-edge {
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.camera-diagram-svg .camera-view-beyond {
+  stroke: var(--color-accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 4;
+}
+
+.camera-diagram-svg .camera-rail {
+  stroke: var(--color-fg-light);
+  stroke-width: 2;
+}
+
+.camera-diagram-svg .camera-rail-ties {
+  stroke: var(--color-border-alt);
+  stroke-width: 9;
+  stroke-linecap: butt;
+  stroke-dasharray: 2 7;
+}
+
+.camera-diagram-svg .camera-body {
+  fill: var(--color-fg-bold);
+}
+
+.camera-diagram-svg .camera-label,
+.camera-diagram-svg .camera-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--color-fg-light);
+}
+
+.camera-diagram-svg .camera-title {
+  font-weight: var(--font-weight-semibold);
+  fill: var(--color-fg);
+}
