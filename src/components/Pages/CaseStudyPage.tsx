@@ -29,8 +29,9 @@ import {
   getCaseStudy,
 } from '@/lib/caseStudies';
 import { LANG_TAG, type Lang, localizePath } from '@/lib/i18n';
-import { createPageMetadata } from '@/lib/metadata';
+import { createPageMetadata, type ShareImage } from '@/lib/metadata';
 import { breadcrumbNode, SITE_URL, webPageNode } from '@/lib/schema';
+import { AUTHOR_NAME } from '@/lib/utils';
 
 /** The table of contents shows on pages with at least this many sections. */
 const MIN_TOC_ENTRIES = 4;
@@ -52,6 +53,24 @@ function caseStudyDescription(project: ProjectDetails, lang: Lang): string {
   return project.highlights[0] ? `${lead} ${project.highlights[0]}` : lead;
 }
 
+/**
+ * The case study's own link-preview image, the same in both languages.
+ * Its source is `scripts/og-case-study.html`; keep it under 300 KB, or
+ * WhatsApp drops it and shows no preview at all.
+ */
+export function caseStudyShareImage(
+  slug: string,
+  project: ProjectDetails,
+): ShareImage {
+  const name = project.name.trim();
+  return {
+    url: `/images/og/${slug}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: `${name} · ${project.position} · ${AUTHOR_NAME}`,
+  };
+}
+
 export function caseStudyMetadata(slug: string, lang: Lang): Metadata {
   const found = getCaseStudy(slug);
   if (!found) return {};
@@ -62,6 +81,7 @@ export function caseStudyMetadata(slug: string, lang: Lang): Metadata {
     description: caseStudyDescription(project, lang),
     path: caseStudyPath(slug),
     lang,
+    image: caseStudyShareImage(slug, project),
   });
 }
 
