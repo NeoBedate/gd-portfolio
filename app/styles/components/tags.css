@@ -24,7 +24,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-weight: var(--font-weight-medium);
-  text-transform: uppercase;
   letter-spacing: var(--tracking-label);
   color: var(--color-fg-light);
   margin-bottom: 0.875rem;

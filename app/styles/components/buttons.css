@@ -4,7 +4,7 @@
    ======================================== */
 
 @layer components {
-  /* Button — a switch on a panel: squared, labelled in mono,
+  /* Button: a switch on a panel. Squared, labelled in the text face,
      and it depresses rather than floats. */
   .button {
     appearance: none;
@@ -18,11 +18,10 @@
     align-items: center;
     justify-content: center;
     gap: 0.5em;
-    font-family: var(--font-mono);
-    font-size: var(--text-ui);
-    font-weight: var(--font-weight-medium);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
     letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
     height: 2.875rem;
     padding: 0 1.75rem;
     text-align: center;

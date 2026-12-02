@@ -101,7 +101,6 @@
   font-size: var(--text-2xs);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   vertical-align: 0.15em;
   color: var(--color-signal);
 }
@@ -143,7 +142,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-bold);
 }
 
@@ -188,7 +186,6 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-bold);
   text-decoration: underline;
   text-decoration-color: var(--color-border-alt);
@@ -456,7 +453,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
 }
 
@@ -475,7 +471,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-ui);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   text-decoration: none;
   background-image: none;
 }
@@ -580,7 +575,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-ui);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   text-decoration: none;
   background-image: none;
 }
@@ -624,7 +618,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
 }
 
@@ -780,7 +773,6 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-accent);
 }
 

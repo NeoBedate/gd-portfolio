@@ -17,12 +17,11 @@
    ======================================== */
 
 .projects-section-title {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--font-weight-bold);
   line-height: 1.15;
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-tight);
   color: var(--color-fg-bold);
   display: block;
   margin-bottom: 2.5rem;
@@ -157,7 +156,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-accent);
   font-weight: var(--font-weight-medium);
   position: relative;
@@ -166,11 +164,10 @@
 }
 
 .project-card-name {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: var(--font-weight-black);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-tight);
   position: relative;
   z-index: 1;
   pointer-events: none;
@@ -180,7 +177,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-accent);
   font-style: italic;
   font-weight: var(--font-weight-normal);
@@ -194,7 +190,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   margin-bottom: 0.5rem;
   position: relative;
   z-index: 1;
@@ -301,7 +296,6 @@
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-fg-light);
   line-height: 1.5;
 }

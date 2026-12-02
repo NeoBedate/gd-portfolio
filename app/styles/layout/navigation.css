@@ -23,8 +23,8 @@
   line-height: 1;
 }
 
-/* Nav labels are instrument annotation, not prose:
-   mono, uppercase, wide-tracked, and small. */
+/* Nav labels are set in the text face, in sentence case. Mono is kept
+   for figures, dates and data. */
 .nav-links {
   display: none;
   gap: 1.75rem;
@@ -40,11 +40,10 @@
 .nav-link {
   position: relative;
   padding: 0.5rem 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
   text-decoration: none;
   background-image: none;
@@ -111,7 +110,6 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   white-space: nowrap;
   color: var(--color-fg-bold);
   text-decoration: none;

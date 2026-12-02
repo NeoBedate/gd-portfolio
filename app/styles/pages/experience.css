@@ -24,13 +24,12 @@
 .experience-content .skills .title h2,
 .experience-content .courses .title h2,
 .experience-content .references .title h2 {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--font-weight-bold);
   line-height: 1.15;
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
-  color: var(--color-text-dim);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-fg-bold);
   display: block;
   margin-bottom: 2.5rem;
   padding-top: var(--spacing-5);
@@ -123,7 +122,6 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
   background: transparent;
   background-image: none;
@@ -226,7 +224,7 @@
 }
 
 .resume-compName {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   margin: 0 auto;
   text-align: left;
   margin-top: 1rem;
@@ -245,7 +243,7 @@
 }
 
 .resume-exp {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   margin-bottom: 0.6rem;
 }
 
@@ -253,7 +251,6 @@
   font-size: var(--text-xl);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
   color: var(--color-fg-bold);
 }
 
@@ -389,7 +386,7 @@
 }
 
 .degree-container .degree {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--font-weight-normal);
   letter-spacing: var(--tracking-normal);

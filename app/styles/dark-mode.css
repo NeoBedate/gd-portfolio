@@ -3,54 +3,41 @@
    Supports both system preference and manual toggle
    ======================================== */
 
-/* Night shift — the same instrument, backlit.
-   Ink and paper invert; amber holds its position as the
-   only colour permitted to carry a live value. */
+/* Blockout at night: the editor viewport. Graphite page, lifted
+   surfaces, and the same prototype orange, lifted for contrast. */
 [data-theme='dark'] {
   /* Core colors */
-  --color-bg: #131313;
-  --color-bg-alt: #0d0d0d;
-  --color-fg: #d8dbe0;
-  --color-fg-bold: #f2f4f7;
-  --color-fg-light: #b0b8c5;
+  --color-bg: #222327;
+  --color-bg-alt: #18191c;
+  --color-fg: #d9dbe0;
+  --color-fg-bold: #f3f4f6;
+  --color-fg-light: #a3a7b0;
 
-  --color-text: #f2f2f2;
-  --color-text-muted: #c8c6cc;
-  --color-text-dim: #969499;
-  --color-text-faint: #39393b;
+  --color-text: #e8e9ec;
+  --color-text-dim: #9a9da5;
 
   /* Overlay colors for dark mode */
   --color-overlay-darker: rgba(0, 0, 0, 0.6);
 
-  /* Accent — fucsia lifted to hold contrast on ink.
-     This value is for text and rules on the page background; it is far too
-     light to sit behind white text (2.67:1), so filled controls keep a deep
-     fill and light text of their own. */
-  --color-accent: #c56ec8ad;
-  --color-accent-hover: #f56ef5;
-  --color-accent-dim: rgba(197, 110, 200, 0.16);
-  --color-accent-border: rgba(197, 110, 200, 0.35);
-  --color-accent-faint: rgba(200, 110, 192, 0.08);
-
-  /* #2a3ad4 behind #f2f4f7 is 7.2:1; hover holds at 5.8:1. */
-  --color-accent-fill: #a42ad4;
-  --color-accent-fill-hover: #ba3de0;
-  --color-on-accent: #f6f2f7;
+  /* Accent: #ff8a4c is 7.5:1 on the page and 6.7:1 on a surface. It is too
+     light to sit behind white text, so filled controls take dark ink. */
+  --color-accent: #ff8a4c;
+  --color-accent-hover: #ffa774;
+  --color-accent-fill: #ff7a3d;
+  --color-accent-fill-hover: #ff9459;
+  --color-on-accent: #16171a;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 18%, transparent);
   --color-accent-underline: color-mix(in srgb, var(--color-accent) 40%, transparent);
   --color-accent-underline-strong: color-mix(in srgb, var(--color-accent) 55%, transparent);
 
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(255, 255, 255, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.045);
 
-  --grid-line: rgba(200, 110, 188, 0.04);
+  /* Signal: the accent, as in light mode. */
+  --color-signal: var(--color-accent);
+  --color-signal-mark: #ff7a3d;
 
-  /* Signal — amber needs no correction against ink */
-  --color-signal: #f0a202;
-  --color-signal-mark: #f0a202;
-
-  /* 3:1 against the dark page, matching the light-mode control border. */
-  --color-control-border: rgba(197, 110, 200, 0.35);
+  /* 3.9:1 against the page, 3.5:1 on a surface. */
+  --color-control-border: #74767d;
 
   /* Borders */
   --color-border: rgba(255, 255, 255, 0.12);
@@ -65,8 +52,6 @@
   /* Metrics drawing: the banned-gap red and the roots, lifted for ink. */
   --color-metric-no: #f2686e;
   --color-metric-roots: #c4955f;
-
-  /* Shadows */
 }
 
 /* Header, navigation, hero, and the experience spine read their
@@ -92,10 +77,6 @@
    `.daterange` and `.school` likewise inherit --color-fg-light directly. */
 
 /* Misc dark mode overrides */
-[data-theme='dark'] body::before {
-  opacity: 0.015;
-}
-
 [data-theme='dark'] code {
   background: var(--color-surface-hover);
   border-color: var(--color-border-bg);
@@ -123,13 +104,4 @@
 [data-theme='dark'] .prose a:hover,
 [data-theme='dark'] .prose p a:hover {
   background-image: none;
-}
-
-/* The dark accent is translucent (about 3.3:1 on the page), too faint for
-   body-size link text. Prose links keep the accent underline and take the
-   text colour, as links elsewhere already do. */
-[data-theme='dark'] .prose a,
-[data-theme='dark'] .prose p a,
-[data-theme='dark'] .prose li a {
-  color: var(--color-text);
 }

@@ -57,3 +57,21 @@
     opacity: 1;
   }
 }
+
+/* ========================================
+   SECTION HEADINGS: the blockout pivot
+   A small orange square before each section heading, like the pivot of
+   an object in a level editor. One rule, so every page shares it.
+   ======================================== */
+.projects-section-title::before,
+.about-section h2::before,
+.experience-content .title h2::before,
+.game-detail-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-right: 0.5em;
+  vertical-align: 0.12em;
+  background: var(--color-signal-mark);
+}

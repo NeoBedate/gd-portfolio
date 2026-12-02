@@ -25,7 +25,6 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
   text-decoration: none;
   background-image: none;
@@ -101,7 +100,6 @@
   font-size: var(--text-2xs);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-fg-light);
 }
 
@@ -189,7 +187,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
-  text-transform: uppercase;
   letter-spacing: var(--tracking-label);
   color: var(--color-fg-light);
   padding: 0 0 0.75rem;
@@ -252,7 +249,6 @@
   font-size: var(--text-2xs);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
   margin-bottom: 0.75rem;
 }
@@ -371,13 +367,7 @@
   padding-left: 1.25rem;
   margin: 1.5rem 0;
   color: var(--color-fg-light);
-  font-family: var(--font-newsreader-italic), var(--font-body);
   font-style: italic;
-}
-
-.prose em,
-.prose i {
-  font-family: var(--font-newsreader-italic), var(--font-body);
 }
 
 .prose code {
@@ -444,7 +434,6 @@
   font-size: var(--text-2xs);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-fg-light);
   border-bottom-color: var(--color-fg-bold);
 }
