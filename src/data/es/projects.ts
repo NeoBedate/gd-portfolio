@@ -721,7 +721,7 @@ const projects: Record<string, ProjectTranslation> = {
     highlights: [
       'Creé los flujos de producción y dirigí el día a día del equipo, gestionando los hitos y el reporting a stakeholders internos y externos.',
       'Fui mentor de artistas y game designers, generé confianza con los equipos de Arte y Programación y ayudé a cultivar una cultura sana en la empresa.',
-      'Asumí el control directo del diseño de niveles y la responsabilidad completa del mapa del mundo: desarrollé la funcionalidad desde el concepto hasta la implementación final.',
+      'Compartí el diseño de niveles con otro diseñador y me hice cargo del mapa del mundo: desarrollé la funcionalidad desde el concepto hasta la implementación final.',
       'Creé varios puzles de traversal, animales y coleccionables para poblar el mapa del mundo.',
     ],
     team: '11 personas en el equipo principal',
