@@ -121,6 +121,8 @@ export interface ProjectResponsibilities {
   metrics?: MetricsSheet;
   /** Schematic drawings of how the cameras were set up. */
   cameraDiagrams?: CameraDiagrams;
+  /** A level's planned pipeline, task by task. */
+  pipeline?: PipelineChart;
 }
 
 /**
@@ -147,6 +149,36 @@ export interface CameraDiagrams {
     dolly: string;
     caption: string;
   };
+}
+
+/** One task of a level's pipeline: how long it was planned to take, and whose it was. */
+export interface PipelineTask {
+  name: string;
+  /** Planned working days; the tasks run one after another. */
+  days: number;
+  /** The same days as text, e.g. '3.5 days'. */
+  duration: string;
+  owner: 'design' | 'art';
+  /** What the task covers. */
+  steps: string;
+  /** The review or approval that closes the task, if any. */
+  review?: string;
+}
+
+/**
+ * A level's pipeline as planned: its tasks in order on a shared day scale,
+ * with the reviews between them. Every bar's days and owner are also in
+ * its text, so the drawing adds nothing a screen reader misses.
+ */
+export interface PipelineChart {
+  title: string;
+  /** Where the plan comes from. */
+  intro: string;
+  /** The legend: who owns each kind of task, and what a diamond means. */
+  owners: { design: string; art: string; review: string };
+  /** The plan's total, as text. */
+  total: string;
+  tasks: PipelineTask[];
 }
 
 /**
@@ -579,6 +611,81 @@ const data: ProjectDetails[] = [
           '4. DT_06 in pass 2 and in the final. Its round plaza worked as a rare open space for the first fight against the hippo.',
           '5. BK_05, The Mall, in pass 1 and in the final. The characters read far more clearly in the final, in a level that suits throwing objects at enemies.',
         ],
+      },
+      {
+        task: 'Production pipeline',
+        taskExecution: [
+          'With a target of 40 to 50 levels, 18 months and a level design team of 4, we needed a pipeline that everyone could follow and production could track. We wrote it down as <b>17 steps</b>, from the basic blockout to the videos for clients, each with its own time estimate and department: Level Design, Creative Direction or Environment art. Not all tasks needed to be done by the same person, but in order to have a rigorous validation process, following it step by step was of utmost importance.',
+          'Our design process followed three big blocks of iteration: <b>Create, Refine and Polish</b>. In Jira, these became six tasks per level (Create Blockout, Refine Blockout, Refine Dressing, 1st Art Pass, Polish Blockout and 2nd Art Pass), which add up to 20 working days per level on paper. In practice, the level design work usually took us between 2-3 weeks, depending on client feedback.',
+          'Every blockout stage closed with a video sample and a Creative Review. The first video had to cover every route from one portal to another, <b>in both directions</b>; the second came in two, one with the arenas deactivated to look at the refined blockout and one for the arenas; and the third showed the whole level. Only once a level was completely approved did we record the final videos for internal and external clients. Along the way, a single status sheet tracked every level and hangout through each stage, from Create Blockout to Final Approval.',
+          "In our level design post-mortem, the review videos proved very useful and our documentation stayed valid for quite a long time. However, we didn't respect our own metrics, and that bit us often; levels had very little iteration, given the development times; the documentation went out of date towards the end; and we built our tools halfway through development. Lastly, <b>QA has to come in earlier</b>.",
+        ],
+        pageSize: 1,
+        gifs: [],
+        alts: [],
+        captions: [],
+        pipeline: {
+          title: 'One level, as planned',
+          intro:
+            'Planned working days per level, from our level design pipeline. Each Creative Review took a day.',
+          owners: {
+            design: 'Level Design',
+            art: 'Environment art',
+            review: 'Review or approval',
+          },
+          total: '20 working days on paper',
+          tasks: [
+            {
+              name: 'Create Blockout',
+              days: 3,
+              duration: '3 days',
+              owner: 'design',
+              steps:
+                'Basic blockout, camera offsets and placement, multiplayer setting, 1st video sample.',
+              review: '1st Creative Review',
+            },
+            {
+              name: 'Refine Blockout',
+              days: 3.5,
+              duration: '3.5 days',
+              owner: 'design',
+              steps:
+                'Blockout refinement, portal blockers and multiblockers, arenas, enemy patrols, navmesh, 2nd video sample.',
+              review: '2nd Creative Review',
+            },
+            {
+              name: 'Refine Dressing',
+              days: 2.5,
+              duration: '2.5 days',
+              owner: 'design',
+              steps: 'Dressing refinement and deformations, 3rd video sample.',
+              review: '3rd Creative Review',
+            },
+            {
+              name: '1st Art Pass',
+              days: 3,
+              duration: '3 days',
+              owner: 'art',
+              steps: 'The level is sent to art to be dressed.',
+            },
+            {
+              name: 'Polish Blockout',
+              days: 5,
+              duration: '5 days',
+              owner: 'design',
+              steps:
+                'Polish with the art pass and gameplay feedback, level variations, multiplayer refinement, collectibles and secondary mechanics.',
+            },
+            {
+              name: '2nd Art Pass',
+              days: 3,
+              duration: '3 days',
+              owner: 'art',
+              steps: 'Sent to art for polish.',
+              review: 'Final approval, then videos for clients',
+            },
+          ],
+        },
       },
       {
         task: 'Level maps',

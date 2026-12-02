@@ -9,6 +9,7 @@ import BeforeAfterSlider from './BeforeAfterSlider';
 import CameraDiagrams from './CameraDiagrams';
 import { LightboxLink } from './Lightbox';
 import MetricsSheet from './MetricsSheet';
+import PipelineChart from './PipelineChart';
 import SectionGallery from './SectionGallery';
 
 interface CaseStudySectionProps {
@@ -58,6 +59,7 @@ export default function CaseStudySection({
           </figure>
         )}
       </div>
+      {section.pipeline && <PipelineChart chart={section.pipeline} />}
       {section.metrics && <MetricsSheet sheet={section.metrics} />}
       {section.cameraDiagrams && (
         <CameraDiagrams diagrams={section.cameraDiagrams} />
