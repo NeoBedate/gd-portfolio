@@ -6,6 +6,7 @@ import type { ProjectResponsibilities } from '@/data/projects';
 import AnnotatedMap from './AnnotatedMap';
 import BeatChart from './BeatChart';
 import BeforeAfterSlider from './BeforeAfterSlider';
+import CameraDiagrams from './CameraDiagrams';
 import { LightboxLink } from './Lightbox';
 import MetricsSheet from './MetricsSheet';
 import SectionGallery from './SectionGallery';
@@ -58,6 +59,9 @@ export default function CaseStudySection({
         )}
       </div>
       {section.metrics && <MetricsSheet sheet={section.metrics} />}
+      {section.cameraDiagrams && (
+        <CameraDiagrams diagrams={section.cameraDiagrams} />
+      )}
       {section.maps?.map((map) => (
         <Fragment key={map.image}>
           <AnnotatedMap map={map} />
