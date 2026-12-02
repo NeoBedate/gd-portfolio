@@ -113,6 +113,27 @@ export function CloseChevron({ size = 36, className }: IconProps) {
   );
 }
 
+export function PauseIcon({ size = 48, className }: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="var(--color-accent-dim)"
+      stroke="var(--color-accent)"
+      strokeWidth="1"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="6" y="4" width="4" height="16" rx="1" />
+      <rect x="14" y="4" width="4" height="16" rx="1" />
+    </svg>
+  );
+}
+
 export function PlayChevron({ size = 48, className }: IconProps) {
   return (
     <svg

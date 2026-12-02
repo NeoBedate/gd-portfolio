@@ -46,6 +46,8 @@ const en = {
     openToWork: 'Open to work',
     currently: 'Currently',
     seeWork: 'See my work',
+    pauseVideo: 'Pause the background video',
+    playVideo: 'Play the background video',
   },
   home: {
     selectedWork: 'Selected work',
@@ -188,6 +190,8 @@ const es: UiStrings = {
     openToWork: 'Disponible',
     currently: 'Actualmente',
     seeWork: 'Ver mi trabajo',
+    pauseVideo: 'Pausar el vídeo de fondo',
+    playVideo: 'Reproducir el vídeo de fondo',
   },
   home: {
     selectedWork: 'Trabajo destacado',

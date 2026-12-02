@@ -10,6 +10,7 @@
 
 .hero {
   position: relative;
+  isolation: isolate;
   padding: 2rem 0 0;
   text-align: left;
 }
@@ -284,6 +285,77 @@
 }
 
 /* ========================================
+   HERO SIZZLE
+   A muted loop of the three games behind everything in the hero. A veil
+   in the page colour keeps the text readable in both themes: heaviest
+   behind the type, lighter towards the portrait. The edges fade into the
+   page so the footage never reads as a box.
+   ======================================== */
+
+.hero-sizzle {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, #000 60%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, #000 60%, transparent);
+  -webkit-mask-composite: source-in;
+}
+
+.hero-sizzle video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-sizzle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--color-bg) 88%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg) 82%, transparent) 50%,
+    color-mix(in srgb, var(--color-bg) 55%, transparent) 100%
+  );
+}
+
+/* Pause / play. Bottom right, clear of the CTAs. */
+.hero-sizzle-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--rule) solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.hero-sizzle-toggle:hover {
+  border-color: var(--color-fg-bold);
+}
+
+.hero-sizzle-toggle:focus-visible {
+  outline: var(--rule-strong) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ========================================
    HERO — RESPONSIVE
    ======================================== */
 
@@ -334,6 +406,17 @@
   .hero-portrait {
     order: -1;
     width: 180px;
+  }
+
+  /* Stacked, the text spans the width: one even veil. The toggle moves to
+     the top corner beside the portrait, where the full-width CTAs aren't. */
+  .hero-sizzle::after {
+    background: color-mix(in srgb, var(--color-bg) 84%, transparent);
+  }
+
+  .hero-sizzle-toggle {
+    top: 1rem;
+    bottom: auto;
   }
 
   .hero-name {

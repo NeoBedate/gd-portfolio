@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { analyticsEvents } from '@/data/analytics';
 import contact from '@/data/contact';
+import { heroSizzle } from '@/data/home';
 import { t } from '@/data/i18n/ui';
 import { homeContent, openToWorkFor } from '@/data/localized';
 import profile from '@/data/profile.json';
@@ -9,6 +10,7 @@ import { type Lang, localizePath } from '@/lib/i18n';
 import { AUTHOR_HEADLINE } from '@/lib/utils';
 
 import CvButton from './CvButton';
+import HeroSizzle from './HeroSizzle';
 import ThemePortrait from './ThemePortrait';
 import TrackedLink from './TrackedLink';
 
@@ -97,6 +99,10 @@ export default function Hero({ lang = 'en' }: { lang?: Lang }) {
           </TrackedLink>
         ) : null}
       </div>
+
+      {/* Last in the markup so its pause button comes after the CTAs when
+          tabbing; CSS layers the video behind everything. */}
+      <HeroSizzle src={heroSizzle.src} poster={heroSizzle.poster} lang={lang} />
     </section>
   );
 }
