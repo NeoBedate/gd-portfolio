@@ -28,6 +28,16 @@ export interface Strength {
   body: string;
 }
 
+/**
+ * The muted loop behind the hero: 13 s, two shots from each of the three
+ * games, cut from clips the case-study pages already show. Under 2 MB, and
+ * it starts and ends on the same shot so the loop has no visible cut.
+ */
+export const heroSizzle = {
+  src: '/images/home/sizzle.mp4',
+  poster: '/images/home/sizzle-poster.webp',
+};
+
 /** The hero's pitch, split around the cited game title. */
 export interface HeroTagline {
   before: string;
