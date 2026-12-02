@@ -126,6 +126,28 @@ describe('CaseStudyPage', () => {
     ).toHaveAttribute('href', `/es/portfolio/${SPIRIT}`);
   });
 
+  it("quotes Ricardo's TMNT recommendation before the results, in English on both sites", () => {
+    for (const lang of ['en', 'es'] as const) {
+      const { container, unmount } = render(
+        <CaseStudyPage slug={TMNT} lang={lang} />,
+      );
+
+      const quote = container.querySelector('.case-study-quote');
+      expect(quote, lang).not.toBeNull();
+      expect(quote).toHaveTextContent('met 100% of its deadlines');
+      expect(quote).toHaveTextContent('Ricardo Caballero');
+      // It sits between the problem cards and the results.
+      expect(quote?.nextElementSibling).toHaveAttribute(
+        'aria-labelledby',
+        'case-study-results',
+      );
+      unmount();
+    }
+
+    render(<CaseStudyPage slug={DRAGONS} lang="en" />);
+    expect(document.querySelector('.case-study-quote')).toBeNull();
+  });
+
   it('plays the Dragons developer diary with sound and controls, credited', () => {
     render(<CaseStudyPage slug={DRAGONS} lang="en" />);
 
