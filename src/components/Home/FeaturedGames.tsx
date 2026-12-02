@@ -13,7 +13,7 @@ export default function FeaturedGames({ lang = 'en' }: { lang?: Lang }) {
   return (
     <section className="home-section" aria-labelledby="home-featured-title">
       <header className="home-section-header">
-        <h2 id="home-featured-title" className="home-section-kicker">
+        <h2 id="home-featured-title" className="home-section-title">
           {text.selectedWork}
         </h2>
         <Link

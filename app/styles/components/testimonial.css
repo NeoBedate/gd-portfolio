@@ -8,11 +8,13 @@
   margin: 0;
 }
 
-/* Two classes, to win over the dark theme's grey `blockquote` border. */
+/* Two classes, to win over the dark theme's grey `blockquote` border.
+   Upright, unlike the base blockquote: Bricolage has no italic. */
 .testimonial .testimonial-quote {
   margin: 0;
   padding: 0 0 0 1rem;
   border-left: var(--rule-strong) solid var(--color-accent);
+  font-style: normal;
 }
 
 .testimonial-quote p {

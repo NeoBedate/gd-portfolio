@@ -8,7 +8,7 @@ export default function NumbersStrip({ lang = 'en' }: { lang?: Lang }) {
   return (
     <section className="home-section" aria-labelledby="home-stats-title">
       <header className="home-section-header">
-        <h2 id="home-stats-title" className="home-section-kicker">
+        <h2 id="home-stats-title" className="home-section-title">
           {t(lang).home.byTheNumbers}
         </h2>
       </header>

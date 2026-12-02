@@ -64,6 +64,7 @@
    an object in a level editor. One rule, so every page shares it.
    ======================================== */
 .projects-section-title::before,
+.home-section-title::before,
 .about-section h2::before,
 .experience-content .title h2::before,
 .game-detail-section-title::before {

@@ -5,7 +5,10 @@
 
 /* Blockout at night: the editor viewport. Graphite page, lifted
    surfaces, and the same magenta, lifted for contrast. */
-[data-theme='dark'] {
+[data-theme='dark'],
+/* The home hero sits on dark footage in both themes, so it borrows the
+   whole dark palette in light mode too. */
+.hero {
   /* Core colors */
   --color-bg: #222327;
   --color-bg-alt: #18191c;

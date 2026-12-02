@@ -106,6 +106,13 @@
   --color-video-badge: rgba(14, 17, 22, 0.8);
   --color-video-badge-text: #ffffff;
 
+  /* The home hero's veil over the sizzle loop: heaviest behind the type.
+     The hero takes the dark palette in both themes (dark-mode.css). At
+     --veil-mid even the muted text holds 4.5:1 over a pure white frame. */
+  --color-media-veil: rgba(14, 15, 18, 0.94);
+  --color-media-veil-mid: rgba(14, 15, 18, 0.84);
+  --color-media-veil-soft: rgba(14, 15, 18, 0.4);
+
   /* ===================
      METRICS DRAWING
      Side views of a level's traversal rules, drawn on the page: ground in

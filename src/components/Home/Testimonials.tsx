@@ -9,7 +9,7 @@ export default function Testimonials({ lang = 'en' }: { lang?: Lang }) {
   return (
     <section className="home-section" aria-labelledby="home-testimonials-title">
       <header className="home-section-header">
-        <h2 id="home-testimonials-title" className="home-section-kicker">
+        <h2 id="home-testimonials-title" className="home-section-title">
           {t(lang).home.testimonials}
         </h2>
       </header>
