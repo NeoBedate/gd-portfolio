@@ -1,8 +1,8 @@
 /* ========================================
    COLOR TOKENS: "Blockout" (Phase 5 redesign)
    Greybox grey and white surfaces, like a level in
-   blockout; prototype orange is the one accent, the
-   same hue in both themes. Dark values: dark-mode.css.
+   blockout; magenta is the one accent, the same hue
+   in both themes. Dark values: dark-mode.css.
    ======================================== */
 
 @theme {
@@ -21,18 +21,18 @@
   --color-text-dim: var(--color-fg-light);
 
   /* ===================
-     ACCENT: prototype orange
+     ACCENT: magenta
      Links, the current page, routes and anything you can click.
-     #b83d0a is 4.8:1 on the page and 5.7:1 on white.
+     #a3159b is 5.7:1 on the page and 6.7:1 on white.
      =================== */
-  --color-accent: #b83d0a;
-  --color-accent-hover: #9a3208;
+  --color-accent: #a3159b;
+  --color-accent-hover: #85107e;
 
   /* Filled controls need their own pair. A link accent is tuned for contrast
      against the page; reusing it as a button background can fail once the
      accent lightens for dark mode, where the fill takes dark text instead. */
-  --color-accent-fill: #c2410c;
-  --color-accent-fill-hover: #a93a0b;
+  --color-accent-fill: #a3159b;
+  --color-accent-fill-hover: #8a1283;
   --color-on-accent: #ffffff;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 12%, transparent);
   --color-accent-underline: color-mix(in srgb, var(--color-accent) 32%, transparent);
@@ -51,7 +51,7 @@
      --color-signal-mark graphic use only (dots, ticks, rules), 3:1+
      =================== */
   --color-signal: var(--color-accent);
-  --color-signal-mark: #d9480f;
+  --color-signal-mark: #c026b8;
 
   /* ===================
      BORDER COLORS

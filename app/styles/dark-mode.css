@@ -4,7 +4,7 @@
    ======================================== */
 
 /* Blockout at night: the editor viewport. Graphite page, lifted
-   surfaces, and the same prototype orange, lifted for contrast. */
+   surfaces, and the same magenta, lifted for contrast. */
 [data-theme='dark'] {
   /* Core colors */
   --color-bg: #222327;
@@ -19,12 +19,12 @@
   /* Overlay colors for dark mode */
   --color-overlay-darker: rgba(0, 0, 0, 0.6);
 
-  /* Accent: #ff8a4c is 7.5:1 on the page and 6.7:1 on a surface. It is too
-     light to sit behind white text, so filled controls take dark ink. */
-  --color-accent: #ff8a4c;
-  --color-accent-hover: #ffa774;
-  --color-accent-fill: #ff7a3d;
-  --color-accent-fill-hover: #ff9459;
+  /* Accent: #f08af0 is 8:1 on the page and 7.2:1 on a surface. It is too
+     light to sit behind white text, so filled controls take dark ink (8.2:1). */
+  --color-accent: #f08af0;
+  --color-accent-hover: #f6aaf6;
+  --color-accent-fill: #f08af0;
+  --color-accent-fill-hover: #f6aaf6;
   --color-on-accent: #16171a;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 18%, transparent);
   --color-accent-underline: color-mix(in srgb, var(--color-accent) 40%, transparent);
@@ -34,7 +34,7 @@
 
   /* Signal: the accent, as in light mode. */
   --color-signal: var(--color-accent);
-  --color-signal-mark: #ff7a3d;
+  --color-signal-mark: #e85ee4;
 
   /* 3.9:1 against the page, 3.5:1 on a surface. */
   --color-control-border: #74767d;

@@ -60,7 +60,7 @@
 
 /* ========================================
    SECTION HEADINGS: the blockout pivot
-   A small orange square before each section heading, like the pivot of
+   A small accent square before each section heading, like the pivot of
    an object in a level editor. One rule, so every page shares it.
    ======================================== */
 .projects-section-title::before,
