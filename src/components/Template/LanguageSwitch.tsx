@@ -7,34 +7,37 @@ import { t } from '@/data/i18n/ui';
 import { LANG_TAG, LANGS, langFromPath, switchLangPath } from '@/lib/i18n';
 
 /**
- * EN | ES. Each language is a link to the same page in that language (or
- * to its home page, for pages that exist in one language only), so the
- * switch works without JavaScript and every language has its own URL.
+ * EN ES as one switch: the lit block marks the page's language, and a click
+ * anywhere on it goes to the same page in the other language (or to its
+ * home page, for pages that exist in one language only). It is a plain
+ * link, so it works without JavaScript and every language keeps its own
+ * URL. The header stays mounted across the change, so the block slides.
  */
 export default function LanguageSwitch() {
   const pathname = usePathname();
   const current = langFromPath(pathname);
+  const other = LANGS.find((lang) => lang !== current) ?? current;
+  const goTo = t(other).languageSwitch.goTo;
 
   return (
-    <nav className="lang-switch" aria-label={t(current).languageSwitch.label}>
-      {LANGS.map((lang) => {
-        const isCurrent = lang === current;
-
-        return (
-          <Link
-            key={lang}
-            href={switchLangPath(pathname, lang)}
-            hrefLang={LANG_TAG[lang]}
-            lang={LANG_TAG[lang]}
-            className={`lang-switch-link${isCurrent ? ' active' : ''}`}
-            aria-current={isCurrent ? 'true' : undefined}
-            aria-label={`${lang.toUpperCase()} (${t(lang).langName})`}
-            title={isCurrent ? undefined : t(lang).languageSwitch.goTo}
-          >
-            {lang.toUpperCase()}
-          </Link>
-        );
-      })}
-    </nav>
+    <Link
+      href={switchLangPath(pathname, other)}
+      hrefLang={LANG_TAG[other]}
+      lang={LANG_TAG[other]}
+      className={`lang-switch lang-switch--${current}`}
+      aria-label={`${other.toUpperCase()}: ${goTo}`}
+      title={goTo}
+    >
+      {LANGS.map((lang) => (
+        <span
+          key={lang}
+          className={`lang-switch-key${lang === current ? ' lang-switch-key--current' : ''}`}
+          aria-hidden="true"
+        >
+          {lang.toUpperCase()}
+        </span>
+      ))}
+      <span className="lang-switch-knob" aria-hidden="true" />
+    </Link>
   );
 }

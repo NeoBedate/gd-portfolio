@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import routes from '../routes';
+import routes, { devlogRoute, navRoutes, routeHref } from '../routes';
 
 describe('routes', () => {
   it('exports an array of routes', () => {
@@ -56,6 +56,37 @@ describe('routes', () => {
     const uniqueLabels = new Set(labels);
 
     expect(uniqueLabels.size).toBe(labels.length);
+  });
+
+  it('orders the header work first, with the devlog only once it has an update', () => {
+    expect(navRoutes(false).map((route) => route.path)).toEqual([
+      '/experience',
+      '/portfolio',
+      '/contact',
+      '/about',
+      '/archive',
+    ]);
+    expect(navRoutes(true).map((route) => route.path)).toEqual([
+      '/experience',
+      '/portfolio',
+      '/contact',
+      '/devlog',
+      '/about',
+      '/archive',
+    ]);
+  });
+
+  it('puts every header link in one of the phone menu blocks', () => {
+    for (const route of navRoutes(true)) {
+      expect(['work', 'more']).toContain(route.group);
+    }
+  });
+
+  it('links the English-only devlog in English from every language', () => {
+    expect(routeHref(devlogRoute, 'es')).toBe('/devlog');
+    expect(routeHref(devlogRoute, 'en')).toBe('/devlog');
+    const about = routes.find((route) => route.key === 'about');
+    expect(about && routeHref(about, 'es')).toMatch(/^\/es\/about\/?$/);
   });
 
   it('non-index routes have non-empty labels for navigation', () => {

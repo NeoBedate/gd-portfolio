@@ -1,39 +1,194 @@
 /* ========================================
    NAVIGATION
-   Desktop nav links and theme toggle
+   The bar's contents. From 1024 px: SRB (the home link), the links, then
+   the CV, language and theme. Below that: SRB in the middle, opening the
+   menu that holds all of it.
    ======================================== */
 
-.site-logo {
+.home-plate-slot,
+.nav-links,
+.nav-actions {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .home-plate-slot {
+    display: block;
+  }
+
+  .nav-links,
+  .nav-actions {
+    display: flex;
+  }
+
+  .site-menu {
+    display: none;
+  }
+}
+
+/* ---------- SRB, the home link ----------
+   At rest it reads SRB. On hover or keyboard focus each initial slides right
+   as the rest of its word fills in (each rest is a grid track growing from
+   0fr to 1fr); then the name lifts and settles a size smaller, and the role
+   drops in under it. Leaving plays it backwards, the role first. The plate
+   unfolds over the empty space before the centred links, so nothing else
+   moves. */
+.home-plate-slot {
+  --plate-pause: 60ms; /* a mouse only passing over doesn't start it */
+  --plate-unfold: 0.35s;
+  --plate-lift: 0.25s;
+
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 3rem;
+}
+
+.home-plate {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  gap: 0.5rem;
+  width: max-content;
+  height: 100%;
+  color: var(--color-fg-bold);
   text-decoration: none;
   background-image: none;
 }
 
-.logo-text {
+/* The ring goes round the name, which is what the eye follows. */
+.home-plate:focus-visible {
+  outline: none;
+}
+
+.home-plate:focus-visible .home-plate-name {
+  outline: var(--rule-strong) solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+.home-plate-name {
+  display: flex;
   font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: var(--font-weight-black);
-  color: var(--color-fg-bold);
   letter-spacing: var(--tracking-display);
   line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  transition:
+    scale var(--plate-unfold) var(--ease-out) var(--plate-lift),
+    translate var(--plate-lift) var(--ease-out);
 }
 
-/* Nav labels are set in the text face, in sentence case. Mono is kept
-   for figures, dates and data. */
+.home-plate-word {
+  display: inline-flex;
+  flex: none;
+}
+
+.home-plate-word + .home-plate-word {
+  margin-left: 0;
+  transition: margin-left var(--plate-unfold) var(--ease-out) var(--plate-lift);
+}
+
+.home-plate-rest {
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns var(--plate-unfold) var(--ease-out) var(--plate-lift);
+}
+
+.home-plate-rest > span {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--plate-unfold) linear var(--plate-lift);
+}
+
+.home-plate-role {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin-top: -1px;
+  font-family: var(--font-body);
+  font-size: var(--text-ui);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+  color: var(--color-fg-light);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition:
+    opacity var(--plate-lift) linear,
+    translate var(--plate-lift) var(--ease-out);
+}
+
+.home-plate:is(:hover, :focus-visible) .home-plate-name {
+  scale: 0.8;
+  translate: 0 -0.5625rem;
+  transition:
+    scale var(--plate-unfold) var(--ease-out) var(--plate-pause),
+    translate var(--plate-lift) var(--ease-out) calc(var(--plate-pause) + var(--plate-unfold));
+}
+
+.home-plate:is(:hover, :focus-visible) .home-plate-word + .home-plate-word {
+  margin-left: 0.24em;
+  transition-delay: var(--plate-pause);
+}
+
+.home-plate:is(:hover, :focus-visible) .home-plate-rest {
+  grid-template-columns: 1fr;
+  transition-delay: var(--plate-pause);
+}
+
+.home-plate:is(:hover, :focus-visible) .home-plate-rest > span {
+  opacity: 1;
+  transition-delay: var(--plate-pause);
+}
+
+.home-plate:is(:hover, :focus-visible) .home-plate-role {
+  opacity: 1;
+  translate: 0 0.375rem;
+  transition:
+    opacity var(--plate-lift) linear calc(var(--plate-pause) + var(--plate-unfold)),
+    translate var(--plate-lift) var(--ease-out) calc(var(--plate-pause) + var(--plate-unfold));
+}
+
+/* "Home page", under the bar's line, once the name has unfolded. */
+.home-plate-tooltip {
+  top: calc(100% + 0.5rem);
+  left: 0;
+}
+
+.home-plate:is(:hover, :focus-visible) + .home-plate-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: calc(var(--plate-pause) + var(--plate-unfold));
+}
+
+/* With reduced motion the global rule already drops the durations; drop the
+   waits too, so the name and role appear at once. */
+@media (prefers-reduced-motion: reduce) {
+  .home-plate *,
+  .home-plate-tooltip {
+    transition-delay: 0s !important;
+  }
+}
+
+/* ---------- Links ----------
+   Set in the text face, in sentence case. Mono is kept for figures, dates
+   and data. In the middle of the bar, a little tighter below 1280 px, so
+   the unfolded name keeps clear of the first link with all six links in
+   Spanish. */
 .nav-links {
-  display: none;
-  gap: 1.75rem;
   align-items: center;
+  gap: 1.25rem;
 }
 
-@media screen and (min-width: 736px) {
+@media (min-width: 1280px) {
   .nav-links {
-    display: flex;
+    gap: 1.75rem;
   }
 }
 
@@ -45,6 +200,7 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
   color: var(--color-fg-light);
+  white-space: nowrap;
   text-decoration: none;
   background-image: none;
   line-height: 1;
@@ -90,14 +246,15 @@
   transform: scaleX(1);
 }
 
+/* ---------- Actions: CV, language, theme ---------- */
 .nav-actions {
-  display: flex;
+  flex: none;
   align-items: center;
+  justify-self: end;
   gap: 0.75rem;
 }
 
-/* CV download — a small labelled switch beside the theme toggle,
-   on every page and every width. */
+/* CV download — a small labelled switch beside the language switch. */
 .nav-cv {
   display: inline-flex;
   align-items: center;
@@ -171,9 +328,254 @@
   height: 44px;
 }
 
-/* Hide hamburger on desktop */
-@media screen and (min-width: 736px) {
-  .hamburger-button {
-    display: none;
+/* ---------- The SRB menu, below 1024 px ----------
+   SRB, with a chevron that flips when the menu is open. The menu drops from
+   the bar with the same glass and shades the page behind it. */
+.site-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-fg-bold);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-menu-button:focus-visible {
+  outline: var(--rule-strong) solid var(--color-accent);
+  outline-offset: 0;
+}
+
+.site-menu-chevron {
+  flex: none;
+  color: var(--color-fg-light);
+  transition:
+    rotate var(--duration-normal) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.site-menu-button:hover .site-menu-chevron,
+.site-menu-button[aria-expanded='true'] .site-menu-chevron {
+  color: var(--color-accent);
+}
+
+.site-menu-button[aria-expanded='true'] .site-menu-chevron {
+  rotate: 180deg;
+}
+
+/* The shade over the page; a tap on it closes the menu. */
+.site-menu-veil {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: 100dvh;
+  margin-top: var(--rule);
+  background: var(--color-overlay-darker);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-normal) var(--ease-menu);
+}
+
+.site-menu--open .site-menu-veil {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.site-menu-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  margin-top: var(--rule);
+  border-bottom: var(--rule) solid var(--color-border);
+  background-color: color-mix(in srgb, var(--color-bg-alt) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.5rem);
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out),
+    visibility 0s linear var(--duration-normal);
+}
+
+.site-menu--open .site-menu-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* A short screen (a phone on its side) scrolls the menu, not the page. The
+   scrolling sits on this inner box because a scroll container with its own
+   backdrop-filter draws no blur in Chromium. */
+.site-menu-scroll {
+  max-height: calc(100dvh - var(--header-height) - var(--rule));
+  padding: 0.25rem var(--grid-margin) 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 735px) {
+  .site-menu-scroll {
+    max-height: calc(100dvh - var(--header-height-mobile) - var(--rule));
   }
+}
+
+/* From 640 px the menu is four of the six columns wide, centred under SRB. */
+@media (min-width: 640px) {
+  .site-menu-panel {
+    right: auto;
+    left: 50%;
+    width: calc(
+      4 * (100% - 2 * var(--grid-margin) - 5 * var(--grid-gutter)) / 6 + 3 * var(--grid-gutter)
+    );
+    border: var(--rule) solid var(--color-border);
+    border-top: 0;
+    translate: -50% 0;
+  }
+
+  .site-menu-scroll {
+    padding-inline: 1.5rem;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-menu-panel {
+    background-color: var(--color-bg-alt);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-menu-panel {
+    background-color: var(--color-bg-alt);
+  }
+}
+
+/* The name (home), then the work, then the rest, in big display type. */
+.site-menu-home,
+.site-menu-link {
+  color: var(--color-fg-bold);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-display);
+  text-decoration: none;
+  background-image: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.site-menu-home {
+  display: block;
+  padding: 0.75rem 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.site-menu-group {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  border-top: var(--rule) solid var(--color-border);
+}
+
+.site-menu-group li {
+  margin: 0;
+  padding: 0;
+}
+
+.site-menu-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-size: 1.625rem;
+  line-height: 1.1;
+}
+
+.site-menu-home:hover,
+.site-menu-link:hover,
+.site-menu-home.active,
+.site-menu-link.active {
+  color: var(--color-accent);
+}
+
+/* The current page keeps the bar's underline. */
+.site-menu-link.active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0.3rem;
+  left: 0;
+  height: var(--rule-strong);
+  background: var(--color-accent);
+}
+
+.site-menu-home:focus-visible,
+.site-menu-link:focus-visible {
+  outline: var(--rule-strong) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.site-menu-cv {
+  padding: 0.75rem 0;
+  border-top: var(--rule) solid var(--color-border);
+}
+
+.site-menu-cv-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 2.75rem;
+  border: var(--rule) solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-fg-bold);
+  text-decoration: none;
+  background-image: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.site-menu-cv-button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-image: none;
+}
+
+.site-menu-cv-button:focus-visible {
+  outline: var(--rule-strong) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Language and theme: a label on the left, its switch on the right. */
+.site-menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  border-top: var(--rule) solid var(--color-border);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+/* Line the theme icon up with the right edge of the rows above it. */
+.site-menu-row .theme-toggle,
+.site-menu-row .theme-toggle-placeholder {
+  margin-right: -0.625rem;
 }

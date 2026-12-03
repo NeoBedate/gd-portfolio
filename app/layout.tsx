@@ -6,6 +6,7 @@ import Analytics from '@/components/Template/Analytics';
 import Navigation from '@/components/Template/Navigation';
 import ScrollToTop from '@/components/Template/ScrollToTop';
 import SkipLink from '@/components/Template/SkipLink';
+import { getAllDevlogEntries } from '@/lib/devlog';
 import { sharedOpenGraph } from '@/lib/metadata';
 import {
   AUTHOR_NAME,
@@ -60,6 +61,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // The devlog joins the header with its first published update.
+  const withDevlog = getAllDevlogEntries().length > 0;
+
   return (
     <html
       lang="en"
@@ -79,7 +83,7 @@ export default function RootLayout({
         <SkipLink />
         <ScrollToTop />
         <div className="site-wrapper">
-          <Navigation />
+          <Navigation withDevlog={withDevlog} />
           {children}
         </div>
         <Analytics />

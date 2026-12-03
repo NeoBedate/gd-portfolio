@@ -98,3 +98,13 @@ export function PauseIcon(props: IconProps) {
 export function CloseIcon(props: IconProps) {
   return <MediaIcon {...props} d="M5 5l14 14M19 5 5 19" />;
 }
+
+/** Points at something to the right: the language switch, from the CV. */
+export function ChevronRightIcon(props: IconProps) {
+  return <MediaIcon {...props} d="M9 5.5 15.5 12 9 18.5" />;
+}
+
+/** Points down: what opens below, or what sits below. */
+export function ChevronDownIcon(props: IconProps) {
+  return <MediaIcon {...props} d="M5.5 9 12 15.5 18.5 9" />;
+}

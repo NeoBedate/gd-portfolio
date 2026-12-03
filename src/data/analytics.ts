@@ -21,4 +21,4 @@ export type AnalyticsEvent =
   (typeof analyticsEvents)[keyof typeof analyticsEvents];
 
 /** Where on the site a tracked link sits, sent with each event. */
-export type LinkPlacement = 'header' | 'hero' | 'contact' | 'footer';
+export type LinkPlacement = 'header' | 'menu' | 'hero' | 'contact' | 'footer';
