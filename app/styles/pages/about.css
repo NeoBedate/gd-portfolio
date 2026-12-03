@@ -22,75 +22,43 @@
   margin-bottom: var(--spacing-10);
 }
 
+/* Set ragged, at a reading measure: justified, the lines opened wide
+   gaps around long names. The intro sits centred under the title. */
 .about-intro p {
-  max-width: var(--measure-page);
+  max-width: 68ch;
+  margin-inline: auto;
   font-size: var(--text-md);
   line-height: 1.7;
-  text-align: justify;
 }
 
 .about-content {
   max-width: var(--measure-page);
   line-height: 1.7;
-  text-align: justify;
 }
 
-/* Section index — mono labels on a rule, matching the resume. */
+.about-section p,
+.about-section ul {
+  max-width: 68ch;
+}
+
+/* Section index — switches on a rule, like the resume's and the case
+   studies' (utilities.css styles the links). */
 .about-section-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 1.75rem;
+  gap: 0.25rem;
   margin-top: var(--spacing-8);
   margin-bottom: var(--spacing-4);
   position: sticky;
   top: var(--header-height);
   z-index: var(--z-sticky);
   background-color: color-mix(in srgb, var(--color-bg-alt) 97%, transparent);
-  padding: 0.75rem 0;
+  padding: 0.5rem 0;
   border-top: var(--rule) solid var(--color-border);
   border-bottom: var(--rule) solid var(--color-border);
   border-radius: 0;
   box-shadow: none;
-}
-
-.about-section-nav-link {
-  position: relative;
-  padding: 0.25rem 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-label);
-  color: var(--color-fg-light);
-  background: transparent;
-  background-image: none;
-  border: none;
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.about-section-nav-link:hover {
-  color: var(--color-fg-bold);
-  background: transparent;
-}
-
-.about-section-nav-link.active {
-  color: var(--color-accent);
-}
-
-.about-section-nav-link.active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--rule-strong);
-  background: var(--color-accent);
-}
-
-.about-section-nav-link:focus-visible {
-  outline: var(--rule-strong) solid var(--color-accent);
-  outline-offset: 3px;
 }
 
 .about-section {
@@ -154,8 +122,9 @@
   opacity: 1;
 }
 
+/* Block margins only, so the intro keeps its auto side margins. */
 .about-content p {
-  margin: 0 0 var(--spacing-5);
+  margin-block: 0 var(--spacing-5);
   color: var(--color-text);
   text-wrap: pretty;
 }
@@ -233,7 +202,7 @@
   background: linear-gradient(to bottom, var(--color-border), transparent);
 }
 
-/* One tick per entry. */
+/* One tick per entry: a small square, like the pivots elsewhere. */
 .about-section--log .log-entry::after {
   content: '';
   position: absolute;
@@ -244,7 +213,6 @@
   transform: translate(-50%, -50%);
   border: var(--rule) solid var(--color-accent);
   background: var(--color-bg-alt);
-  border-radius: var(--radius-full);
 }
 
 /* Ink, not amber: hovering an entry is not a live value, and spending the
@@ -272,20 +240,26 @@
 }
 
 @media (max-width: 736px) {
+  /* One row that scrolls sideways. Centred with auto margins rather than
+     justify-content: those fall to zero once the row overflows, so the
+     first link can still be scrolled to instead of being cut off. */
   .about-section-nav {
     top: var(--header-height-mobile);
     flex-wrap: nowrap;
+    justify-content: flex-start;
     overflow-x: auto;
     margin: var(--spacing-6) 0 var(--spacing-5);
-    padding: var(--spacing-3) 0;
+    padding: var(--spacing-2) 0;
     border-radius: 0;
     scrollbar-width: thin;
   }
 
-  .about-section-nav-link {
-    font-size: var(--text-2xs);
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .about-section-nav > :first-child {
+    margin-inline-start: auto;
+  }
+
+  .about-section-nav > :last-child {
+    margin-inline-end: auto;
   }
 
   .about-section h2 {

@@ -37,9 +37,11 @@ describe('ExperienceNav', () => {
     expect(nav).toBeInTheDocument();
   });
 
-  it('resume link is active by default', () => {
+  it('lights no link before any section has been reached', () => {
     render(<ExperienceNav />);
 
-    expect(screen.getByRole('link', { name: 'Resume' })).toHaveClass('active');
+    for (const link of screen.getAllByRole('link')) {
+      expect(link).not.toHaveClass('active');
+    }
   });
 });

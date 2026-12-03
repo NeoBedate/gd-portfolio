@@ -3,16 +3,11 @@ import { describe, expect, it } from 'vitest';
 
 import SkillTag from '../../Experience/Skills/SkillTag';
 
-const mockCategories = [
-  { name: 'Languages', color: '#6968b3' },
-  { name: 'ML Engineering', color: '#37b1f5' },
-];
-
 describe('SkillTag', () => {
   it('renders the skill title', () => {
     const skill = { title: 'Python', competency: 5, category: ['Languages'] };
 
-    render(<SkillTag data={skill} categories={mockCategories} />);
+    render(<SkillTag data={skill} />);
 
     expect(screen.getByText('Python')).toBeInTheDocument();
   });
@@ -20,7 +15,7 @@ describe('SkillTag', () => {
   it('applies large size class for competency 5', () => {
     const skill = { title: 'Python', competency: 5, category: ['Languages'] };
 
-    render(<SkillTag data={skill} categories={mockCategories} />);
+    render(<SkillTag data={skill} />);
 
     const tag = document.querySelector('.skill-tag');
     expect(tag).toHaveClass('skill-tag--lg');
@@ -33,7 +28,7 @@ describe('SkillTag', () => {
       category: ['Languages'],
     };
 
-    render(<SkillTag data={skill} categories={mockCategories} />);
+    render(<SkillTag data={skill} />);
 
     const tag = document.querySelector('.skill-tag');
     expect(tag).toHaveClass('skill-tag--md');
@@ -42,32 +37,22 @@ describe('SkillTag', () => {
   it('applies small size class for competency 3 or below', () => {
     const skill = { title: 'Ruby', competency: 3, category: ['Languages'] };
 
-    render(<SkillTag data={skill} categories={mockCategories} />);
+    render(<SkillTag data={skill} />);
 
     const tag = document.querySelector('.skill-tag');
     expect(tag).toHaveClass('skill-tag--sm');
   });
 
-  it('sets category color as CSS variable', () => {
-    const skill = { title: 'Python', competency: 5, category: ['Languages'] };
-
-    render(<SkillTag data={skill} categories={mockCategories} />);
-
-    const tag = document.querySelector('.skill-tag') as HTMLElement;
-    expect(tag.style.getPropertyValue('--tag-color')).toBe('#6968b3');
-  });
-
-  it('uses first matching category color for multi-category skills', () => {
+  it('leaves its colour to the stylesheet, the same for every category', () => {
     const skill = {
       title: 'Python',
       competency: 5,
       category: ['Languages', 'ML Engineering'],
     };
 
-    render(<SkillTag data={skill} categories={mockCategories} />);
+    render(<SkillTag data={skill} />);
 
     const tag = document.querySelector('.skill-tag') as HTMLElement;
-    // Should use Languages color since it's first in categories list
-    expect(tag.style.getPropertyValue('--tag-color')).toBe('#6968b3');
+    expect(tag.getAttribute('style')).toBeNull();
   });
 });

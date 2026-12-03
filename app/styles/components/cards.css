@@ -56,7 +56,7 @@
 }
 
 .project-card {
-  background: transparent;
+  background: var(--color-bg);
   border-radius: 0;
   overflow: hidden;
   border: var(--rule) solid var(--color-border);
@@ -64,30 +64,21 @@
   transition: border-color var(--duration-fast) var(--ease-out);
 }
 
-.project-card:hover {
-  background-color: var(--color-accent);
+/* A linked card lights its frame and its title, like a selected object. */
+.project-card:has(.project-card-link):hover {
   border-color: var(--color-accent);
 }
 
+.project-card:has(.project-card-link):hover .project-card-name {
+  color: var(--color-accent);
+}
+
+/* The cover art, shown as it is: a panel of its own beside the text
+   (see the grid below), not a blurred backdrop fading in behind it. */
 .project-card-background {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  z-index: 0;
-  filter: blur(1.5px) contrast(115%) saturate(30%);
-}
-
-.project-card-background:hover {
-  filter: blur(0px) brightness(110%);
-}
-
-.project-card-background::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, var(--color-bg) 60%, transparent 100%);
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface-subtle);
 }
 
 /* Full card link wrapper */
@@ -121,16 +112,34 @@
   position: relative;
 }
 
-/* The cover art sits behind the card and fades in from the right (see
-   .project-card-background::after, opaque up to 60%). Every text row is
-   capped to that opaque band. A fixed padding on the overview alone left
-   the title free to run across the art, and on narrow cards squeezed the
-   overview to one word per line. */
-.project-card-tag,
-.project-card-name,
-.project-card-studio,
-.project-card-overview {
-  max-width: 60%;
+/* Desktop: the text takes the left three fifths, and the art fills the
+   right two to the card's edges, behind a hairline. Narrower, the panel
+   would turn portrait and crop most of the art, so it stays a banner.
+   The banners fade out towards their left edge, and a short card would
+   show that fade, so a card is never shorter than the art's right half
+   needs. */
+@media (min-width: 1024px) {
+  .project-card-content {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    /* Tag, name, studio, overview, and an empty last row that takes up
+       any height the minimum adds. */
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: var(--project-card-padding);
+    min-height: 12rem;
+  }
+
+  .project-card-content > :not(.project-card-background) {
+    grid-column: 1;
+  }
+
+  .project-card-background {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin: calc(-1 * var(--project-card-padding));
+    margin-left: 0;
+    border-left: var(--rule) solid var(--color-border);
+  }
 }
 
 .project-card-affordance {
@@ -167,18 +176,21 @@
   font-family: var(--font-display);
   font-size: var(--text-lg);
   font-weight: var(--font-weight-bold);
+  line-height: 1.2;
   letter-spacing: var(--tracking-tight);
+  color: var(--color-fg-bold);
   position: relative;
   z-index: 1;
   pointer-events: none;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
+/* The studio is a credit, not a heading: quiet mono under the title. */
 .project-card-studio {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
-  color: var(--color-accent);
-  font-style: italic;
+  color: var(--color-fg-light);
   font-weight: var(--font-weight-normal);
   position: relative;
   z-index: 1;
@@ -222,55 +234,24 @@
   /* The banners hold their art in the right half; a taller card crops
      the sides, so keep the art rather than the empty left edge. */
   object-position: right center;
-  top: auto;
-  overflow: hidden;
-  background: var(--color-surface-subtle);
-  z-index: 0;
-  transition: filter var(--duration-normal) var(--ease-out);
+  inset: 0;
 }
 
-.project-card--linked:hover .project-card-image img,
-.project-card--linked:focus-within .project-card-image img {
-  filter: grayscale(0) contrast(1);
-}
-
-/* Without a pointer there is no hover to reveal the developed image, so
-   touch users would only ever see greyscale. */
-@media (hover: none) {
-  .project-card-image img {
-    filter: none;
-  }
-}
-
-/* Phones: a card is too narrow to share its width between art and text,
-   so the cover becomes a banner above the text instead of a backdrop
-   behind it. */
-@media (max-width: 640px) {
+/* Phones and tablets: a card is too narrow to share its width between art
+   and text, so the cover becomes a banner above the text. */
+@media (max-width: 1023px) {
   .project-card-content {
     display: flex;
     flex-direction: column;
     background: var(--color-bg);
   }
 
-  .project-card-tag,
-  .project-card-name,
-  .project-card-studio,
-  .project-card-overview {
-    max-width: none;
-  }
-
   .project-card-background {
-    position: relative;
     order: -1;
     aspect-ratio: 5 / 2;
     margin: calc(-1 * var(--project-card-padding));
     margin-bottom: var(--spacing-5);
     border-bottom: var(--rule) solid var(--color-border);
-    filter: none;
-  }
-
-  .project-card-background::after {
-    content: none;
   }
 }
 

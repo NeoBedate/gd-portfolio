@@ -53,18 +53,15 @@
   margin: 0;
 }
 
+/* Ragged, at a reading measure, centred under the title: justified, it
+   opened wide gaps around long words such as AHEARTFULOFGAMES. */
 .experience-summary {
+  max-width: 68ch;
+  margin-inline: auto;
   font-size: var(--text-md);
-  text-align: justify;
 }
 
 @media (max-width: 735px) {
-  /* Justified text on a phone opens wide gaps around long words such as
-     AHEARTFULOFGAMES. */
-  .experience-summary {
-    text-align: start;
-  }
-
   .experience-page .courses .course-list {
     grid-template-columns: 1fr;
   }
@@ -88,71 +85,43 @@
 
 /* Navigation bar that sticks on the upper part of the screen. */
 
-/* Section index — a row of mono labels on a rule, not a pill bar. */
+/* Section index — switches on a rule, like the About page's and the case
+   studies' (utilities.css styles the links). */
 .experience-nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  /* Row gap matters: the links wrap below ~375px, and the active indicator
-     used to be positioned relative to the bar rather than the link, so it
-     drew straight through the second row. */
-  gap: 0.5rem 1.75rem;
+  gap: 0.25rem;
   margin-top: var(--spacing-8);
   margin-bottom: var(--spacing-4);
   position: sticky;
   top: var(--header-height);
   z-index: var(--z-sticky);
   background-color: color-mix(in srgb, var(--color-bg-alt) 97%, transparent);
-  padding: 0.75rem 0;
+  padding: 0.5rem 0;
   border-top: var(--rule) solid var(--color-border);
   border-bottom: var(--rule) solid var(--color-border);
 }
 
+/* Phones: one row that scrolls sideways, as on the About page, so the
+   sticky bar never grows to two rows. Centred with auto margins, which
+   fall to zero once the row overflows, so the first link stays reachable. */
 @media (max-width: 735px) {
   .experience-nav {
     top: var(--header-height-mobile);
-    gap: 0 1rem;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: thin;
   }
-}
 
-.experience-nav-link {
-  position: relative;
-  padding: 0.25rem 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-label);
-  color: var(--color-fg-light);
-  background: transparent;
-  background-image: none;
-  border: none;
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
-}
+  .experience-nav > :first-child {
+    margin-inline-start: auto;
+  }
 
-.experience-nav-link:hover {
-  color: var(--color-fg-bold);
-  background: transparent;
-}
-
-.experience-nav-link.active {
-  color: var(--color-accent);
-}
-
-/* Anchored to the link itself, so a wrapped row underlines its own item. */
-.experience-nav-link.active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--rule-strong);
-  background: var(--color-accent);
-}
-
-.experience-nav-link:focus-visible {
-  outline: var(--rule-strong) solid var(--color-accent);
-  outline-offset: 3px;
+  .experience-nav > :last-child {
+    margin-inline-end: auto;
+  }
 }
 
 /* ========================================
@@ -239,7 +208,15 @@
   margin: 0;
   line-height: 1.7;
   margin-bottom: 1.5rem;
-  text-align: justify;
+  max-width: 68ch;
+}
+
+/* The company blurb is Markdown, whose own <p> the browser lifts out of
+   .resume-summary (a <p> can't hold one), so it takes the measure itself.
+   The bullets keep the same measure. */
+.resume-container .description,
+.resume-container .points {
+  max-width: 68ch;
 }
 
 .resume-exp {
