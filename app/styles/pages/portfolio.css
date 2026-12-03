@@ -50,37 +50,45 @@
   margin-bottom: var(--spacing-6);
 }
 
-/* The credits block: studio, publisher, platforms, release… */
+/* The credits block: studio, publisher, platforms, release… as a spec
+   table, like the home page's numbers. The cells grow to fill each row,
+   so the 1px gap over a border-coloured box draws whole rules however
+   many facts a game has and however they wrap. */
 .case-study-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--spacing-4) var(--spacing-6);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rule);
   margin: var(--spacing-5) 0 var(--spacing-4);
-  padding: var(--spacing-4) 0;
-  border-block: var(--rule) solid var(--color-border);
-}
-
-/* Long values get two columns, which on a phone is the whole row. */
-.case-study-fact--wide {
-  grid-column: span 2;
+  border: var(--rule) solid var(--color-border);
+  background: var(--color-border);
 }
 
 .case-study-fact {
+  flex: 1 1 8rem;
   min-width: 0;
+  padding: 0.75rem 1rem;
+  background: var(--color-bg);
+}
+
+/* Long values (a studio name in capitals, the platform list) start twice
+   as wide. */
+.case-study-fact--wide {
+  flex-basis: 16rem;
 }
 
 .case-study-fact dt {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  color: var(--color-accent);
+  color: var(--color-fg-light);
 }
 
 .case-study-fact dd {
-  margin: 0.2rem 0 0;
+  margin: 0.25rem 0 0;
   overflow-wrap: anywhere;
   font-size: var(--text-base);
-  color: var(--color-text);
+  line-height: var(--leading-snug);
+  color: var(--color-fg-bold);
 }
 
 .case-study-role-detail {
@@ -120,7 +128,7 @@
   padding: var(--spacing-5);
   border: var(--rule) solid var(--color-border);
   border-top: var(--rule-strong) solid var(--color-accent);
-  background: var(--color-surface-subtle);
+  background: var(--color-bg);
 }
 
 .case-study-card dt {
@@ -193,16 +201,19 @@
     border-color var(--duration-fast) var(--ease-out);
 }
 
+/* Labelled like the facts above it. */
 .game-detail-tech-label {
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--text-base);
-  padding: 0.35rem;
-  color: var(--color-accent);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-fg-light);
 }
 
 .game-detail-tech {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.625rem;
   margin-top: 1rem;
   margin-bottom: -0.5rem;
@@ -250,23 +261,30 @@
   transition: background 0.2s;
 }
 
+/* Play: a lit switch over the still, like the primary button. */
 .game-detail-play-btn-icon {
   width: 4rem;
   height: 4rem;
-  border-radius: 50%;
-  background: var(--color-bg-alt);
-  border: 2px solid var(--color-fg-light);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-fill);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
-  color: #fff;
-  transition: transform 0.15s;
+  color: var(--color-on-accent);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.game-detail-play-btn-icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.2rem;
+  fill: currentColor;
+  stroke: none;
 }
 
 .game-detail-play-btn:hover .game-detail-play-btn-icon,
 .game-detail-play-btn:focus-visible .game-detail-play-btn-icon {
-  transform: scale(1.2);
+  background: var(--color-accent-fill-hover);
 }
 
 .game-detail-video {
@@ -287,25 +305,61 @@
   pointer-events: none;
 }
 
-.game-detail-img-btn {
-  width: 4rem;
-  height: 4rem;
-  background: var(--surface);
-  color: var(--color-accent-border);
-  cursor: pointer;
+/* Media controls (screenshot and gallery arrows, the lightbox's buttons):
+   small squared switches, the same as the site's buttons, with the
+   icon in the ink. The icons' own fill and stroke give way to these. */
+.game-detail-img-btn,
+.game-detail-section-nav-btn,
+.lightbox-close,
+.lightbox-step {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--rule) solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-fg-bold);
+  cursor: pointer;
   transition:
-    background 0.2s,
-    color 0.2s;
-  pointer-events: all;
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
 .game-detail-img-btn:hover,
-.game-detail-img-btn:focus-visible {
-  transform: scale(1.2);
+.game-detail-img-btn:focus-visible,
+.game-detail-section-nav-btn:hover,
+.game-detail-section-nav-btn:focus-visible,
+.lightbox-close:hover,
+.lightbox-close:focus-visible,
+.lightbox-step:hover,
+.lightbox-step:focus-visible {
+  border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+.game-detail-img-btn svg,
+.game-detail-section-nav-btn svg,
+.lightbox-close svg,
+.lightbox-step svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The close icon is two strokes, not a filled shape. */
+.lightbox-close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.game-detail-img-btn {
+  pointer-events: all;
 }
 
 .game-detail-img-btn:disabled {
@@ -405,10 +459,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 0.75rem;
   grid-template-rows: repeat(2, 1fr);
 }
 
+/* Capped at a reading measure: beside an image the column is narrower
+   than this anyway, and alone it would otherwise run the full page. */
 .game-detail-section-task {
+  max-width: 68ch;
   font-family: var(--font-body);
   font-size: var(--text-md);
   color: var(--color-text);
@@ -435,36 +493,25 @@
   padding: 1rem;
 }
 
-.game-detail-section-nav-btn {
-  flex-shrink: 0;
-  width: 2.2rem;
-  height: 2.2rem;
-  background: var(--surface);
-  color: var(--color-accent-border);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-
 .game-detail-section-gifs a {
   width: 46%;
   aspect-ratio: 16/9;
   object-fit: cover;
   display: block;
-  padding: 0.5rem;
   cursor: pointer;
-  border: 2px solid var(--color-accent-border);
+  border: var(--rule) solid var(--color-border);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.game-detail-section-gifs a:hover,
+.game-detail-section-gifs a:focus-visible {
+  border-color: var(--color-accent);
 }
 
 .game-detail-section-caption {
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-fg-light);
-  font-style: italic;
   text-align: center;
   padding: 0.5rem;
 }
@@ -474,12 +521,6 @@
   gap: 0.5rem;
   justify-content: center;
   margin-top: 0.6rem;
-}
-
-.game-detail-section-nav-btn:hover,
-.game-detail-section-nav-btn:focus-visible {
-  transform: scale(1.2);
-  color: var(--color-accent);
 }
 
 .game-detail-section-nav-btn:disabled {
@@ -555,7 +596,6 @@
 
 .case-study-video-credit {
   font-size: var(--text-sm);
-  font-style: italic;
   color: var(--color-fg-light);
 }
 
@@ -626,7 +666,7 @@
 
 .case-study-walkthrough-poster:hover .game-detail-play-btn-icon,
 .case-study-walkthrough-poster:focus-visible .game-detail-play-btn-icon {
-  transform: scale(1.2);
+  background: var(--color-accent-fill-hover);
 }
 
 .case-study-walkthrough-poster:focus-visible {
@@ -791,7 +831,8 @@
 
 /* ========================================
    ON THIS PAGE (sticky table of contents)
-   Same look as the About page's section index.
+   A strip of switches under the header; the section being read is the
+   one lit, like a selected object in an editor's outliner.
    ======================================== */
 
 .case-study-toc {
@@ -810,52 +851,49 @@
   display: none;
 }
 
-/* Wide screens: the links wrap, so all of them show at once. */
+/* Wide screens: the links wrap, so all of them show at once; the bar may
+   take two rows, and CaseStudyToc publishes its height (--toc-height). */
 .case-study-toc ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.75rem;
+  gap: 0.25rem;
   margin: 0;
-  padding: 0.75rem 0;
+  padding: 0.5rem 0;
   list-style: none;
 }
 
 .case-study-toc-link {
-  position: relative;
   display: inline-block;
-  padding: 0.25rem 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
+  padding: 0.3rem 0.6rem;
+  border: var(--rule) solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-snug);
   color: var(--color-fg-light);
   background-image: none;
   text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .case-study-toc-link:hover {
+  border-color: var(--color-control-border);
   color: var(--color-fg-bold);
 }
 
 .case-study-toc-link[aria-current] {
-  color: var(--color-accent);
+  border-color: var(--color-accent-fill);
+  background-color: var(--color-accent-fill);
+  color: var(--color-on-accent);
 }
 
-.case-study-toc-link[aria-current]::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--rule-strong);
-  background: var(--color-accent);
-}
-
-/* A section reached from the table of contents lands below the site
-   header and the bar. */
+/* A section reached from the table of contents lands just below the site
+   header and the bar, however many rows the bar takes. */
 .case-study .game-detail-section-title {
-  scroll-margin-top: calc(var(--header-height) + 4rem);
+  scroll-margin-top: calc(var(--header-height) + var(--toc-height, 3rem) + var(--spacing-4));
 }
 
 /* Phones: one row that scrolls sideways under a thumb, keeping the bar
@@ -871,7 +909,9 @@
   }
 
   .case-study .game-detail-section-title {
-    scroll-margin-top: calc(var(--header-height-mobile) + 4rem);
+    scroll-margin-top: calc(
+      var(--header-height-mobile) + var(--toc-height, 3rem) + var(--spacing-4)
+    );
   }
 }
 
@@ -934,7 +974,6 @@ video.lightbox-media {
   gap: 0.25rem;
   max-width: var(--measure-read);
   font-size: var(--text-sm);
-  font-style: italic;
   text-align: center;
   color: var(--color-fg-light);
 }
@@ -947,30 +986,20 @@ video.lightbox-media {
   color: var(--color-accent);
 }
 
+/* Squared switches, styled with the other media controls above. */
 .lightbox-close,
 .lightbox-step {
   position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  cursor: pointer;
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
 }
 
 .lightbox-close {
   top: var(--spacing-4);
   right: var(--spacing-4);
-  color: var(--color-text);
 }
 
 .lightbox-step {
   top: 50%;
   transform: translateY(-50%);
-  color: var(--color-accent-border);
 }
 
 .lightbox-step--previous {
@@ -979,13 +1008,6 @@ video.lightbox-media {
 
 .lightbox-step--next {
   right: var(--spacing-4);
-}
-
-.lightbox-close:hover,
-.lightbox-close:focus-visible,
-.lightbox-step:hover,
-.lightbox-step:focus-visible {
-  color: var(--color-accent);
 }
 
 /* Phones: the media takes the full width, with the arrows on the bottom
@@ -1021,7 +1043,7 @@ video.lightbox-media {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 2px solid var(--color-accent-border);
+  border: var(--rule) solid var(--color-border);
   background: var(--color-bg-alt);
   user-select: none;
 }
@@ -1051,7 +1073,8 @@ video.lightbox-media {
   pointer-events: none;
 }
 
-/* The grip: a round handle in the middle of the divider. */
+/* The grip: a square handle in the middle of the divider, like the pivot
+   in a section heading. */
 .before-after-divider::after {
   content: '';
   position: absolute;
@@ -1061,7 +1084,7 @@ video.lightbox-media {
   height: 2.75rem;
   transform: translate(-50%, -50%);
   border: var(--rule-strong) solid var(--color-accent-fill);
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   background: var(--color-bg);
   box-shadow: 0 0 0 var(--rule) var(--color-bg);
 }
@@ -1118,7 +1141,7 @@ video.lightbox-media {
   max-width: 48rem;
   margin: 0 auto;
   overflow: hidden;
-  border: 2px solid var(--color-accent-border);
+  border: var(--rule) solid var(--color-border);
   background: var(--color-map-casing);
 }
 
@@ -1296,20 +1319,20 @@ video.lightbox-media {
   color: var(--color-fg-light);
 }
 
+/* Each beat a blockout volume: a tinted box with an accent outline, so
+   neighbours stay apart by their own edges. */
 .beat-chart-bar {
   position: absolute;
   bottom: 0;
   box-sizing: border-box;
-  /* The page colour between neighbours keeps beats apart. */
-  border-left: 1px solid var(--color-bg-alt);
-  border-right: 1px solid var(--color-bg-alt);
-  border-radius: 4px 4px 0 0;
-  background: var(--color-accent-fill);
-  transition: background-color 0.15s ease;
+  border: 1.5px solid var(--color-accent-fill);
+  border-bottom: 0;
+  background: var(--color-accent-dim);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .beat-chart-bar:hover {
-  background: var(--color-accent-fill-hover);
+  background: color-mix(in srgb, var(--color-accent-fill) 34%, transparent);
 }
 
 .beat-chart-number {
@@ -1770,7 +1793,7 @@ video.lightbox-media {
   display: inline-block;
   width: 1.25rem;
   height: 0.75rem;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .pipeline-swatch[data-owner='design'],
@@ -1787,7 +1810,7 @@ video.lightbox-media {
   );
 }
 
-/* A diamond: a small square turned 45°, ringed in the page colour so it
+/* A diamond: a small square turned 45°, ringed in the sheet colour so it
    stays clear where it sits on a bar's end. */
 .pipeline-diamond {
   display: inline-block;
@@ -1795,7 +1818,7 @@ video.lightbox-media {
   width: 0.625rem;
   height: 0.625rem;
   background: var(--color-fg-bold);
-  box-shadow: 0 0 0 2px var(--color-bg-alt);
+  box-shadow: 0 0 0 2px var(--color-bg);
   transform: rotate(45deg);
 }
 
@@ -1880,7 +1903,7 @@ video.lightbox-media {
   position: absolute;
   top: 0;
   bottom: 0;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
 }
 
 .pipeline-diamond-on-track {
@@ -1935,5 +1958,30 @@ video.lightbox-media {
 
   .pipeline-review {
     align-self: start;
+  }
+}
+
+/* ========================================
+   CHART SHEETS
+   The beat charts, the metrics sheet, the camera diagrams and the
+   pipeline each sit on a sheet: the surface colour inside a hairline,
+   like the spec table at the top of the page.
+   ======================================== */
+
+.beat-chart,
+.metrics-sheet,
+.camera-diagrams,
+.pipeline-chart {
+  padding: var(--spacing-5);
+  border: var(--rule) solid var(--color-border);
+  background: var(--color-bg);
+}
+
+@media (max-width: 480px) {
+  .beat-chart,
+  .metrics-sheet,
+  .camera-diagrams,
+  .pipeline-chart {
+    padding: var(--spacing-4) var(--spacing-3);
   }
 }
