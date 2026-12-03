@@ -52,104 +52,49 @@ export function MoonIcon({ size = 20, className }: IconProps) {
   );
 }
 
-export function LeftChevron({ size = 36, className }: IconProps) {
+/**
+ * The media controls' icons (previous, next, play, pause, close): one
+ * 2-unit line on a 24-unit grid, with sharp, mitred corners, like a level
+ * editor's toolbar. They draw in the text colour, so the CSS sets their
+ * colour in both themes.
+ */
+function MediaIcon({ size = 20, className, d }: IconProps & { d: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="var(--color-accent-dim)"
-      stroke="var(--color-accent)"
-      strokeWidth="1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="miter"
+      strokeMiterlimit="10"
+      strokeLinecap="butt"
       className={className}
       aria-hidden="true"
     >
-      <path d="M17 6h-6a1 1 0 0 0 -.78 .375l-4 5a1 1 0 0 0 0 1.25l4 5a1 1 0 0 0 .78 .375h6l.112 -.006a1 1 0 0 0 .669 -1.619l-3.501 -4.375l3.5 -4.375a1 1 0 0 0 -.78 -1.625z" />
+      <path d={d} />
     </svg>
   );
 }
 
-export function RightChevron({ size = 36, className }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="var(--color-accent-dim)"
-      stroke="var(--color-accent)"
-      strokeWidth="1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M7 6l-.112 .006a1 1 0 0 0 -.669 1.619l3.501 4.375l-3.5 4.375a1 1 0 0 0 .78 1.625h6a1 1 0 0 0 .78 -.375l4 -5a1 1 0 0 0 0 -1.25l-4 -5a1 1 0 0 0 -.78 -.375h-6z" />
-    </svg>
-  );
+export function PreviousIcon(props: IconProps) {
+  return <MediaIcon {...props} d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5" />;
 }
 
-export function CloseChevron({ size = 36, className }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="var(--color-accent-dim)"
-      stroke="var(--color-accent)"
-      strokeWidth="1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M18 6l-12 12" />
-      <path d="M6 6l12 12" />
-    </svg>
-  );
+export function NextIcon(props: IconProps) {
+  return <MediaIcon {...props} d="M4 12h15.5M13 5.5l6.5 6.5-6.5 6.5" />;
 }
 
-export function PauseIcon({ size = 48, className }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="var(--color-accent-dim)"
-      stroke="var(--color-accent)"
-      strokeWidth="1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect x="6" y="4" width="4" height="16" rx="1" />
-      <rect x="14" y="4" width="4" height="16" rx="1" />
-    </svg>
-  );
+export function PlayIcon(props: IconProps) {
+  return <MediaIcon {...props} d="M6.5 4v16l13-8z" />;
 }
 
-export function PlayChevron({ size = 48, className }: IconProps) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="var(--color-accent-dim)"
-      stroke="var(--color-accent)"
-      strokeWidth="1"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" />
-    </svg>
-  );
+export function PauseIcon(props: IconProps) {
+  return <MediaIcon {...props} d="M5 4h5v16H5zM14 4h5v16h-5z" />;
+}
+
+export function CloseIcon(props: IconProps) {
+  return <MediaIcon {...props} d="M5 5l14 14M19 5 5 19" />;
 }

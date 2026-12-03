@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import CaseStudyList from '@/components/CaseStudy/CaseStudyList';
 import CaseStudyRole from '@/components/CaseStudy/CaseStudyRole';
@@ -364,8 +364,10 @@ describe('ScreenshotViewer', () => {
     render(<ScreenshotViewer name="Game" images={images} alts={alts} />);
 
     expect(screen.getByRole('img')).toHaveAttribute('alt', 'Logo.');
+    expect(screen.getByText('1 / 3')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Next screenshot' }));
     expect(screen.getByRole('img')).toHaveAttribute('alt', 'A rooftop.');
+    expect(screen.getByText('2 / 3')).toBeInTheDocument();
     fireEvent.click(
       screen.getByRole('button', { name: 'Previous screenshot' }),
     );
@@ -431,5 +433,65 @@ describe('SectionGallery', () => {
     );
 
     expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  describe('with clips', () => {
+    const clips = [
+      ['/one.mp4', '/two.mp4'],
+      ['/three.webp', '/four.webp'],
+    ];
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it('orders its controls previous, pause, next; the switch pauses the clips', () => {
+      const pause = vi
+        .spyOn(HTMLMediaElement.prototype, 'pause')
+        .mockImplementation(() => {});
+      render(<SectionGallery pairs={clips} alts={alts} captions={captions} />);
+
+      expect(
+        screen.getAllByRole('button').map((b) => b.getAttribute('aria-label')),
+      ).toEqual(['Previous images', 'Pause the clips', 'Next images']);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Pause the clips' }));
+      expect(pause).toHaveBeenCalledTimes(2);
+      expect(
+        screen.getByRole('button', { name: 'Play the clips' }),
+      ).toBeInTheDocument();
+
+      // The setting holds while the visitor steps through.
+      fireEvent.click(screen.getByRole('button', { name: 'Next images' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Next images' }));
+      expect(
+        screen.getByRole('button', { name: 'Play the clips' }),
+      ).toBeInTheDocument();
+    });
+
+    it('starts paused for visitors who ask for reduced motion', () => {
+      vi.spyOn(window, 'matchMedia').mockImplementation(
+        (query: string) =>
+          ({
+            matches: query.includes('reduce'),
+            media: query,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+          }) as unknown as MediaQueryList,
+      );
+      render(
+        <SectionGallery
+          pairs={clips.slice(0, 1)}
+          alts={alts.slice(0, 1)}
+          captions={captions.slice(0, 1)}
+        />,
+      );
+
+      // A single pair: no arrows, just the switch, offering to play.
+      expect(screen.getAllByRole('button')).toHaveLength(1);
+      expect(
+        screen.getByRole('button', { name: 'Play the clips' }),
+      ).toBeInTheDocument();
+    });
   });
 });

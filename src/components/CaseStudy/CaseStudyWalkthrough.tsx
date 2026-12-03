@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { PlayChevron } from '@/components/Icons';
+import { PlayIcon } from '@/components/Icons';
 import { t } from '@/data/i18n/ui';
 import type { Walkthrough } from '@/data/projects';
 import type { Lang } from '@/lib/i18n';
@@ -102,7 +102,7 @@ export default function CaseStudyWalkthrough({
                 decoding="async"
               />
               <span className="game-detail-play-btn-icon" aria-hidden="true">
-                <PlayChevron />
+                <PlayIcon />
               </span>
               <span className="case-study-walkthrough-duration">
                 {current.duration}

@@ -54,14 +54,10 @@
    Primary and secondary button variants
    ======================================== */
 
-  .button-primary {
-    background: var(--color-accent);
-    color: #ffffff;
-  }
-
-  .button-primary:hover {
-    background: color-mix(in srgb, var(--color-accent) 80%, black);
-  }
+  /* Primary is the lit switch: .button itself (accent fill, on-accent
+     ink). It used to repaint the fill with --color-accent under a fixed
+     white, which put white on the dark palette's light magenta in the
+     hero: 2.2:1. */
 
   /* Secondary — the same switch, unlit. */
   .button-secondary {

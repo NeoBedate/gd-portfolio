@@ -119,9 +119,9 @@ const Skills: React.FC<SkillsProps> = ({ skills, categories, lang = 'en' }) => {
         {Object.entries(groupedSkills).map(([categoryName, categorySkills]) => {
           return (
             <div key={categoryName} className="skill-group">
-              <h4 className="skill-group-title">
+              <h3 className="skill-group-title">
                 {skillCategoryLabel(categoryName, lang)}
-              </h4>
+              </h3>
               <div className="skill-tags">
                 {categorySkills.map((skill) => (
                   <SkillTag key={skill.title} data={skill} />

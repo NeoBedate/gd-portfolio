@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { PauseIcon, PlayChevron } from '@/components/Icons';
+import { PauseIcon, PlayIcon } from '@/components/Icons';
 import { t } from '@/data/i18n/ui';
 import type { Lang } from '@/lib/i18n';
 
@@ -81,7 +81,7 @@ export default function HeroSizzle({ src, poster, lang }: HeroSizzleProps) {
         onClick={toggle}
         aria-label={playing ? text.pauseVideo : text.playVideo}
       >
-        {playing ? <PauseIcon size={18} /> : <PlayChevron size={18} />}
+        {playing ? <PauseIcon /> : <PlayIcon />}
       </button>
     </>
   );

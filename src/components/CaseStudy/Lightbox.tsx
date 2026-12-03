@@ -13,7 +13,7 @@ import {
   useState,
 } from 'react';
 
-import { CloseChevron, LeftChevron, RightChevron } from '@/components/Icons';
+import { CloseIcon, NextIcon, PreviousIcon } from '@/components/Icons';
 import { t } from '@/data/i18n/ui';
 import { useLang } from '@/hooks/useLang';
 import { isVideo, posterFor } from '@/lib/media';
@@ -133,41 +133,45 @@ export function LightboxProvider({ items, children }: LightboxProviderProps) {
           <>
             <button
               type="button"
-              className="lightbox-close"
+              className="media-control lightbox-close"
               onClick={close}
               aria-label={text.closeLightbox}
             >
-              <CloseChevron />
+              <CloseIcon />
             </button>
             <figure className="lightbox-figure">
               <LightboxMedia item={item} />
-              <figcaption className="lightbox-caption">
-                {item.caption && <span>{item.caption}</span>}
-                <span className="lightbox-counter">
-                  {index + 1} / {items.length}
-                </span>
-              </figcaption>
+              {item.caption && (
+                <figcaption className="lightbox-caption">
+                  {item.caption}
+                </figcaption>
+              )}
             </figure>
-            {items.length > 1 && (
-              <>
+            <div className="media-controls">
+              {items.length > 1 && (
                 <button
                   type="button"
-                  className="lightbox-step lightbox-step--previous"
+                  className="media-control"
                   onClick={() => step(-1)}
                   aria-label={text.previousItem}
                 >
-                  <LeftChevron />
+                  <PreviousIcon />
                 </button>
+              )}
+              <p className="media-controls-count">
+                {index + 1} / {items.length}
+              </p>
+              {items.length > 1 && (
                 <button
                   type="button"
-                  className="lightbox-step lightbox-step--next"
+                  className="media-control"
                   onClick={() => step(1)}
                   aria-label={text.nextItem}
                 >
-                  <RightChevron />
+                  <NextIcon />
                 </button>
-              </>
-            )}
+              )}
+            </div>
           </>
         )}
       </dialog>

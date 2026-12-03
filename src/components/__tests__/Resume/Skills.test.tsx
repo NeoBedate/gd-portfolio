@@ -104,6 +104,16 @@ describe('Skills', () => {
     expect(groupTitles.length).toBeGreaterThan(0);
   });
 
+  it('heads each group one level below the section', () => {
+    render(<Skills skills={mockSkills} categories={mockCategories} />);
+
+    const groupTitles = [...document.querySelectorAll('.skill-group-title')];
+    expect(groupTitles.length).toBeGreaterThan(0);
+    for (const title of groupTitles) {
+      expect(title.tagName).toBe('H3');
+    }
+  });
+
   it('sorts skills by competency (highest first)', () => {
     render(<Skills skills={mockSkills} categories={mockCategories} />);
 

@@ -16,7 +16,8 @@
 .skills-section,
 .courses-section,
 .references-section {
-  scroll-margin-top: calc(var(--header-height) * 2);
+  /* The root's scroll-padding clears the header and the bar (reset.css). */
+  scroll-margin-top: var(--spacing-4);
 }
 
 .experience-content .education .title h2,
@@ -112,7 +113,12 @@
     flex-wrap: nowrap;
     justify-content: flex-start;
     overflow-x: auto;
-    scrollbar-width: thin;
+    /* No scrollbar, as on the About page and the case studies. */
+    scrollbar-width: none;
+  }
+
+  .experience-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .experience-nav > :first-child {
@@ -186,18 +192,36 @@
   width: 75%;
 }
 
+/* The dates were an <h2>, which announced every date range as a section
+   heading; they keep the weight they had then. */
 .resume-daterange {
   justify-content: center;
   margin: 0 auto;
+  font-weight: var(--font-weight-bold);
   text-wrap-mode: nowrap;
 }
 
+/* Each job's heading (an <h3> under Resume), set as the paragraph it
+   used to be: the text face at the running size, with the prose link's
+   underline (base/links.css). */
 .resume-compName {
+  font: inherit;
   font-family: var(--font-display);
+  letter-spacing: inherit;
+  text-wrap: pretty;
   margin: 0 auto;
   text-align: left;
   margin-top: 1rem;
   margin-bottom: 1rem;
+}
+
+.resume-compName a {
+  color: var(--color-text);
+  font-weight: inherit;
+}
+
+.resume-compName a:hover {
+  color: var(--color-accent-hover);
 }
 
 .resume-summary {
@@ -209,12 +233,18 @@
   line-height: 1.7;
   margin-bottom: 1.5rem;
   max-width: 68ch;
+  text-wrap: pretty;
 }
 
-/* The company blurb is Markdown, whose own <p> the browser lifts out of
-   .resume-summary (a <p> can't hold one), so it takes the measure itself.
-   The bullets keep the same measure. */
-.resume-container .description,
+/* The roles held at one company, each a block of its own with its bullet
+   list. This was a <ul> holding <section>s, which is no list at all; it
+   keeps the box the list gave it. The bullets keep the reading measure. */
+.resume-roles {
+  margin: 0 0 var(--spacing-element);
+  padding-left: 1em;
+  max-width: 68ch;
+}
+
 .resume-container .points {
   max-width: 68ch;
 }
@@ -414,6 +444,7 @@
 .courses .course-number {
   display: block;
   margin: 0;
+  line-height: var(--leading-tight);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--font-weight-medium);
