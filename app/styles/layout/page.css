@@ -1,6 +1,8 @@
 /* ========================================
    PAGE LAYOUT
-   Page containers and section layouts
+   Every page sits on the column grid (spacing.css): the same outer
+   margins and maximum width as the header and the footer, titles on the
+   left edge, and prose at the reading width.
    ======================================== */
 
 /* Page container - flex column for sticky footer.
@@ -16,57 +18,37 @@
   overflow-x: clip;
 }
 
-@media (max-width: 735px) {
+@media (max-width: 639px) {
   .page-container {
     min-height: calc(100dvh - var(--header-height-mobile));
   }
 }
 
-/* Main content area */
+/* Main content area: the grid's frame. Its edges are the grid's outer
+   columns, so a page's content needs no side padding of its own. */
 .page-main {
   flex: 1;
-  width: 100%;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--grid-margin), var(--grid-max));
+  margin-inline: auto;
+  padding-block: 2rem;
 }
 
-/* The hero grid needs room for a full-measure readout strip
-   alongside its portrait. */
-.page-main--hero {
-  max-width: var(--measure-page);
+@media (min-width: 640px) {
+  .page-main {
+    padding-block: 3rem;
+  }
 }
 
 /* The home hero runs up to the header, so the page drops its top padding
-   there. Two classes, to beat the wider-screen padding below. */
+   there. Two classes, to beat the wider-screen padding above. */
 .page-main.page-main--hero {
   padding-top: 0;
 }
 
-.page-main--about {
-  max-width: var(--measure-page);
-}
-
-.page-main--experience {
-  max-width: var(--measure-page);
-}
-
-.page-main--portfolio {
-  max-width: var(--measure-wide);
-}
-
-.page-main--archive {
-  max-width: var(--measure-wide);
-}
-
-@media screen and (min-width: 736px) {
-  .page-main {
-    padding: 3rem 2rem;
-  }
-}
-
 /* Page header styles */
 .page-title {
-  text-align: center;
+  text-align: left;
   font-size: var(--text-3xl);
   font-weight: var(--font-weight-black);
   margin-bottom: var(--spacing-10);

@@ -426,7 +426,7 @@
   overscroll-behavior: contain;
 }
 
-@media (max-width: 735px) {
+@media (max-width: 639px) {
   .site-menu-scroll {
     max-height: calc(100dvh - var(--header-height-mobile) - var(--rule));
   }

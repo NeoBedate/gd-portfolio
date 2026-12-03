@@ -65,6 +65,7 @@
   .about-page,
   .writing-page,
   .post-page {
+    width: auto;
     max-width: none;
     margin: 0;
     padding: 0;

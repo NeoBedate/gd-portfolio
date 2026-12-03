@@ -69,16 +69,9 @@
 
   /* Skill section containers */
   .skill-button-container {
-    justify-content: center;
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
     margin-bottom: 1.5rem;
-  }
-
-  @media (max-width: 735px) {
-    .skill-button-container {
-      justify-content: center;
-    }
   }
 }
