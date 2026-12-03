@@ -87,11 +87,11 @@ describe('Hero', () => {
     expect(cv).toHaveTextContent('Descargar CV (PDF)');
   });
 
-  it('has decorative background elements', () => {
+  it('sits on the sizzle loop, hidden from screen readers', () => {
     render(<Hero />);
 
-    const bg = document.querySelector('.hero-bg');
-    expect(bg).toBeInTheDocument();
-    expect(bg).toHaveAttribute('aria-hidden', 'true');
+    const backdrop = document.querySelector('.hero > .hero-sizzle');
+    expect(backdrop).toBeInTheDocument();
+    expect(backdrop).toHaveAttribute('aria-hidden', 'true');
   });
 });

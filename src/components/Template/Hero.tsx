@@ -70,7 +70,6 @@ export default function Hero({ lang = 'en' }: { lang?: Lang }) {
         </div>
       </div>
 
-      <div className="hero-bg" aria-hidden="true" />
       <div className="hero-cta">
         <Link
           href={localizePath('/portfolio', lang)}

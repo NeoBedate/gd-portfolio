@@ -5,23 +5,51 @@
 
 /* ========================================
    HERO
-   Asymmetric: type holds the left and the portrait anchors the right.
+   Full bleed: the sizzle loop of my levels runs edge to edge behind the
+   name, under a dark veil. The hero reads the same in both themes, so it
+   takes the dark palette in light mode too (dark-mode.css). Type holds
+   the bottom left; the portrait stands beside it on wide screens.
    ======================================== */
 
 .hero {
   position: relative;
   isolation: isolate;
-  padding: 2rem 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* The page column's own side padding, so the hero's text lines up
+     with the sections below it. */
+  --hero-gutter: 1.5rem;
+  min-height: clamp(36rem, 84svh, 52rem);
+  /* Out of the page column to the window's edges, right under the header
+     (the home page drops its top padding, page.css). The page container
+     clips the scrollbar's width this overshoots by on desktop. */
+  margin: 0 calc(50% - 50vw);
+  padding: 7rem var(--hero-gutter) 2.5rem;
+  color: var(--color-text);
   text-align: left;
 }
 
-.hero-grid {
+.hero-grid,
+.hero-cta {
   position: relative;
   z-index: 1;
+  width: 100%;
+  max-width: calc(var(--measure-page) - 2 * var(--hero-gutter));
+  margin-inline: auto;
+}
+
+@media (min-width: 736px) {
+  .hero {
+    --hero-gutter: 2rem;
+  }
+}
+
+.hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.5rem;
-  align-items: start;
+  gap: 2.5rem;
+  align-items: end;
 }
 
 .hero-primary {
@@ -45,19 +73,7 @@
   text-wrap: balance;
 }
 
-/* Tagline — set in the body serif at reading size, measure-constrained. */
-.hero-tagline {
-  font-family: var(--font-body);
-  font-size: var(--text-lg);
-  color: var(--color-text);
-  max-width: 72ch;
-  margin: 0 0 0;
-  line-height: var(--leading-normal);
-  font-weight: var(--font-weight-normal);
-  text-wrap: pretty;
-}
-
-/* Headline — the three roles, set as a label under the name. */
+/* Headline: the three roles, set as a label under the name. */
 .hero-headline {
   display: block;
   margin-top: 1rem;
@@ -70,15 +86,28 @@
   text-wrap: balance;
 }
 
+/* Tagline: reading size, measure-constrained. */
+.hero-tagline {
+  max-width: 62ch;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
 .hero-tagline cite {
   font-style: italic;
 }
 
-/* Open to work — what I'm looking for, read before the CTAs. */
+/* Open to work: what I'm looking for, read before the CTAs. */
 .hero-status {
+  max-width: 62ch;
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: var(--rule) solid var(--color-border);
+  border-top: var(--rule) solid var(--color-border-alt);
 }
 
 .hero-open {
@@ -145,78 +174,29 @@
   color: var(--color-fg-bold);
 }
 
-.hero-highlight {
-  color: var(--color-accent);
-  font-weight: var(--font-weight-medium);
-  text-decoration: none;
-  background-image: linear-gradient(
-    transparent calc(100% - 2px),
-    var(--color-accent-underline) 2px
-  );
-  background-size: 100% 100%;
-  transition:
-    background-image var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.hero-highlight:hover {
-  color: var(--color-accent-hover);
-  background-image: linear-gradient(transparent calc(100% - 2px), var(--color-accent) 2px);
-}
-
 /* CTA */
 .hero-cta {
   display: flex;
-  column-count: 2;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  flex-wrap: wrap;
-  width: 80%;
-  margin: 0 auto;
-  margin-top: 3.75rem;
+  margin-top: 2rem;
 }
 
-.hero-experience-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.25rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-label);
-  color: var(--color-fg-bold);
-  text-decoration: underline;
-  text-decoration-color: var(--color-border-alt);
-  text-underline-offset: 0.3rem;
-  background-image: none;
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    text-decoration-color var(--duration-fast) var(--ease-out);
+/* Outlined buttons get a little of the veil behind them, so their edge
+   and label hold over the brightest frames of the loop. */
+.hero-cta .button-secondary {
+  background: color-mix(in srgb, var(--color-bg-alt) 60%, transparent);
 }
 
-.hero-experience-link:hover {
-  color: var(--color-accent);
-  text-decoration-color: var(--color-accent);
-  background-image: none;
-}
-
-.hero-experience-link:focus-visible {
-  outline: var(--rule-strong) solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* Portrait — squared off. A circular avatar is the one shape this
-   layout cannot use without reading as a profile card. */
+/* Portrait: squared off, framed like a still pinned beside the name. */
 .hero-portrait {
   position: relative;
-  width: 320px;
+  width: 220px;
   max-width: 100%;
-  border: var(--rule) solid var(--color-border);
+  padding: 0.4rem;
+  border: var(--rule) solid var(--color-border-alt);
   background: var(--color-bg);
-  padding: 0.5rem;
-  margin: 0 auto;
 }
 
 .hero-portrait .theme-portrait,
@@ -226,67 +206,22 @@
   height: auto;
 }
 
-/* The source portrait sits on a white field. Multiply drops that field
-   into the paper so the frame holds a photograph, not a white tile. */
+/* The source portrait sits on a white field; pulled down a little so it
+   doesn't out-shine the name on the dark veil. */
 .hero-portrait img {
-  filter: contrast(0.5);
-  mix-blend-mode: multiply;
+  filter: brightness(0.82) contrast(1.05);
   transition: filter var(--duration-normal) var(--ease-out);
 }
 
 .hero-portrait:hover img {
-  filter: contrast(1);
-}
-
-/* On ink the portrait must not out-shout the name, so the white
-   field is pulled well down rather than multiplied away. */
-[data-theme='dark'] .hero-portrait img {
-  mix-blend-mode: normal;
-  filter: brightness(0.66) contrast(1.08);
-}
-
-[data-theme='dark'] .hero-portrait:hover img {
-  filter: brightness(0.78) contrast(1);
-}
-
-/* Touch users cannot reveal the portrait with hover. Keep it developed in
-   both themes, after the dark-theme rules so the cascade cannot re-grey it. */
-@media (hover: none) {
-  .hero-portrait img {
-    filter: none;
-  }
-
-  [data-theme='dark'] .hero-portrait img {
-    filter: brightness(0.78) contrast(1);
-  }
-}
-
-/* ========================================
-   HERO BACKGROUND
-   A faint ruled field, drawn to the same hairline weight as
-   everything else. Replaces the accent-coloured blur.
-   ======================================== */
-
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  overflow: clip;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 100%);
+  filter: brightness(0.95) contrast(1);
 }
 
 /* ========================================
    HERO SIZZLE
-   A muted loop of the three games behind everything in the hero. A veil
-   in the page colour keeps the text readable in both themes: heaviest
-   behind the type, lighter towards the portrait. The edges fade into the
-   page so the footage never reads as a box.
+   The loop fills the hero. The veil is heaviest at the bottom left,
+   behind the type, and lightest at the top right, where the footage
+   shows through.
    ======================================== */
 
 .hero-sizzle {
@@ -295,14 +230,7 @@
   z-index: -1;
   overflow: clip;
   pointer-events: none;
-  mask-image:
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, #000 60%, transparent);
-  mask-composite: intersect;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, #000 60%, transparent);
-  -webkit-mask-composite: source-in;
+  background: var(--color-bg-alt);
 }
 
 .hero-sizzle video {
@@ -316,19 +244,21 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to right,
-    color-mix(in srgb, var(--color-bg) 88%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 82%, transparent) 50%,
-    color-mix(in srgb, var(--color-bg) 55%, transparent) 100%
-  );
+  background:
+    linear-gradient(
+      to top,
+      var(--color-media-veil) 0%,
+      var(--color-media-veil-mid) 55%,
+      var(--color-media-veil-soft) 100%
+    ),
+    linear-gradient(to right, var(--color-media-veil-soft), transparent 75%);
 }
 
-/* Pause / play. Bottom right, clear of the CTAs. */
+/* Pause / play: bottom right of the content column, clear of the CTAs. */
 .hero-sizzle-toggle {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  right: max(var(--hero-gutter), calc(50% - var(--measure-page) / 2 + var(--hero-gutter)));
+  bottom: 2.5rem;
   z-index: 1;
   display: inline-flex;
   align-items: center;
@@ -338,7 +268,8 @@
   padding: 0;
   border: var(--rule) solid var(--color-control-border);
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  background: color-mix(in srgb, var(--color-bg-alt) 60%, transparent);
+  color: var(--color-fg-bold);
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-out);
 }
@@ -353,25 +284,12 @@
 }
 
 /* ========================================
-   HERO — RESPONSIVE
+   HERO: RESPONSIVE
    ======================================== */
 
-/* Tablet — keep two columns, just narrower.
-   Collapsing straight to a stack at 860px left a 180px portrait alone at the
-   far left with several hundred pixels of dead space beside it before the
-   name resumed below. */
-@media (max-width: 940px) and (min-width: 641px) {
-  .hero-grid {
-    gap: 2.5rem;
-  }
-
+@media (max-width: 940px) and (min-width: 737px) {
   .hero-portrait {
-    width: 220px;
-  }
-
-  .hero-cta {
-    margin-top: 2rem;
-    display: grid;
+    width: 170px;
   }
 
   .hero-name {
@@ -379,41 +297,22 @@
   }
 }
 
-/* Stacked — below this the two columns genuinely stop fitting. */
+/* Stacked: the portrait goes above the name, small enough that the name
+   and headline still make the first screen. */
 @media (max-width: 736px) {
   .hero {
-    padding-top: 3rem;
-  }
-
-  .hero-title {
-    font-size: var(--text-xl);
+    min-height: 0;
+    padding: 2.5rem var(--hero-gutter) 2rem;
   }
 
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
+    gap: 1.25rem;
   }
 
-  .hero-cta {
-    margin-top: 2rem;
-    display: grid;
-  }
-
-  /* Small enough that the name and headline still make the first screen. */
   .hero-portrait {
     order: -1;
-    width: 180px;
-  }
-
-  /* Stacked, the text spans the width: one even veil. The toggle moves to
-     the top corner beside the portrait, where the full-width CTAs aren't. */
-  .hero-sizzle::after {
-    background: color-mix(in srgb, var(--color-bg) 84%, transparent);
-  }
-
-  .hero-sizzle-toggle {
-    top: 1rem;
-    bottom: auto;
+    width: 132px;
   }
 
   .hero-name {
@@ -427,132 +326,32 @@
   .hero-headline {
     font-size: var(--text-base);
   }
-}
 
-/* ========================================
-   RECENT WRITING — proof of current work
-   ======================================== */
-
-.home-writing {
-  margin-top: 5rem;
-  padding-top: 1.5rem;
-  border-top: var(--rule-strong) solid var(--color-fg-bold);
-}
-
-.home-writing-header {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.home-section-kicker,
-.home-writing-meta {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-label);
-  color: var(--color-fg-light);
-}
-
-.home-writing h2 {
-  margin: 0.35rem 0 0;
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-fg-bold);
-  letter-spacing: var(--tracking-tight);
-}
-
-.home-writing-all {
-  flex: none;
-  padding: 0.5rem 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
-  letter-spacing: var(--tracking-label);
-  text-decoration: none;
-  background-image: none;
-}
-
-.home-writing-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: var(--rule) solid var(--color-border);
-}
-
-.home-writing-item {
-  min-width: 0;
-  padding: 1.5rem;
-  color: inherit;
-  text-decoration: none;
-  background-image: none;
-  border-right: var(--rule) solid var(--color-border);
-  border-bottom: var(--rule) solid var(--color-border);
-  transition: background-color var(--duration-instant) var(--ease-out);
-}
-
-.home-writing-item:first-child {
-  padding-left: 0;
-}
-
-.home-writing-item:last-child {
-  padding-right: 0;
-  border-right: 0;
-}
-
-.home-writing-item:hover,
-.home-writing-item:focus-visible {
-  background-color: var(--color-surface-subtle);
-}
-
-.home-writing-item h3 {
-  margin: 0.75rem 0 0.5rem;
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--leading-snug);
-  color: var(--color-fg-bold);
-}
-
-.home-writing-item:hover h3,
-.home-writing-item:focus-visible h3 {
-  color: var(--color-accent);
-}
-
-.home-writing-item p {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: var(--leading-snug);
-  color: var(--color-fg-light);
-}
-
-@media (max-width: 736px) {
-  .home-writing {
-    margin-top: 3.5rem;
+  .hero-cta {
+    display: grid;
   }
 
-  .home-writing-list {
-    grid-template-columns: minmax(0, 1fr);
+  /* Stacked, the text spans the width: one even veil. The toggle moves to
+     the top corner beside the portrait, where the full-width CTAs aren't. */
+  .hero-sizzle::after {
+    background: var(--color-media-veil-mid);
   }
 
-  .home-writing-item,
-  .home-writing-item:first-child,
-  .home-writing-item:last-child {
-    padding: 1.25rem 0;
-    border-right: 0;
+  .hero-sizzle-toggle {
+    top: 1rem;
+    right: var(--hero-gutter);
+    bottom: auto;
   }
 }
 
 /* ========================================
-   HOME SECTIONS — selected work, numbers, what I bring
-   Same frame as the writing list: a heavy rule, a mono label.
+   HOME SECTIONS — selected work, numbers, what I bring, colleagues
+   Headed like the sections on the other pages: a display heading with the
+   pivot square (utilities.css), over a hairline.
    ======================================== */
 
 .home-section {
   margin-top: 5rem;
-  padding-top: 1.25rem;
-  border-top: var(--rule-strong) solid var(--color-fg-bold);
 }
 
 .home-section-header {
@@ -560,13 +359,18 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: var(--rule) solid var(--color-fg-light);
 }
 
-.home-section-header .home-section-kicker {
+.home-section-title {
   margin: 0;
-  font-size: var(--text-ui);
-  font-weight: var(--font-weight-medium);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-tight);
   color: var(--color-fg-bold);
 }
 
@@ -698,13 +502,17 @@
   background: var(--color-accent);
 }
 
-/* By the numbers — six readouts on one line. The label comes first in the
-   markup, so the column is reversed to put the number on top. */
+/* By the numbers — a spec sheet: six readouts in cells ruled by hairlines.
+   The 1px gap over a border-coloured grid draws the rules, so they stay
+   whole however the cells wrap. The label comes first in the markup, so
+   each cell is reversed to put the number on top. */
 .home-stats-list {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  row-gap: 1.5rem;
+  gap: var(--rule);
   margin: 0;
+  border: var(--rule) solid var(--color-border);
+  background: var(--color-border);
 }
 
 .home-stat {
@@ -713,8 +521,8 @@
   justify-content: flex-end;
   gap: 0.5rem;
   min-width: 0;
-  padding: 0.25rem 1rem;
-  border-left: var(--rule) solid var(--color-border);
+  padding: 1.25rem 1rem;
+  background: var(--color-bg);
 }
 
 .home-stat-value {
@@ -734,15 +542,17 @@
   color: var(--color-fg-light);
 }
 
-/* What I bring — the design philosophy, then three columns. */
+/* What I bring — the design philosophy, then three columns. Upright:
+   Bricolage has no italic, and a slanted copy of it reads as a glitch. */
 .home-philosophy {
-  max-width: 44ch;
+  max-width: 40ch;
   margin: 0 0 2rem;
   padding-left: 1rem;
   border-left: var(--rule-strong) solid var(--color-accent);
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-style: italic;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-tight);
   line-height: var(--leading-snug);
   color: var(--color-fg-bold);
   text-wrap: balance;
@@ -769,11 +579,11 @@
 
 .home-strength h3 {
   margin: 0 0 0.5rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-label);
-  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-fg-bold);
 }
 
 .home-strength p {
@@ -792,6 +602,14 @@
 @media (max-width: 736px) {
   .home-section {
     margin-top: 3.5rem;
+  }
+
+  .home-section-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .home-section-title {
+    font-size: 1.25rem;
   }
 
   .home-featured-list,
