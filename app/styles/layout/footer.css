@@ -8,7 +8,7 @@
 /* Closed off by the same heavy rule that opens the readout strip. */
 .site-footer {
   margin-top: auto;
-  border-top: var(--rule) solid var(--color-fg-bold);
+  border-top: var(--rule) solid var(--color-border);
   background: transparent;
 }
 
