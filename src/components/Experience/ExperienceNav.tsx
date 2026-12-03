@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import { t } from '@/data/i18n/ui';
 import type { Lang } from '@/lib/i18n';
@@ -13,19 +13,24 @@ const sections = [
 ] as const;
 
 const ExperienceNav: React.FC<{ lang?: Lang }> = ({ lang = 'en' }) => {
-  const [activeSection, setActiveSection] = useState('resume');
+  // Nothing is lit until the reader reaches a section, as in the case
+  // studies' bar: at the top of the page none is being read yet.
+  const [activeSection, setActiveSection] = useState('');
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200; // Offset for header
 
+      let reached = '';
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i].id);
         if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i].id);
+          reached = sections[i].id;
           break;
         }
       }
+      setActiveSection(reached);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -34,8 +39,19 @@ const ExperienceNav: React.FC<{ lang?: Lang }> = ({ lang = 'en' }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // On phones the bar is one row that scrolls sideways: keep the lit link
+  // in view, as the case studies' bar does.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || !activeSection) return;
+    const link = nav.querySelector<HTMLElement>(`a[href="#${activeSection}"]`);
+    if (!link) return;
+    const left = link.offsetLeft - nav.clientWidth / 2 + link.offsetWidth / 2;
+    nav.scrollLeft = Math.max(0, left);
+  }, [activeSection]);
+
   return (
-    <nav className="experience-nav">
+    <nav ref={navRef} className="experience-nav">
       {sections.map((section) => (
         <a
           key={section.id}

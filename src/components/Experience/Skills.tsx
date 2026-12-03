@@ -117,22 +117,14 @@ const Skills: React.FC<SkillsProps> = ({ skills, categories, lang = 'en' }) => {
       <div className="skill-button-container">{getButtons()}</div>
       <div className="skill-groups">
         {Object.entries(groupedSkills).map(([categoryName, categorySkills]) => {
-          const category = categories.find((c) => c.name === categoryName);
           return (
             <div key={categoryName} className="skill-group">
-              <h4
-                className="skill-group-title"
-                style={{ color: category?.color }}
-              >
+              <h4 className="skill-group-title">
                 {skillCategoryLabel(categoryName, lang)}
               </h4>
               <div className="skill-tags">
                 {categorySkills.map((skill) => (
-                  <SkillTag
-                    key={skill.title}
-                    data={skill}
-                    categories={categories}
-                  />
+                  <SkillTag key={skill.title} data={skill} />
                 ))}
               </div>
             </div>
