@@ -25,11 +25,13 @@ const en = {
     portfolio: 'Portfolio',
     archive: 'Archive',
     contact: 'Contact',
-    openMenu: 'Open navigation menu',
-    closeMenu: 'Close navigation menu',
+    devlog: 'Devlog',
+    /** Tooltip under SRB, the home link, on desktop. */
+    homePage: 'Home page',
     menu: 'Navigation menu',
   },
   theme: {
+    label: 'Theme',
     toLight: 'Switch to light mode',
     toDark: 'Switch to dark mode',
   },
@@ -39,7 +41,9 @@ const en = {
     download: 'Download CV (PDF)',
     /** Tooltip on the CV buttons: which language the PDF is in. */
     tooltip:
-      'The CV is in English. Switch the site to Spanish for the Spanish CV.',
+      'The CV is in English. To get it in Spanish, change the language in the menu',
+    /** The same, under the CV button in the phone menu, above Language. */
+    menuNote: 'In English. Change the language below',
     linksLabel: 'CV in English (PDF):',
   },
   hero: {
@@ -181,11 +185,12 @@ const es: UiStrings = {
     portfolio: 'Portfolio',
     archive: 'Archivo',
     contact: 'Contacto',
-    openMenu: 'Abrir el menú de navegación',
-    closeMenu: 'Cerrar el menú de navegación',
+    devlog: 'Devlog',
+    homePage: 'Página de inicio',
     menu: 'Menú de navegación',
   },
   theme: {
+    label: 'Tema',
     toLight: 'Cambiar a modo claro',
     toDark: 'Cambiar a modo oscuro',
   },
@@ -194,7 +199,8 @@ const es: UiStrings = {
     buttonLabel: 'Descargar CV (PDF, en español)',
     download: 'Descargar CV (PDF)',
     tooltip:
-      'El CV está en español. Cambia la web a inglés para descargar el CV en inglés.',
+      'El CV está en español. Para tenerlo en inglés, cambia el idioma en el menú',
+    menuNote: 'En español. Cambia el idioma abajo',
     linksLabel: 'CV en español (PDF):',
   },
   hero: {

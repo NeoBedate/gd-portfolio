@@ -3,61 +3,67 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { t } from '@/data/i18n/ui';
-import profile from '@/data/profile.json';
-import routes, { routeLabel } from '@/data/routes';
-import { langFromPath, localizePath, stripLang } from '@/lib/i18n';
+import { navRoutes, routeHref, routeLabel } from '@/data/routes';
+import { LANG_TAG, langFromPath, stripLang } from '@/lib/i18n';
 import { isActiveRoute } from '@/lib/routes';
-import { AUTHOR_NAME } from '@/lib/utils';
 
 import CvButton from './CvButton';
-import Hamburger from './Hamburger';
+import HomePlate from './HomePlate';
 import LanguageSwitch from './LanguageSwitch';
+import SiteMenu from './SiteMenu';
 import ThemeToggle from './ThemeToggle';
 
-// Websites Navbar, displays routes defined in 'src/data/routes'
-export default function Navigation() {
+interface NavigationProps {
+  /** Whether the devlog has an update to show (read at build time). */
+  withDevlog?: boolean;
+}
+
+/**
+ * The bar on every page. From 1024 px: SRB, the home link, on the grid's
+ * first column; the links; then the CV, language and theme. Below that,
+ * SRB moves to the middle and opens the menu, which holds all of it.
+ */
+export default function Navigation({ withDevlog = false }: NavigationProps) {
   const pathname = usePathname();
   const lang = langFromPath(pathname);
   const englishPath = stripLang(pathname ?? '/');
   const text = t(lang);
+  const links = navRoutes(withDevlog);
 
   return (
     <header className="site-header">
-      <Link
-        href={localizePath('/', lang)}
-        className="site-logo"
-        aria-label={`${AUTHOR_NAME} — ${text.nav.home}`}
-      >
-        <span className="logo-text">{profile.logoText}</span>
-      </Link>
+      <div className="site-header-inner">
+        <HomePlate lang={lang} />
 
-      <nav className="nav-links" aria-label={text.nav.primary}>
-        {routes
-          .filter((l) => !l.index && l.primary !== false)
-          .map((l) => {
-            const active = isActiveRoute(englishPath, l.path);
+        <nav className="nav-links" aria-label={text.nav.primary}>
+          {links.map((route) => {
+            const active = isActiveRoute(englishPath, route.path);
 
             return (
               <Link
-                key={l.path}
-                href={localizePath(l.path, lang)}
-                className={`nav-link ${active ? 'active' : ''}`}
+                key={route.path}
+                href={routeHref(route, lang)}
+                hrefLang={
+                  route.englishOnly && lang !== 'en' ? LANG_TAG.en : undefined
+                }
+                className={`nav-link${active ? ' active' : ''}`}
                 aria-current={active ? 'page' : undefined}
               >
-                {routeLabel(l, lang)}
+                {routeLabel(route, lang)}
               </Link>
             );
           })}
-      </nav>
+        </nav>
 
-      <div className="nav-actions">
-        {/* The CV is one click away on every page, phones included. */}
-        <CvButton lang={lang} from="header" className="nav-cv">
-          {text.cv.button} <span aria-hidden="true">↓</span>
-        </CvButton>
-        <LanguageSwitch />
-        <ThemeToggle />
-        <Hamburger />
+        <div className="nav-actions">
+          <CvButton lang={lang} from="header" className="nav-cv">
+            {text.cv.button} <span aria-hidden="true">↓</span>
+          </CvButton>
+          <LanguageSwitch />
+          <ThemeToggle />
+        </div>
+
+        <SiteMenu links={links} />
       </div>
     </header>
   );

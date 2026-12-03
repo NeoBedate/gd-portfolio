@@ -106,6 +106,27 @@ describe('ThemeToggle', () => {
     expect(localStorage.getItem('theme')).toBe('light');
   });
 
+  it('follows a theme change made by the other switch', async () => {
+    localStorage.setItem('theme', 'dark');
+    render(
+      <>
+        <ThemeToggle />
+        <ThemeToggle />
+      </>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getAllByRole('button')).toHaveLength(2);
+    });
+    const [bar, menu] = screen.getAllByRole('button');
+    fireEvent.click(menu);
+
+    await waitFor(() => {
+      expect(bar).toHaveAttribute('aria-label', 'Switch to dark mode');
+      expect(menu).toHaveAttribute('aria-label', 'Switch to dark mode');
+    });
+  });
+
   it('updates document data-theme attribute', async () => {
     localStorage.setItem('theme', 'dark');
 

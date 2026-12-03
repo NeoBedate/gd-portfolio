@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { cvDownloadsFor } from '@/data/cv';
@@ -11,45 +11,64 @@ vi.mock('next/navigation', () => ({
   usePathname: () => mockPathname(),
 }));
 
+/** The bar's links, in order (the phone menu's copy is hidden while shut). */
+function barLinks(): string[] {
+  const nav = screen.getByRole('navigation', { name: /Primary|Principal/ });
+  return within(nav)
+    .getAllByRole('link')
+    .map((link) => link.textContent ?? '');
+}
+
 describe('Navigation', () => {
   beforeEach(() => {
     mockPathname.mockReturnValue('/');
+  });
 
-    // Mock matchMedia for ThemeToggle
-    Object.defineProperty(window, 'matchMedia', {
-      writable: true,
-      value: vi.fn().mockImplementation((query) => ({
-        matches: false,
-        media: query,
-        onchange: null,
-        addListener: vi.fn(),
-        removeListener: vi.fn(),
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-        dispatchEvent: vi.fn(),
-      })),
+  it('makes SRB the home link, ready to unfold into the full name', () => {
+    render(<Navigation />);
+
+    const home = screen.getByRole('link', {
+      name: 'Santiago Rodríguez Bedate — home',
     });
+    expect(home).toHaveAttribute('href', '/');
+    // Each initial is followed by the rest of its word, folded away at rest.
+    const words = home.querySelectorAll('.home-plate-word');
+    expect([...words].map((word) => word.firstChild?.textContent)).toEqual([
+      'S',
+      'R',
+      'B',
+    ]);
+    expect(home).toHaveTextContent('Lead Level Designer');
+    expect(screen.getByText('Home page')).toHaveClass('home-plate-tooltip');
   });
 
-  it('renders the logo link to home', () => {
+  it('links the sections work first: Experience, Portfolio, Contact, About, Archive', () => {
     render(<Navigation />);
-    const logo = screen.getByRole('link', { name: /home/i });
-    expect(logo).toHaveAttribute('href', '/');
+
+    expect(barLinks()).toEqual([
+      'Experience',
+      'Portfolio',
+      'Contact',
+      'About',
+      'Archive',
+    ]);
   });
 
-  it('renders navigation links for all non-index routes', () => {
-    render(<Navigation />);
+  it('adds the devlog after Contact once it has an update, in English on Spanish pages', () => {
+    mockPathname.mockReturnValue('/es/');
+    render(<Navigation withDevlog />);
 
-    // Should have links for About, Experience, Portfolio, Archive, Contact
-    expect(screen.getByRole('link', { name: /about/i })).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: /experience/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: /portfolio/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /archive/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /contact/i })).toBeInTheDocument();
+    expect(barLinks()).toEqual([
+      'Experiencia',
+      'Portfolio',
+      'Contacto',
+      'Devlog',
+      'Sobre mí',
+      'Archivo',
+    ]);
+    const devlog = screen.getByRole('link', { name: 'Devlog' });
+    expect(devlog.getAttribute('href')).toMatch(/^\/devlog\/?$/);
+    expect(devlog).toHaveAttribute('hreflang', 'en');
   });
 
   it('marks home route as active when on homepage', () => {
@@ -78,15 +97,15 @@ describe('Navigation', () => {
     expect(experienceLink).toHaveClass('active');
   });
 
-  it('renders theme toggle and hamburger menu', () => {
+  it('renders the actions: CV, language and theme', () => {
     render(<Navigation />);
 
-    // Theme toggle should be present (placeholder initially due to SSR)
     const navActions = document.querySelector('.nav-actions');
     expect(navActions).toBeInTheDocument();
+    expect(navActions?.querySelector('.lang-switch')).toBeInTheDocument();
   });
 
-  it('offers the CV on every page, with a tooltip saying its language', () => {
+  it('offers the CV on every page, with a tooltip saying where to change its language', () => {
     render(<Navigation />);
 
     const cv = screen.getByRole('link', {
@@ -94,10 +113,12 @@ describe('Navigation', () => {
     });
     expect(cv).toHaveAttribute('href', cvDownloadsFor('en')[0].href);
     expect(cv).toHaveAttribute('download');
-    expect(cv).toHaveAccessibleDescription(/Spanish CV/);
-    expect(screen.getByRole('tooltip', { hidden: true })).toHaveTextContent(
-      'The CV is in English.',
+    expect(cv).toHaveAccessibleDescription(
+      'The CV is in English. To get it in Spanish, change the language in the menu',
     );
+    const tooltip = screen.getByRole('tooltip', { hidden: true });
+    // The chevron points at the language switch beside the button.
+    expect(tooltip.querySelector('svg.cv-chevron')).toBeInTheDocument();
   });
 
   it('on a Spanish page, offers the Spanish CV and Spanish links', () => {
@@ -108,7 +129,7 @@ describe('Navigation', () => {
       name: 'Descargar CV (PDF, en español)',
     });
     expect(cv).toHaveAttribute('href', cvDownloadsFor('es')[0].href);
-    expect(cv).toHaveAccessibleDescription(/CV en inglés/);
+    expect(cv).toHaveAccessibleDescription(/cambia el idioma en el menú/);
 
     const about = screen.getByRole('link', { name: 'Sobre mí' });
     expect(about).toHaveAttribute('href', '/es/about');
@@ -117,18 +138,34 @@ describe('Navigation', () => {
     expect(
       screen.getByRole('link', { name: /inicio/ }).getAttribute('href'),
     ).toMatch(/^\/es\/?$/);
+    expect(screen.getByText('Página de inicio')).toBeInTheDocument();
   });
 
-  it('switches language on the same page', () => {
+  it('switches language with one switch, to the same page', () => {
     mockPathname.mockReturnValue('/experience/');
     render(<Navigation />);
 
-    const es = screen.getByRole('link', { name: 'ES (Español)' });
-    expect(es.getAttribute('href')).toMatch(/^\/es\/experience\/?$/);
-    expect(es).toHaveAttribute('hreflang', 'es');
+    const toSpanish = screen.getByRole('link', {
+      name: 'ES: Leer esta web en español',
+    });
+    expect(toSpanish.getAttribute('href')).toMatch(/^\/es\/experience\/?$/);
+    expect(toSpanish).toHaveAttribute('hreflang', 'es');
+    expect(toSpanish).toHaveAttribute('lang', 'es');
+    // The lit block sits on the page's own language.
+    expect(toSpanish).toHaveClass('lang-switch--en');
+    expect(within(toSpanish).getByText('EN')).toHaveClass(
+      'lang-switch-key--current',
+    );
+  });
 
-    const en = screen.getByRole('link', { name: 'EN (English)' });
-    expect(en.getAttribute('href')).toMatch(/^\/experience\/?$/);
-    expect(en).toHaveAttribute('aria-current', 'true');
+  it('switches back to English from a Spanish page', () => {
+    mockPathname.mockReturnValue('/es/portfolio/');
+    render(<Navigation />);
+
+    const toEnglish = screen.getByRole('link', {
+      name: 'EN: Read this site in English',
+    });
+    expect(toEnglish.getAttribute('href')).toMatch(/^\/portfolio\/?$/);
+    expect(toEnglish).toHaveClass('lang-switch--es');
   });
 });

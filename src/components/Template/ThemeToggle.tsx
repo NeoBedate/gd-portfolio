@@ -19,6 +19,21 @@ export default function ThemeToggle() {
     }
   }, []);
 
+  // The bar and the phone menu each have a switch; whichever is used, the
+  // other follows the page's theme instead of keeping a stale icon.
+  useEffect(() => {
+    const root = document.documentElement;
+    const observer = new MutationObserver(() => {
+      const theme = root.getAttribute('data-theme');
+      if (theme === 'dark' || theme === 'light') setIsDark(theme === 'dark');
+    });
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     if (isDark === null) return;
     document.documentElement.setAttribute(
