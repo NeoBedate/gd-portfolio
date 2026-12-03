@@ -228,7 +228,7 @@ const es: UiStrings = {
     source: 'Código fuente',
     lastUpdated: 'Última actualización:',
     explore: 'Explorar',
-    connect: 'Contacto',
+    connect: 'Encuéntrame',
     cvs: 'CV en español (PDF)',
     backToTop: 'Volver arriba',
     legal:

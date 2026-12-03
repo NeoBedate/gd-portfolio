@@ -110,6 +110,7 @@ describe('Footer', () => {
   it('in Spanish, offers the Spanish CVs and links the Spanish pages', () => {
     render(<Footer lang="es" />);
 
+    expect(list('Encuéntrame')).toBeInTheDocument();
     const cvs = list('CV en español (PDF)');
     for (const cv of cvDownloadsFor('es')) {
       expect(within(cvs).getByRole('link', { name: cv.label })).toHaveAttribute(
