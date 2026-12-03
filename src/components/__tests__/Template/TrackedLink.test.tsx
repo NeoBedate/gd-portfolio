@@ -99,7 +99,7 @@ describe('TrackedLink', () => {
     expect(track).toHaveBeenLastCalledWith('Email', { from: 'footer' });
 
     track.mockClear();
-    fireEvent.click(screen.getByRole('link', { name: 'Github' }));
+    fireEvent.click(screen.getByRole('link', { name: 'GitHub' }));
     expect(track).not.toHaveBeenCalled();
   });
 });
