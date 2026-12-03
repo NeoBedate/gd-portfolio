@@ -1,11 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { LeftChevron, RightChevron } from '@/components/Icons';
+import {
+  NextIcon,
+  PauseIcon,
+  PlayIcon,
+  PreviousIcon,
+} from '@/components/Icons';
 import ProjectMedia from '@/components/Projects/ProjectMedia';
 import { t } from '@/data/i18n/ui';
 import { useLang } from '@/hooks/useLang';
+import { isVideo } from '@/lib/media';
 
 import { LightboxLink } from './Lightbox';
 
@@ -19,8 +25,11 @@ interface SectionGalleryProps {
 }
 
 /**
- * A case-study section's media: one pair at a time with its caption, and
- * arrows that wrap around. Each item opens large in the lightbox.
+ * A case-study section's media: one pair at a time with its caption, and a
+ * row of controls under it, as on a media player: previous, pause or play,
+ * next. The arrows wrap around. The switch, in galleries that hold clips,
+ * pauses or plays them, and keeps its setting while the visitor steps
+ * through. Each item opens large in the lightbox.
  */
 export default function SectionGallery({
   pairs,
@@ -30,9 +39,22 @@ export default function SectionGallery({
   const lang = useLang();
   const text = t(lang);
   const [index, setIndex] = useState(0);
+  // Unset until the visitor presses the switch: until then the clips play,
+  // unless the visitor asks for reduced motion.
+  const [pausedByVisitor, setPausedByVisitor] = useState<boolean>();
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    setReduceMotion(
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    );
+  }, []);
 
   const count = pairs.length;
   if (count === 0) return null;
+
+  const hasClips = pairs.some((pair) => pair.some(isVideo));
+  const paused = pausedByVisitor ?? reduceMotion;
 
   const step = (direction: number) =>
     setIndex((current) => (current + direction + count) % count);
@@ -40,16 +62,6 @@ export default function SectionGallery({
   return (
     <figure className="game-detail-section-gallery">
       <div className="game-detail-section-gifs">
-        {count > 1 && (
-          <button
-            type="button"
-            className="game-detail-section-nav-btn"
-            onClick={() => step(-1)}
-            aria-label={text.portfolio.previousMedia}
-          >
-            <LeftChevron />
-          </button>
-        )}
         {pairs[index].map((src, slot) => (
           <LightboxLink src={src} key={src}>
             <ProjectMedia
@@ -57,20 +69,47 @@ export default function SectionGallery({
               alt={alts?.[index]?.[slot] ?? ''}
               width={640}
               height={360}
+              paused={pausedByVisitor}
             />
           </LightboxLink>
         ))}
-        {count > 1 && (
-          <button
-            type="button"
-            className="game-detail-section-nav-btn"
-            onClick={() => step(1)}
-            aria-label={text.portfolio.nextMedia}
-          >
-            <RightChevron />
-          </button>
-        )}
       </div>
+      {(count > 1 || hasClips) && (
+        <div className="media-controls">
+          {count > 1 && (
+            <button
+              type="button"
+              className="media-control"
+              onClick={() => step(-1)}
+              aria-label={text.portfolio.previousMedia}
+            >
+              <PreviousIcon />
+            </button>
+          )}
+          {hasClips && (
+            <button
+              type="button"
+              className="media-control"
+              onClick={() => setPausedByVisitor(!paused)}
+              aria-label={
+                paused ? text.portfolio.playClips : text.portfolio.pauseClips
+              }
+            >
+              {paused ? <PlayIcon /> : <PauseIcon />}
+            </button>
+          )}
+          {count > 1 && (
+            <button
+              type="button"
+              className="media-control"
+              onClick={() => step(1)}
+              aria-label={text.portfolio.nextMedia}
+            >
+              <NextIcon />
+            </button>
+          )}
+        </div>
+      )}
       <figcaption className="game-detail-section-caption" aria-live="polite">
         {captions[index]}
       </figcaption>

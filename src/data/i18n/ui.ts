@@ -139,6 +139,8 @@ const en = {
     trailer: 'Trailer',
     previousMedia: 'Previous images',
     nextMedia: 'Next images',
+    pauseClips: 'Pause the clips',
+    playClips: 'Play the clips',
     videoCredit: 'Official video. All rights belong to their owners.',
     walkthrough: 'Narrated walkthrough',
     walkthroughVersions: 'Version',
@@ -291,6 +293,8 @@ const es: UiStrings = {
     trailer: 'Tráiler',
     previousMedia: 'Imágenes anteriores',
     nextMedia: 'Imágenes siguientes',
+    pauseClips: 'Pausar los clips',
+    playClips: 'Reproducir los clips',
     videoCredit:
       'Vídeo oficial. Todos los derechos pertenecen a sus propietarios.',
     walkthrough: 'Recorrido narrado',

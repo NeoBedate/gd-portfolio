@@ -83,8 +83,44 @@ describe('ProjectMedia', () => {
 
   it('never autoplays when the visitor prefers reduced motion', () => {
     reducedMotion = true;
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockResolvedValue(undefined);
     render(<ProjectMedia src="/images/a/clip.mp4" width={640} height={360} />);
 
-    expect(observersCreated).toBe(0);
+    expect(observersCreated).toBe(1);
+    observerCallback?.([{ isIntersecting: true }]);
+    expect(play).not.toHaveBeenCalled();
+  });
+
+  it('follows a pause switch, which overrides reduced motion', () => {
+    reducedMotion = true;
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockResolvedValue(undefined);
+    const pause = vi
+      .spyOn(HTMLMediaElement.prototype, 'pause')
+      .mockImplementation(() => {});
+    const clip = (paused?: boolean) => (
+      <ProjectMedia
+        src="/images/a/clip.mp4"
+        width={640}
+        height={360}
+        paused={paused}
+      />
+    );
+    const { rerender } = render(clip());
+    observerCallback?.([{ isIntersecting: true }]);
+    expect(play).not.toHaveBeenCalled();
+
+    // The visitor presses play, then pause.
+    rerender(clip(false));
+    expect(play).toHaveBeenCalledTimes(1);
+    rerender(clip(true));
+    expect(pause).toHaveBeenCalled();
+
+    // Paused, it stays paused when it scrolls back into view.
+    observerCallback?.([{ isIntersecting: true }]);
+    expect(play).toHaveBeenCalledTimes(1);
   });
 });
