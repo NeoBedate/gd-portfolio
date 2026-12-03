@@ -9,14 +9,12 @@
   color: var(--color-fg-light);
 }
 
-/* Open to work — a short spec sheet: label on the left, value on the right. */
+/* Open to work — a short spec sheet: label on the left, value on the
+   right, at the reading width. */
 .contact-open {
-  width: 100%;
-  max-width: 36rem;
-  margin: 0 auto;
+  max-width: var(--grid-read);
   padding-top: 1rem;
   border-top: var(--rule-strong) solid var(--color-fg-bold);
-  text-align: left;
 }
 
 /* A live status, so it takes the signal colour, like the badge in the hero. */
@@ -67,7 +65,7 @@
   color: var(--color-fg-bold);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 639px) {
   .contact-open-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;

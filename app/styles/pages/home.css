@@ -9,6 +9,9 @@
    name, under a dark veil. The hero reads the same in both themes, so it
    takes the dark palette in light mode too (dark-mode.css). Type holds
    the bottom left; the portrait stands beside it on wide screens.
+   The hero itself sits on the page's grid, right under the header (the
+   home page drops its top padding, page.css); only the loop runs out to
+   the window's edges.
    ======================================== */
 
 .hero {
@@ -17,15 +20,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  /* The page column's own side padding, so the hero's text lines up
-     with the sections below it. */
-  --hero-gutter: 1.5rem;
   min-height: clamp(36rem, 84svh, 52rem);
-  /* Out of the page column to the window's edges, right under the header
-     (the home page drops its top padding, page.css). The page container
-     clips the scrollbar's width this overshoots by on desktop. */
-  margin: 0 calc(50% - 50vw);
-  padding: 7rem var(--hero-gutter) 2.5rem;
+  padding: 7rem 0 2.5rem;
   color: var(--color-text);
   text-align: left;
 }
@@ -34,26 +30,33 @@
 .hero-cta {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: calc(var(--measure-page) - 2 * var(--hero-gutter));
-  margin-inline: auto;
 }
 
-@media (min-width: 736px) {
-  .hero {
-    --hero-gutter: 2rem;
-  }
-}
-
+/* The page's columns: the text takes 8 of 12 and the portrait the last 3
+   from 1024 px, 4 and 2 of 6 from 640 px. On phones the portrait, one
+   column wide, goes above the name. */
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2.5rem;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: 1.25rem var(--grid-gutter);
   align-items: end;
 }
 
 .hero-primary {
+  grid-column: 1 / -1;
   min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-primary {
+    grid-column: 1 / span 4;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-primary {
+    grid-column: 1 / span 8;
+  }
 }
 
 /* Name */
@@ -86,9 +89,8 @@
   text-wrap: balance;
 }
 
-/* Tagline: reading size, measure-constrained. */
+/* Tagline: reading size, as wide as the text's columns. */
 .hero-tagline {
-  max-width: 62ch;
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--text-lg);
@@ -104,7 +106,6 @@
 
 /* Open to work: what I'm looking for, read before the CTAs. */
 .hero-status {
-  max-width: 62ch;
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: var(--rule) solid var(--color-border-alt);
@@ -192,8 +193,8 @@
 /* Portrait: squared off, framed like a still pinned beside the name. */
 .hero-portrait {
   position: relative;
-  width: 220px;
-  max-width: 100%;
+  grid-column: 1 / span 1;
+  order: -1;
   padding: 0.4rem;
   border: var(--rule) solid var(--color-border-alt);
   background: var(--color-bg);
@@ -217,16 +218,31 @@
   filter: brightness(0.95) contrast(1);
 }
 
+@media (min-width: 640px) {
+  .hero-portrait {
+    grid-column: 5 / span 2;
+    order: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-portrait {
+    grid-column: 10 / span 3;
+  }
+}
+
 /* ========================================
    HERO SIZZLE
-   The loop fills the hero. The veil is heaviest at the bottom left,
+   The loop fills the hero and runs out of the page's grid to the
+   window's edges. The page container clips the scrollbar's width this
+   overshoots by on desktop. The veil is heaviest at the bottom left,
    behind the type, and lightest at the top right, where the footage
    shows through.
    ======================================== */
 
 .hero-sizzle {
   position: absolute;
-  inset: 0;
+  inset: 0 calc(50% - 50vw);
   z-index: -1;
   overflow: clip;
   pointer-events: none;
@@ -254,10 +270,10 @@
     linear-gradient(to right, var(--color-media-veil-soft), transparent 75%);
 }
 
-/* Pause / play: bottom right of the content column, clear of the CTAs. */
+/* Pause / play: on the grid's right edge, level with the CTAs. */
 .hero-sizzle-toggle {
   position: absolute;
-  right: max(var(--hero-gutter), calc(50% - var(--measure-page) / 2 + var(--hero-gutter)));
+  right: 0;
   bottom: 2.5rem;
   z-index: 1;
   display: inline-flex;
@@ -287,11 +303,7 @@
    HERO: RESPONSIVE
    ======================================== */
 
-@media (max-width: 940px) and (min-width: 737px) {
-  .hero-portrait {
-    width: 170px;
-  }
-
+@media (min-width: 640px) and (max-width: 1023px) {
   .hero-name {
     max-width: 10ch;
   }
@@ -299,20 +311,10 @@
 
 /* Stacked: the portrait goes above the name, small enough that the name
    and headline still make the first screen. */
-@media (max-width: 736px) {
+@media (max-width: 639px) {
   .hero {
     min-height: 0;
-    padding: 2.5rem var(--hero-gutter) 2rem;
-  }
-
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-
-  .hero-portrait {
-    order: -1;
-    width: 132px;
+    padding: 2.5rem 0 2rem;
   }
 
   .hero-name {
@@ -339,7 +341,7 @@
 
   .hero-sizzle-toggle {
     top: 1rem;
-    right: var(--hero-gutter);
+    right: 0;
     bottom: auto;
   }
 }
@@ -593,13 +595,13 @@
   color: var(--color-fg);
 }
 
-@media (max-width: 940px) {
+@media (max-width: 1023px) {
   .home-stats-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 736px) {
+@media (max-width: 639px) {
   .home-section {
     margin-top: 3.5rem;
   }
@@ -632,7 +634,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 639px) {
   .home-stats-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

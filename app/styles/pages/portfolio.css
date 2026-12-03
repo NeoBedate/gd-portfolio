@@ -3,7 +3,6 @@
 }
 
 .portfolio-header {
-  text-align: center;
   margin-bottom: 3rem;
 }
 
@@ -24,7 +23,7 @@
   font-style: italic;
 }
 
-@media (max-width: 736px) {
+@media (max-width: 639px) {
   .portfolio-projects-jobDescription {
     margin-top: 2rem;
     height: auto;
@@ -111,7 +110,7 @@
    inside the column. */
 .case-study-list-items {
   display: flex;
-  max-width: var(--measure-read);
+  max-width: var(--grid-read);
   padding-left: 1.25rem;
 }
 
@@ -694,7 +693,7 @@
   color: var(--color-accent-hover);
 }
 
-@media (max-width: 736px) {
+@media (max-width: 639px) {
   .case-study-pager {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -722,7 +721,7 @@
 /* Tablets and phones: one column. Side by side, the trailer shrank to a
    thumbnail beside a narrow text column, and a section's text was squeezed
    to about 200px next to its task image, even on a portrait tablet. */
-@media (max-width: 940px) {
+@media (max-width: 1023px) {
   .game-detail-responsibilities {
     grid-template-columns: 1fr;
     gap: var(--spacing-6);
@@ -753,7 +752,7 @@
 
 /* Phones: side by side, each GIF of a pair was about 110px wide. Here the
    pair stacks at full width, over the same row of controls. */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .game-detail-section-gifs {
     flex-direction: column;
   }
@@ -812,7 +811,7 @@
 
 /* Phones: one row that scrolls sideways under a thumb, keeping the bar
    short; the current link is scrolled into view (CaseStudyToc). */
-@media (max-width: 735px) {
+@media (max-width: 639px) {
   .case-study-toc {
     top: var(--header-height-mobile);
   }
@@ -893,7 +892,7 @@ video.lightbox-media {
 }
 
 /* Phones: the media takes the full width. */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .lightbox {
     padding-inline: var(--spacing-3);
   }
@@ -1009,8 +1008,8 @@ video.lightbox-media {
 .annotated-map-frame {
   position: relative;
   width: 100%;
-  max-width: 48rem;
-  margin: 0 auto;
+  max-width: var(--grid-read);
+  margin: 0;
   overflow: hidden;
   border: var(--rule) solid var(--color-border);
   background: var(--color-map-casing);
@@ -1110,10 +1109,9 @@ video.lightbox-media {
 .annotated-map-key {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--spacing-3) var(--spacing-5);
-  max-width: 48rem;
-  margin: var(--spacing-3) auto 0;
+  max-width: var(--grid-read);
+  margin: var(--spacing-3) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1125,7 +1123,7 @@ video.lightbox-media {
 }
 
 /* On a phone the map is narrow, so the numbers shrink to keep the routes visible. */
-@media (max-width: 480px) {
+@media (max-width: 639px) {
   .annotated-map-frame .annotated-map-badge {
     width: 1.35rem;
     height: 1.35rem;
@@ -1140,8 +1138,8 @@ video.lightbox-media {
    ======================================== */
 
 .beat-chart {
-  max-width: 48rem;
-  margin: 0 auto var(--spacing-8);
+  max-width: var(--grid-read);
+  margin: 0 0 var(--spacing-8);
 }
 
 .beat-chart-title {
@@ -1277,8 +1275,8 @@ video.lightbox-media {
    ======================================== */
 
 .metrics-sheet {
-  max-width: 48rem;
-  margin: 0 auto var(--spacing-8);
+  max-width: var(--grid-read);
+  margin: 0 0 var(--spacing-8);
   padding: var(--spacing-5) 0 0;
   border-top: var(--rule) solid var(--color-border);
 }
@@ -1315,7 +1313,7 @@ video.lightbox-media {
   min-width: 0;
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 1024px) {
   .metrics-drawing {
     flex-basis: 0;
   }
@@ -1463,7 +1461,7 @@ video.lightbox-media {
   color: var(--color-fg);
 }
 
-@media (max-width: 36rem) {
+@media (max-width: 639px) {
   .metrics-rule {
     grid-template-columns: 1fr;
   }
@@ -1476,8 +1474,8 @@ video.lightbox-media {
    ======================================== */
 
 .camera-diagrams {
-  max-width: 48rem;
-  margin: 0 auto var(--spacing-8);
+  max-width: var(--grid-read);
+  margin: 0 0 var(--spacing-8);
   padding-top: var(--spacing-5);
   border-top: var(--rule) solid var(--color-border);
 }
@@ -1507,7 +1505,7 @@ video.lightbox-media {
   gap: var(--spacing-6) var(--spacing-8);
 }
 
-@media (min-width: 44rem) {
+@media (min-width: 640px) {
   .camera-diagrams-figures {
     grid-template-columns: 1fr 1fr;
   }
@@ -1623,8 +1621,8 @@ video.lightbox-media {
    ======================================== */
 
 .pipeline-chart {
-  max-width: 48rem;
-  margin: 0 auto var(--spacing-8);
+  max-width: var(--grid-read);
+  margin: 0 0 var(--spacing-8);
   padding-top: var(--spacing-5);
   border-top: var(--rule) solid var(--color-border);
 }
@@ -1805,7 +1803,7 @@ video.lightbox-media {
 
 /* Side by side on wide screens: text left, track right, the scale above
    the tracks only. */
-@media (min-width: 44rem) {
+@media (min-width: 640px) {
   .pipeline-row {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     column-gap: var(--spacing-6);
@@ -1848,7 +1846,7 @@ video.lightbox-media {
   background: var(--color-bg);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 639px) {
   .beat-chart,
   .metrics-sheet,
   .camera-diagrams,

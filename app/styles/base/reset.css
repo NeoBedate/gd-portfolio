@@ -22,7 +22,7 @@
     --sticky-bar-height: 3.125rem;
   }
 
-  @media (max-width: 735px) {
+  @media (max-width: 639px) {
     html {
       scroll-padding-top: calc(var(--header-height-mobile) + var(--sticky-bar-height, 0px));
     }
@@ -95,7 +95,7 @@
     z-index: -1;
   }
 
-  @media (max-width: 735px) {
+  @media (max-width: 639px) {
     body {
       font-size: var(--text-base);
       padding-top: var(--header-height-mobile);

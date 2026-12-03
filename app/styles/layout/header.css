@@ -75,7 +75,7 @@
   margin-inline: auto;
 }
 
-@media (max-width: 735px) {
+@media (max-width: 639px) {
   .site-header {
     height: var(--header-height-mobile);
   }

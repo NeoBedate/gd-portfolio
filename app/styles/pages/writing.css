@@ -4,7 +4,6 @@
    ======================================== */
 
 .writing-page {
-  max-width: var(--measure-page);
   margin: 0;
   padding: 0;
 }
@@ -134,7 +133,7 @@
   line-height: var(--leading-snug);
 }
 
-@media (max-width: 736px) {
+@media (max-width: 639px) {
   .writing-item {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -198,7 +197,7 @@
    ======================================== */
 
 .post-page {
-  max-width: var(--measure-read);
+  max-width: var(--grid-read);
   margin: 0;
   padding: 0;
 }
@@ -225,7 +224,7 @@
   will-change: transform;
 }
 
-@media (max-width: 735px) {
+@media (max-width: 639px) {
   .reading-progress {
     top: var(--header-height-mobile);
   }

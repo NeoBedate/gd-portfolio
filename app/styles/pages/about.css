@@ -2,17 +2,12 @@
    ABOUT PAGE
    ======================================== */
 
-.about-page {
-  max-width: var(--measure-page);
-  margin: 0 auto;
-}
-
 .about-header {
   margin-bottom: var(--spacing-8);
 }
 
 .about-title {
-  text-align: center;
+  text-align: left;
   margin-bottom: var(--spacing-10);
   letter-spacing: -0.04em;
   font-family: var(--font-display);
@@ -22,23 +17,21 @@
   margin-bottom: var(--spacing-10);
 }
 
-/* Set ragged, at a reading measure: justified, the lines opened wide
-   gaps around long names. The intro sits centred under the title. */
+/* Set ragged, at the reading width: justified, the lines opened wide
+   gaps around long names. */
 .about-intro p {
-  max-width: 68ch;
-  margin-inline: auto;
+  max-width: var(--grid-read);
   font-size: var(--text-md);
   line-height: 1.7;
 }
 
 .about-content {
-  max-width: var(--measure-page);
   line-height: 1.7;
 }
 
 .about-section p,
 .about-section ul {
-  max-width: 68ch;
+  max-width: var(--grid-read);
 }
 
 /* Section index — switches on a rule, like the resume's and the case
@@ -46,7 +39,6 @@
 .about-section-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.25rem;
   margin-top: var(--spacing-8);
   margin-bottom: var(--spacing-4);
@@ -123,7 +115,6 @@
   opacity: 1;
 }
 
-/* Block margins only, so the intro keeps its auto side margins. */
 .about-content p {
   margin-block: 0 var(--spacing-5);
   color: var(--color-text);
@@ -240,14 +231,11 @@
   min-width: 0;
 }
 
-@media (max-width: 736px) {
-  /* One row that scrolls sideways. Centred with auto margins rather than
-     justify-content: those fall to zero once the row overflows, so the
-     first link can still be scrolled to instead of being cut off. */
+@media (max-width: 639px) {
+  /* One row that scrolls sideways. */
   .about-section-nav {
     top: var(--header-height-mobile);
     flex-wrap: nowrap;
-    justify-content: flex-start;
     overflow-x: auto;
     margin: var(--spacing-6) 0 var(--spacing-5);
     padding: var(--spacing-2) 0;
@@ -262,21 +250,13 @@
     display: none;
   }
 
-  .about-section-nav > :first-child {
-    margin-inline-start: auto;
-  }
-
-  .about-section-nav > :last-child {
-    margin-inline-end: auto;
-  }
-
   .about-section h2 {
     padding-top: var(--spacing-4);
     font-size: 1.25rem;
   }
 }
 
-@media (min-width: 736px) {
+@media (min-width: 640px) {
   .about-header {
     margin-bottom: var(--spacing-10);
   }
@@ -313,7 +293,7 @@
   }
 }
 
-@media (max-width: 736px) {
+@media (max-width: 639px) {
   .about-section--log .log-entry {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;

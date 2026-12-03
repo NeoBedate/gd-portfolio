@@ -32,21 +32,24 @@
   --header-height: 4rem;
   --header-height-mobile: 3.5rem;
 
-  /* Three page measures keep routes aligned without forcing component-sized
-     details (portraits, status messages, controls) into page-level tokens. */
-  --measure-wide: 86rem; /* Hero and other split compositions */
-  --measure-page: 70rem; /* Default pages, lists, resume, and footer */
-  --measure-read: 56rem; /* Continuous prose and compact data views */
+  /* Page measures. Pages take the grid's width (below) and its reading
+     width; the narrow measure is left for captions and notes. */
+  --measure-wide: 86rem; /* The grid's maximum width */
+  --measure-read: 56rem; /* Captions and notes */
 }
 
 /* The column grid: 12 columns from 1024 px, 6 from 640 px, 3 below, inside
-   an outer margin and no wider than the wide measure. The header and the
-   footer sit on it; the pages move onto it next. */
+   an outer margin and no wider than the wide measure. The header, the
+   pages (page.css) and the footer all sit on it. */
 :root {
   --grid-columns: 3;
   --grid-max: var(--measure-wide);
   --grid-margin: 1rem; /* 16px */
   --grid-gutter: 0.75rem; /* 12px */
+  /* The reading width, for intros, prose and the contact details: every
+     column below 1024 px, the first 8 of 12 from there. A percentage of
+     the element's container, which is the page's frame. */
+  --grid-read: 100%;
 }
 
 @media (min-width: 640px) {
@@ -62,5 +65,6 @@
     --grid-columns: 12;
     --grid-margin: 2rem; /* 32px */
     --grid-gutter: 1.5rem; /* 24px */
+    --grid-read: calc((100% + var(--grid-gutter)) * 8 / 12 - var(--grid-gutter));
   }
 }
