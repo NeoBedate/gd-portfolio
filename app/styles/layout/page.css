@@ -11,6 +11,9 @@
   display: flex;
   flex-direction: column;
   min-height: calc(100dvh - var(--header-height));
+  /* Full-bleed bands (the home hero) overshoot by the scrollbar's width.
+     clip, unlike hidden, makes no scroll container, so sticky still works. */
+  overflow-x: clip;
 }
 
 @media (max-width: 735px) {
@@ -31,6 +34,12 @@
    alongside its portrait. */
 .page-main--hero {
   max-width: var(--measure-page);
+}
+
+/* The home hero runs up to the header, so the page drops its top padding
+   there. Two classes, to beat the wider-screen padding below. */
+.page-main.page-main--hero {
+  padding-top: 0;
 }
 
 .page-main--about {
