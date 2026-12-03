@@ -1,8 +1,8 @@
 /* ========================================
    TYPOGRAPHY TOKENS
-   Three voices:
+   Two families (Phase 5, "Blockout"):
      display — Bricolage Grotesque, names and headings
-     body    — Newsreader, prose and reading
+     body    — Bricolage Grotesque, prose and reading
      mono    — JetBrains Mono, data, labels, measurements
    ======================================== */
 
@@ -11,7 +11,7 @@
      FONT FAMILIES
      =================== */
   --font-display: var(--font-bricolage), 'Helvetica Neue', sans-serif;
-  --font-body: var(--font-newsreader), Georgia, serif;
+  --font-body: var(--font-bricolage), 'Helvetica Neue', Arial, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, 'SF Mono', monospace;
 
   /* ===================
@@ -47,14 +47,14 @@
 @theme inline {
   /* ===================
      LETTER SPACING
-     Display is set tight; mono labels are set wide so they
-     read as instrument annotation rather than as copy.
+     Display is set tight. Mono labels are in sentence case at
+     normal spacing, like annotations in an editor.
      =================== */
   --tracking-display: -0.035em;
   --tracking-tight: -0.015em;
   --tracking-normal: 0;
   --tracking-wide: 0.02em;
-  --tracking-label: 0.14em;
+  --tracking-label: 0;
 
   /* ===================
      LINE HEIGHTS

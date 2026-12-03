@@ -17,7 +17,6 @@
     font-size: var(--text-ui);
     font-weight: var(--font-weight-medium);
     letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
     min-height: 2.25rem;
     padding: 0.4em 1.7em;
     transition:

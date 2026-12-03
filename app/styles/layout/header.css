@@ -15,7 +15,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-ui);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   text-decoration: none;
   background-image: none;
   border-radius: var(--radius-sm);
@@ -327,7 +326,6 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   color: var(--color-fg-light);
-  text-transform: uppercase;
   letter-spacing: var(--tracking-label);
   transition: color var(--duration-fast) var(--ease-out);
 }

@@ -39,8 +39,7 @@
    ======================================== */
 
 .game-detail-title {
-  font-family: var(--font-mono);
-  text-transform: uppercase;
+  font-family: var(--font-display);
 }
 
 .case-study-title {
@@ -74,7 +73,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-accent);
 }
 
@@ -129,7 +127,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-accent);
 }
 
@@ -169,7 +166,6 @@
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
   color: var(--color-accent);
-  text-transform: uppercase;
 }
 
 .game-detail-tag {
@@ -177,7 +173,6 @@
   font-size: var(--text-2xs);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-accent);
 }
 
@@ -202,7 +197,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-base);
   padding: 0.35rem;
-  text-transform: uppercase;
   color: var(--color-accent);
 }
 
@@ -320,11 +314,10 @@
 }
 
 .game-detail-role {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: var(--font-weight-bold);
   font-size: var(--text-lg);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-display);
+  letter-spacing: var(--tracking-tight);
   color: var(--color-text);
   margin-bottom: 0.5rem;
 }
@@ -391,12 +384,11 @@
 }
 
 .game-detail-section-title {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-medium);
-  font-size: var(--text-lg);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-display);
-  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-fg-bold);
   margin-bottom: 0.5rem;
   border-bottom: var(--rule) solid var(--color-fg-light);
 }
@@ -685,7 +677,6 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-fg-light);
 }
 
@@ -837,7 +828,6 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
   background-image: none;
   text-decoration: none;
@@ -1083,7 +1073,6 @@ video.lightbox-media {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-text);
   background: color-mix(in srgb, var(--color-bg) 85%, transparent);
   pointer-events: none;
@@ -1266,7 +1255,6 @@ video.lightbox-media {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
 }
 
@@ -1408,7 +1396,6 @@ video.lightbox-media {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
 }
 
@@ -1607,7 +1594,6 @@ video.lightbox-media {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
 }
 
@@ -1754,7 +1740,6 @@ video.lightbox-media {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-accent);
 }
 
@@ -1921,7 +1906,6 @@ video.lightbox-media {
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-bold);
 }
 

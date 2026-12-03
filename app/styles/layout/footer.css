@@ -200,7 +200,6 @@
   font-size: var(--text-2xs);
   font-weight: var(--font-weight-medium);
   color: var(--color-fg-light);
-  text-transform: uppercase;
   letter-spacing: var(--tracking-label);
   margin-bottom: 0.25rem;
 }

@@ -196,7 +196,6 @@
   font-size: var(--text-ui);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-fg-light);
 }
 
@@ -285,7 +284,6 @@
   font-size: var(--text-2xs);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
   color: var(--color-fg-light);
   margin-bottom: 0.75rem;
 }

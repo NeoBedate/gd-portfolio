@@ -14,7 +14,7 @@ import {
   SITE_NAME,
   SITE_URL,
 } from '@/lib/utils';
-import { bricolage, jetbrainsMono, newsreader } from './fonts';
+import { bricolage, jetbrainsMono } from './fonts';
 import './tailwind.css';
 
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${newsreader.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

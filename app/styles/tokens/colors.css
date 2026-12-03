@@ -1,7 +1,8 @@
 /* ========================================
-   COLOR TOKENS
-   Warm neutral paper, ultramarine structure,
-   amber reserved for live instrument readouts.
+   COLOR TOKENS: "Blockout" (Phase 5 redesign)
+   Greybox grey and white surfaces, like a level in
+   blockout; magenta is the one accent, the same hue
+   in both themes. Dark values: dark-mode.css.
    ======================================== */
 
 @theme {
@@ -10,72 +11,77 @@
      --color-bg     = raised surface (cards, header)
      --color-bg-alt = page background
      =================== */
-  --color-bg: #fcfbf9;
-  --color-bg-alt: #f2f1ec;
-  --color-fg: #23272e;
-  --color-fg-bold: #0e1116;
-  --color-fg-light: #545a63;
+  --color-bg: #ffffff;
+  --color-bg-alt: #ececea;
+  --color-fg: #1f2125;
+  --color-fg-bold: #0e0f11;
+  --color-fg-light: #50535a;
+  /* Body text. Dark mode lifts it a step above --color-fg. */
+  --color-text: var(--color-fg);
+  --color-text-dim: var(--color-fg-light);
 
   /* ===================
-     ACCENT — ultramarine
-     Structure, links, active state.
+     ACCENT: magenta
+     Links, the current page, routes and anything you can click.
+     #a3159b is 5.7:1 on the page and 6.7:1 on white.
      =================== */
-  --color-accent: #1b2fbf;
-  --color-accent-hover: #16249c;
+  --color-accent: #a3159b;
+  --color-accent-hover: #85107e;
 
   /* Filled controls need their own pair. A link accent is tuned for contrast
-     against the page; reusing it as a button background put white text on it,
-     which fails badly once the accent lightens for dark mode. */
-  --color-accent-fill: var(--color-accent);
-  --color-accent-fill-hover: var(--color-accent-hover);
+     against the page; reusing it as a button background can fail once the
+     accent lightens for dark mode, where the fill takes dark text instead. */
+  --color-accent-fill: #a3159b;
+  --color-accent-fill-hover: #8a1283;
   --color-on-accent: #ffffff;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 12%, transparent);
   --color-accent-underline: color-mix(in srgb, var(--color-accent) 32%, transparent);
   --color-accent-underline-strong: color-mix(in srgb, var(--color-accent) 55%, transparent);
-  /* Frames and arrows around the case-study media: the accent at 35%, the
-     same strength as dark mode's rgba(197, 110, 200, 0.35). */
+  /* Frames and arrows around the case-study media. */
   --color-accent-border: color-mix(in srgb, var(--color-accent) 35%, transparent);
-  /* The fill of the chevron, play and close icons: the accent at 16%, like
-     dark mode's rgba(197, 110, 200, 0.16). */
+  /* The fill of the chevron, play and close icons. */
   --color-accent-dim: color-mix(in srgb, var(--color-accent) 16%, transparent);
 
   /* ===================
-     SIGNAL — amber
-     Reserved for live/measured values and the
-     current-position marker. Never decorative.
-     --color-signal      text-safe on page bg (AA)
-     --color-signal-mark graphic use only (ticks, dots, rules)
+     SIGNAL
+     Live values and status: open to work, the current role, the
+     marker on a timeline. Blockout keeps one hue, so the signal is
+     the accent, named apart so it can diverge later.
+     --color-signal      text-safe on the page (AA)
+     --color-signal-mark graphic use only (dots, ticks, rules), 3:1+
      =================== */
-  --color-signal: #9a5600;
-  --color-signal-mark: #e8930c;
+  --color-signal: var(--color-accent);
+  --color-signal-mark: #c026b8;
 
   /* ===================
      BORDER COLORS
-     Hairlines do the structural work here, so they are
-     tinted with the ink rather than pure black.
+     Hairlines do the structural work, tinted with the ink.
      =================== */
-  --color-border: rgba(35, 39, 46, 0.14);
-  --color-border-bg: rgba(35, 39, 46, 0.08);
+  --color-border: rgba(22, 23, 26, 0.14);
+  --color-border-bg: rgba(22, 23, 26, 0.08);
 
-  /* Structural hairlines are meant to be quiet and sit near 1.5:1, which is
-     fine for dividing content but not for the only visible edge of a
-     control. Interactive boundaries use this instead, at 3:1 against paper. */
-  --color-control-border: #767b83;
-  --color-border-alt: rgba(35, 39, 46, 0.24);
+  /* Structural hairlines sit near 1.5:1, which is fine for dividing
+     content but not for the only visible edge of a control. Interactive
+     boundaries use this instead: 3.5:1 on the page, 4.2:1 on white. */
+  --color-control-border: #7a7c82;
+  --color-border-alt: rgba(22, 23, 26, 0.24);
 
   /* ===================
      SURFACE TOKENS
      =================== */
-  --color-surface-subtle: rgba(35, 39, 46, 0.035);
-  --color-surface-hover: rgba(35, 39, 46, 0.06);
-  --color-fg-muted: rgba(35, 39, 46, 0.55);
+  --color-surface-subtle: rgba(22, 23, 26, 0.035);
+  --color-surface-hover: rgba(22, 23, 26, 0.06);
+  --color-fg-muted: rgba(22, 23, 26, 0.55);
 
   /* ===================
      SEMANTIC COLORS
      =================== */
-  --color-overlay-darker: rgba(14, 17, 22, 0.45);
+  --color-overlay-darker: rgba(14, 15, 17, 0.45);
 
-  --grid-line: rgba(200, 169, 110, 0.04);
+  /* The plan grid: a level drawn from above. 24px cells, faint enough
+     that text reads straight over it. */
+  --grid-line: rgba(22, 23, 26, 0.06);
+  --grid-cell: 24px;
 
   /* ===================
      MAP OVERLAY
