@@ -50,6 +50,61 @@ describe('Cell', () => {
     expect(screen.getByText('2026')).toBeInTheDocument();
   });
 
+  it('shows the years worked when the project was never released', () => {
+    const { container } = render(
+      <Cell
+        data={{
+          ...mockProject,
+          dimensions: '3D',
+          genre: 'Action RPG',
+          publishingDate: '',
+          startDate: '2012-09-14',
+          endDate: '2014-07-18',
+        }}
+      />,
+    );
+    const tag = container.querySelector('.project-card-tag');
+    expect(tag).toHaveTextContent('3D · Action RPG · 2012–2014');
+    expect(tag).not.toHaveTextContent('Invalid');
+    const times = container.querySelectorAll('time');
+    expect([...times].map((time) => time.getAttribute('datetime'))).toEqual([
+      '2012',
+      '2014',
+    ]);
+  });
+
+  it('shows one year when the work started and ended in the same year', () => {
+    render(
+      <Cell
+        data={{
+          ...mockProject,
+          publishingDate: '',
+          startDate: '2019-02-01',
+          endDate: '2019-11-30',
+        }}
+      />,
+    );
+    expect(screen.getByText('2019')).toBeInTheDocument();
+  });
+
+  it('shows no year, and no separator for it, when no date is known', () => {
+    const { container } = render(
+      <Cell
+        data={{
+          ...mockProject,
+          dimensions: '2D',
+          genre: 'Puzzle',
+          publishingDate: '',
+          startDate: '',
+          endDate: '',
+        }}
+      />,
+    );
+    const tag = container.querySelector('.project-card-tag');
+    expect(tag?.textContent).toBe('2D · Puzzle');
+    expect(container.querySelector('time')).toBeNull();
+  });
+
   it('renders project image with alt text', () => {
     render(<Cell data={mockProject} />);
     const image = screen.getByAltText(mockProject.name);
