@@ -188,4 +188,17 @@ describe('case-study outline', () => {
         .some((link) => link.hasAttribute('aria-current')),
     ).toBe(false);
   });
+
+  it('publishes its height for the headings to land below it, and clears it on leaving', () => {
+    const root = document.documentElement;
+    const { unmount } = render(
+      <CaseStudyToc entries={[{ id: 'one', label: 'One' }]} />,
+    );
+
+    // jsdom lays nothing out, so the height reads 0.
+    expect(root.style.getPropertyValue('--toc-height')).toBe('0px');
+
+    unmount();
+    expect(root.style.getPropertyValue('--toc-height')).toBe('');
+  });
 });

@@ -34,12 +34,14 @@ vi.mock('next/navigation', () => ({
   },
 }));
 
-// Global test configuration
-global.ResizeObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}));
+// Global test configuration. A class, so components can `new` it
+// (the case-study table of contents watches its own height).
+class NoopResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+global.ResizeObserver = NoopResizeObserver as unknown as typeof ResizeObserver;
 
 // jsdom has no IntersectionObserver or matchMedia; the project clips
 // (ProjectMedia) use both. Tests that care stub their own.

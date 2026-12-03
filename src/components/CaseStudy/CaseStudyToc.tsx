@@ -21,15 +21,35 @@ export default function CaseStudyToc({ entries }: CaseStudyTocProps) {
   const navRef = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState<string | undefined>(undefined);
 
-  // The current section is the last one whose heading has passed under the
-  // sticky header and this bar.
+  // On wide screens the links wrap, so the bar can be one row or two.
+  // Publish its height so a section reached from it lands just below it
+  // (the headings' scroll-margin-top in portfolio.css reads --toc-height).
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const root = document.documentElement;
+    const publish = () => {
+      root.style.setProperty('--toc-height', `${nav.offsetHeight}px`);
+    };
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(nav);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--toc-height');
+    };
+  }, []);
+
+  // The current section is the last one whose heading has reached the
+  // bar. A jump lands a heading 1rem below it (scroll-margin-top), so the
+  // line sits a little lower than that, and the section jumped to lights up.
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
       const nav = navRef.current;
       if (!nav) return;
-      const line = nav.getBoundingClientRect().bottom + 8;
+      const line = nav.getBoundingClientRect().bottom + 24;
       let found: string | undefined;
       for (const { id } of entries) {
         const heading = document.getElementById(id);
