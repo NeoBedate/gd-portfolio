@@ -60,7 +60,7 @@
 /* Header, navigation, hero, and the experience spine read their
    dark values straight from the tokens above — no overrides needed. */
 
-[data-theme='dark'] .site-footer-new {
+[data-theme='dark'] .site-footer {
   background: var(--color-bg-alt);
 }
 

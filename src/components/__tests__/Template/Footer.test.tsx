@@ -1,23 +1,44 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { cvDownloadsFor } from '@/data/cv';
 import { AUTHOR_NAME, AUTHOR_ROLE } from '@/lib/utils';
 
 import Footer from '../../Template/Footer';
 
-describe('Footer', () => {
-  it('renders the footer with correct structure', () => {
-    render(<Footer />);
+const devlogEntries = vi.hoisted(() => ({ count: 0 }));
+vi.mock('@/lib/devlog', () => ({
+  getAllDevlogEntries: () => Array.from({ length: devlogEntries.count }),
+}));
 
-    const footer = screen.getByRole('contentinfo');
-    expect(footer).toBeInTheDocument();
+function list(name: string) {
+  return screen.getByRole('list', { name });
+}
+
+function linkTexts(element: HTMLElement) {
+  return within(element)
+    .getAllByRole('link')
+    .map((link) => link.textContent);
+}
+
+describe('Footer', () => {
+  beforeEach(() => {
+    devlogEntries.count = 0;
   });
 
-  it('displays the name and role', () => {
+  it('renders the footer landmark', () => {
     render(<Footer />);
 
-    expect(screen.getByText(AUTHOR_NAME)).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+  });
+
+  it('links home from the name, with the portrait beside it', () => {
+    render(<Footer />);
+
+    const home = screen.getByRole('link', { name: AUTHOR_NAME });
+    expect(home).toHaveAttribute('href', '/');
+    // The name is written next to it, so the portrait adds nothing to say.
+    expect(home.querySelector('img')).toHaveAttribute('alt', '');
     expect(screen.getByText(AUTHOR_ROLE)).toBeInTheDocument();
   });
 
@@ -39,23 +60,60 @@ describe('Footer', () => {
     expect(time).toHaveTextContent(/^\d{1,2} [A-Z][a-z]+ \d{4}$/);
   });
 
-  it('links both English CVs', () => {
+  it('lists the pages in the header menu’s two blocks', () => {
     render(<Footer />);
 
-    expect(screen.getByText(/CV in English/)).toBeInTheDocument();
+    const pages = screen.getByRole('navigation', { name: 'Explore' });
+    const [work, more] = within(pages).getAllByRole('list');
+    expect(linkTexts(work)).toEqual(['Experience', 'Portfolio', 'Contact']);
+    expect(linkTexts(more)).toEqual(['About', 'Archive']);
+    expect(
+      within(pages).getByRole('link', { name: 'Portfolio' }),
+    ).toHaveAttribute('href', '/portfolio');
+  });
+
+  it('adds the devlog once it has an update, in English from Spanish pages', () => {
+    devlogEntries.count = 1;
+    render(<Footer lang="es" />);
+
+    const pages = screen.getByRole('navigation', { name: 'Explorar' });
+    const [, more] = within(pages).getAllByRole('list');
+    expect(linkTexts(more)).toEqual(['Devlog', 'Sobre mí', 'Archivo']);
+    const devlog = within(more).getByRole('link', { name: 'Devlog' });
+    expect(devlog.getAttribute('href')).toMatch(/^\/devlog\/?$/);
+    expect(devlog).toHaveAttribute('hreflang', 'en');
+  });
+
+  it('names LinkedIn, GitHub and Email', () => {
+    render(<Footer />);
+
+    const contacts = list('Connect');
+    expect(linkTexts(contacts)).toEqual(['LinkedIn', 'GitHub', 'Email']);
+    expect(
+      within(contacts)
+        .getByRole('link', { name: 'Email' })
+        .getAttribute('href'),
+    ).toMatch(/^mailto:/);
+  });
+
+  it('offers both English CVs as download buttons', () => {
+    render(<Footer />);
+
+    const cvs = list('CV in English (PDF)');
     for (const cv of cvDownloadsFor('en')) {
-      const link = screen.getByRole('link', { name: cv.label });
+      const link = within(cvs).getByRole('link', { name: cv.label });
       expect(link).toHaveAttribute('href', cv.href);
       expect(link).toHaveAttribute('download');
     }
   });
 
-  it('in Spanish, links the Spanish CVs and Spanish pages', () => {
+  it('in Spanish, offers the Spanish CVs and links the Spanish pages', () => {
     render(<Footer lang="es" />);
 
-    expect(screen.getByText(/CV en español/)).toBeInTheDocument();
+    expect(list('Encuéntrame')).toBeInTheDocument();
+    const cvs = list('CV en español (PDF)');
     for (const cv of cvDownloadsFor('es')) {
-      expect(screen.getByRole('link', { name: cv.label })).toHaveAttribute(
+      expect(within(cvs).getByRole('link', { name: cv.label })).toHaveAttribute(
         'href',
         cv.href,
       );
@@ -64,41 +122,11 @@ describe('Footer', () => {
       'href',
       '/es/about',
     );
+    expect(screen.getByRole('link', { name: AUTHOR_NAME })).toHaveAttribute(
+      'href',
+      '/es',
+    );
     expect(screen.getByText(/última actualización/i)).toBeInTheDocument();
-  });
-
-  it('renders navigation links', () => {
-    render(<Footer />);
-
-    expect(screen.getByRole('link', { name: /about/i })).toHaveAttribute(
-      'href',
-      '/about',
-    );
-    expect(screen.getByRole('link', { name: /experience/i })).toHaveAttribute(
-      'href',
-      '/experience',
-    );
-    expect(screen.getByRole('link', { name: /portfolio/i })).toHaveAttribute(
-      'href',
-      '/portfolio',
-    );
-    expect(screen.getByRole('link', { name: /archive/i })).toHaveAttribute(
-      'href',
-      '/archive',
-    );
-    expect(screen.getByRole('link', { name: /contact/i })).toHaveAttribute(
-      'href',
-      '/contact',
-    );
-  });
-
-  it('renders contact icons section', () => {
-    render(<Footer />);
-
-    // Contact icons are rendered via ContactIcons component
-    const socialSection = document.querySelector('.footer-social');
-    expect(socialSection).toBeInTheDocument();
-    expect(screen.getByText('Connect')).toBeInTheDocument();
   });
 
   it('credits game media to its owners', () => {
@@ -109,10 +137,12 @@ describe('Footer', () => {
     ).toBeInTheDocument();
   });
 
-  it('has link to home from avatar', () => {
+  it('goes back to the top of the page content', () => {
     render(<Footer />);
 
-    const avatarLink = document.querySelector('.footer-avatar');
-    expect(avatarLink).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Back to top' })).toHaveAttribute(
+      'href',
+      '#main-content',
+    );
   });
 });

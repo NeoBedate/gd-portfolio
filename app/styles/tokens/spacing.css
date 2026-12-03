@@ -40,9 +40,10 @@
 }
 
 /* The column grid: 12 columns from 1024 px, 6 from 640 px, 3 below, inside
-   an outer margin and no wider than the wide measure. The header sits on it;
-   the pages move onto it next. */
+   an outer margin and no wider than the wide measure. The header and the
+   footer sit on it; the pages move onto it next. */
 :root {
+  --grid-columns: 3;
   --grid-max: var(--measure-wide);
   --grid-margin: 1rem; /* 16px */
   --grid-gutter: 0.75rem; /* 12px */
@@ -50,6 +51,7 @@
 
 @media (min-width: 640px) {
   :root {
+    --grid-columns: 6;
     --grid-margin: 1.5rem; /* 24px */
     --grid-gutter: 1rem; /* 16px */
   }
@@ -57,6 +59,7 @@
 
 @media (min-width: 1024px) {
   :root {
+    --grid-columns: 12;
     --grid-margin: 2rem; /* 32px */
     --grid-gutter: 1.5rem; /* 24px */
   }

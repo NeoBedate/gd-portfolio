@@ -70,6 +70,9 @@ const en = {
     lastUpdated: 'Last updated',
     explore: 'Explore',
     connect: 'Connect',
+    /** Over the CV download buttons. */
+    cvs: 'CV in English (PDF)',
+    backToTop: 'Back to top',
     legal:
       'All game titles, trademarks, footage and screenshots belong to their respective owners and are shown here for portfolio purposes only.',
   },
@@ -225,7 +228,9 @@ const es: UiStrings = {
     source: 'Código fuente',
     lastUpdated: 'Última actualización:',
     explore: 'Explorar',
-    connect: 'Contacto',
+    connect: 'Encuéntrame',
+    cvs: 'CV en español (PDF)',
+    backToTop: 'Volver arriba',
     legal:
       'Todos los títulos, marcas, vídeos y capturas de los juegos pertenecen a sus respectivos propietarios y se muestran aquí solo como portfolio.',
   },

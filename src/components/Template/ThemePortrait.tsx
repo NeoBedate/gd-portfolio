@@ -5,6 +5,8 @@ interface ThemePortraitProps {
   height: number;
   priority?: boolean;
   className?: string;
+  /** Empty where the name is already written next to it. */
+  alt?: string;
 }
 
 /**
@@ -20,13 +22,14 @@ export default function ThemePortrait({
   height,
   priority = false,
   className = '',
+  alt = AUTHOR_NAME,
 }: ThemePortraitProps) {
   return (
     <span className="theme-portrait">
       {/* biome-ignore lint/performance/noImgElement: Using native img to avoid next/image runtime overhead for static export */}
       <img
         src="/images/me.png"
-        alt={AUTHOR_NAME}
+        alt={alt}
         width={width}
         height={height}
         loading={priority ? 'eager' : 'lazy'}
