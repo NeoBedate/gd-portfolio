@@ -39,6 +39,18 @@ describe('Resume', () => {
     }
   });
 
+  it('heads each company, and announces no date as a heading', () => {
+    render(<Resume data={work} />);
+
+    const headings = screen.getAllByRole('heading', { level: 3 });
+    expect(headings).toHaveLength(work.length);
+    expect(
+      [...document.querySelectorAll('.resume-daterange')].every(
+        (el) => !/^Hd$/.test(el.tagName),
+      ),
+    ).toBe(true);
+  });
+
   it('has anchor link for navigation', () => {
     render(<Resume data={work} />);
 

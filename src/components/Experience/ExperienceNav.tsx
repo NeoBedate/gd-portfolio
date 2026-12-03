@@ -51,12 +51,17 @@ const ExperienceNav: React.FC<{ lang?: Lang }> = ({ lang = 'en' }) => {
   }, [activeSection]);
 
   return (
-    <nav ref={navRef} className="experience-nav">
+    <nav
+      ref={navRef}
+      className="experience-nav"
+      aria-label={t(lang).experience.sectionsLabel}
+    >
       {sections.map((section) => (
         <a
           key={section.id}
           href={`#${section.id}`}
           className={`experience-nav-link ${activeSection === section.id ? 'active' : ''}`}
+          aria-current={activeSection === section.id ? 'location' : undefined}
         >
           {t(lang).experience[section.key]}
         </a>

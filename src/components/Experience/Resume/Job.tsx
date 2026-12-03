@@ -64,24 +64,24 @@ const CompanyExperience: React.FC<JobProps> = ({
         <div className="resume-compLogo">
           <img className="logo" src={logo} alt="" />
         </div>
-        <h2 className="resume-daterange">
+        <div className="resume-daterange">
           <p className="daterange">
             {' '}
             {monthYear(startDate, lang)} -{' '}
             {endDate ? monthYear(endDate, lang) : t(lang).experience.present}
           </p>
-        </h2>
+        </div>
       </div>
       <div>
-        <p className="resume-compName">
+        <h3 className="resume-compName">
           <a target="_blank" href={url}>
             {name}{' '}
           </a>
-        </p>
+        </h3>
         <div>
           {' '}
           {description ? (
-            <p className="resume-summary">
+            <div className="resume-summary">
               <Markdown
                 options={{
                   overrides: {
@@ -101,16 +101,16 @@ const CompanyExperience: React.FC<JobProps> = ({
               >
                 {description}
               </Markdown>
-            </p>
+            </div>
           ) : null}
-          <ul className="points">
+          <div className="resume-roles">
             {projectData.map((item) => (
               <ProjectExperience
                 key={item.data.name}
                 data={item.data}
               ></ProjectExperience>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </div>

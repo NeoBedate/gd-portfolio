@@ -856,9 +856,10 @@
 /* The links are styled with the other section indexes (utilities.css). */
 
 /* A section reached from the table of contents lands just below the site
-   header and the bar, however many rows the bar takes. */
+   header and the bar, however many rows the bar takes: the root's
+   scroll-padding clears both (reset.css), and this is the gap below. */
 .case-study .game-detail-section-title {
-  scroll-margin-top: calc(var(--header-height) + var(--toc-height, 3rem) + var(--spacing-4));
+  scroll-margin-top: var(--spacing-4);
 }
 
 /* Phones: one row that scrolls sideways under a thumb, keeping the bar
@@ -871,12 +872,6 @@
   .case-study-toc ol {
     flex-wrap: nowrap;
     white-space: nowrap;
-  }
-
-  .case-study .game-detail-section-title {
-    scroll-margin-top: calc(
-      var(--header-height-mobile) + var(--toc-height, 3rem) + var(--spacing-4)
-    );
   }
 }
 

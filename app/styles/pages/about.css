@@ -75,8 +75,9 @@
   padding-top: 0.875rem;
 }
 
+/* The root's scroll-padding clears the header and the bar (reset.css). */
 .about-section h2 {
-  scroll-margin-top: calc(var(--header-height) * 2);
+  scroll-margin-top: var(--spacing-4);
   margin: 0 0 var(--spacing-5);
   padding-top: var(--spacing-5);
   border-bottom: var(--rule) solid var(--color-fg-light);
@@ -251,7 +252,14 @@
     margin: var(--spacing-6) 0 var(--spacing-5);
     padding: var(--spacing-2) 0;
     border-radius: 0;
-    scrollbar-width: thin;
+    /* No scrollbar, as on the case studies' bar: the clipped last switch
+       shows the row scrolls, and the bar keeps the height the root's
+       scroll-padding allows for (reset.css). */
+    scrollbar-width: none;
+  }
+
+  .about-section-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .about-section-nav > :first-child {
@@ -263,7 +271,6 @@
   }
 
   .about-section h2 {
-    scroll-margin-top: calc(var(--header-height-mobile) + 5.5rem);
     padding-top: var(--spacing-4);
     font-size: 1.25rem;
   }

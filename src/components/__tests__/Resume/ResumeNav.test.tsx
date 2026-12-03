@@ -13,6 +13,31 @@ describe('ExperienceNav', () => {
     expect(nav).toBeInTheDocument();
   });
 
+  it('is named, so it is told apart from the site navigation', () => {
+    render(<ExperienceNav />);
+
+    expect(
+      screen.getByRole('navigation', { name: 'Experience sections' }),
+    ).toBeInTheDocument();
+  });
+
+  it('marks the lit link as the current location', () => {
+    const section = document.createElement('section');
+    section.id = 'skills';
+    document.body.appendChild(section);
+
+    render(<ExperienceNav />);
+
+    // jsdom lays nothing out: every offsetTop is 0, so the last section
+    // present (skills) counts as reached.
+    const link = screen.getByRole('link', { name: 'Skills' });
+    expect(link).toHaveAttribute('aria-current', 'location');
+    expect(screen.getByRole('link', { name: 'Resume' })).not.toHaveAttribute(
+      'aria-current',
+    );
+    section.remove();
+  });
+
   it('renders links to all experience sections', () => {
     render(<ExperienceNav />);
 

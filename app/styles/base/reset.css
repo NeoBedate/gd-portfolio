@@ -4,8 +4,28 @@
    ======================================== */
 
 @layer base {
+  /* Keyboard focus and in-page jumps stop below the sticky header and
+     any sticky section bar, never under them (WCAG 2.4.11). Targets add
+     only their own gap with scroll-margin-top. */
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + var(--sticky-bar-height, 0px));
+  }
+
+  /* The case studies' bar reports its own height (CaseStudyToc); the About
+     and Experience bars are one row of switches. */
+  html:has(.case-study-toc) {
+    --sticky-bar-height: var(--toc-height, 3rem);
+  }
+
+  html:has(.about-section-nav, .experience-nav) {
+    --sticky-bar-height: 3.125rem;
+  }
+
+  @media (max-width: 735px) {
+    html {
+      scroll-padding-top: calc(var(--header-height-mobile) + var(--sticky-bar-height, 0px));
+    }
   }
 
   /* Respect reduced motion preference */
