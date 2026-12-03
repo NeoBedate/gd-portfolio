@@ -81,6 +81,16 @@
   }
 }
 
+/* From 1024 px: SRB, the links and the actions in three columns. The two
+   outer columns share the room left over equally, so the links sit in the
+   middle of the bar whatever the two sides measure. */
+@media (min-width: 1024px) {
+  .site-header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
 /* Below 1024 px, SRB sits in the middle of the bar and opens the menu. */
 @media (max-width: 1023px) {
   .site-header-inner {

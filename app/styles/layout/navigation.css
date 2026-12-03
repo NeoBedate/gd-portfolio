@@ -31,7 +31,8 @@
    as the rest of its word fills in (each rest is a grid track growing from
    0fr to 1fr); then the name lifts and settles a size smaller, and the role
    drops in under it. Leaving plays it backwards, the role first. The plate
-   unfolds over the empty space before the links, so nothing else moves. */
+   unfolds over the empty space before the centred links, so nothing else
+   moves. */
 .home-plate-slot {
   --plate-pause: 60ms; /* a mouse only passing over doesn't start it */
   --plate-unfold: 0.35s;
@@ -177,11 +178,12 @@
 
 /* ---------- Links ----------
    Set in the text face, in sentence case. Mono is kept for figures, dates
-   and data. */
+   and data. In the middle of the bar, a little tighter below 1280 px, so
+   the unfolded name keeps clear of the first link with all six links in
+   Spanish. */
 .nav-links {
   align-items: center;
-  gap: 1.5rem;
-  margin-left: auto;
+  gap: 1.25rem;
 }
 
 @media (min-width: 1280px) {
@@ -248,8 +250,8 @@
 .nav-actions {
   flex: none;
   align-items: center;
+  justify-self: end;
   gap: 0.75rem;
-  margin-left: 2rem;
 }
 
 /* CV download — a small labelled switch beside the language switch. */
