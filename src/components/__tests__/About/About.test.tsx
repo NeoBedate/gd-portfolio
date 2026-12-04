@@ -7,12 +7,22 @@ import type { Lang } from '@/lib/i18n';
 const LAYOUT: Record<Lang, { log: string; aside: string[]; menu: string }> = {
   en: {
     log: 'Historical shenanigans',
-    aside: ['Non-gaming stuff', 'Life inspirations', 'I get around'],
+    aside: [
+      'Non-gaming stuff',
+      'Life inspirations',
+      'I get around',
+      'Websites from People I Admire',
+    ],
     menu: 'On this page',
   },
   es: {
     log: 'Mis batallitas',
-    aside: ['Más allá de los videojuegos', 'Lo que me inspira', 'Por el mundo'],
+    aside: [
+      'Más allá de los videojuegos',
+      'Lo que me inspira',
+      'Por el mundo',
+      'Webs de gente que admiro',
+    ],
     menu: 'En esta página',
   },
 };

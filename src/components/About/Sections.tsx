@@ -72,11 +72,13 @@ const sectionVariants: Record<string, string> = {
   'Non-gaming stuff': 'about-section--compact',
   'Life inspirations': 'about-section--compact',
   'I get around': 'about-section--compact',
+  'Websites from People I Admire': 'about-section--compact',
   // The same sections in Spanish (src/data/es/about.ts).
   'Mis batallitas': 'about-section--log',
   'Más allá de los videojuegos': 'about-section--compact',
   'Lo que me inspira': 'about-section--compact',
   'Por el mundo': 'about-section--compact',
+  'Webs de gente que admiro': 'about-section--compact',
 };
 
 function splitAboutMarkdown(markdown: string) {

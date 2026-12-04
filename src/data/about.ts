@@ -57,5 +57,8 @@ Would you like to know more? ;)
 - I've gone around Europe (Paris, Amsterdam, Berlin, Lisbon, etc) by train a lot, and I expect to keep doing so: Rome, Vienna, Budapest, Prague... I'm looking at you.
 - A week after my 40 I went to Japan for three weeks. The experience of a lifetime.
 
+# Websites from People I Admire
 
+- [Damjan Jovanovic](https://worldmakingproject.substack.com)
+- [Prof. Ethan Mollick](https://www.oneusefulthing.org)
 `;

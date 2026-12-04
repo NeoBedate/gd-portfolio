@@ -62,4 +62,9 @@ Por supuesto, esto es solo un resumen de mi relación con los videojuegos.
 - Desde entonces he vuelto a la pérfida Albión más veces de las que puedo contar, hasta el punto de oficiar la boda de uno de mis mejores amigos.
 - He recorrido mucho Europa en tren (París, Ámsterdam, Berlín, Lisboa, etc.) y espero seguir haciéndolo: Roma, Viena, Budapest, Praga... os estoy mirando.
 - Una semana después de cumplir 40 me fui a Japón tres semanas. La experiencia de mi vida.
+
+# Webs de gente que admiro
+
+- [Damjan Jovanovic](https://worldmakingproject.substack.com)
+- [Prof. Ethan Mollick](https://www.oneusefulthing.org)
 `;
