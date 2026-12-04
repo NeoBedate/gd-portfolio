@@ -175,8 +175,8 @@
 /* ========================================
    THE INTRODUCTION
    Below 1024 px, one column in reading order: the media, my role, the
-   context, the results, the lessons. From 1024 px the media takes three
-   columns with the results and the lessons under it, and my role the nine
+   context, the results, the lessons. From 1024 px the media takes six
+   columns with the results and the lessons under it, and my role the six
    to its right with the context under it. The role's column spans both
    rows, so the lists under the media rise to meet it however long the
    role runs. The problem cards close the introduction across the page.
@@ -207,18 +207,17 @@
   }
 
   .case-study-intro > .game-detail-screenshots {
-    grid-column: 1 / span 3;
+    grid-column: 1 / span 6;
     grid-row: 1;
-    padding: 0;
   }
 
   .case-study-intro-main {
-    grid-column: 4 / span 9;
+    grid-column: 7 / span 6;
     grid-row: 1 / span 2;
   }
 
   .case-study-intro-aside {
-    grid-column: 1 / span 3;
+    grid-column: 1 / span 6;
     grid-row: 2;
   }
 }
@@ -227,7 +226,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1rem;
 }
 
 .game-detail-main {
@@ -400,12 +398,6 @@
   margin-top: 1.5rem;
 }
 
-#game-detail-sections {
-  display: table-footer-group;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 3rem;
-}
-
 .game-detail-section {
   padding: 1rem 0;
   border-top: 1px solid var(--border);
@@ -423,12 +415,91 @@
   border-bottom: var(--rule) solid var(--color-fg-light);
 }
 
-.game-detail-section-body {
-  display: flex;
-  font-family: var(--font-body);
-  font-size: var(--text-md);
-  color: var(--color-text);
-  margin-bottom: 2rem;
+/* ========================================
+   SECTIONS
+   Below the menu. Under 1024 px, one column: the title and the text, the
+   visual, the level maps, the pairs of clips. From 1024 px a section with
+   a visual (its image and caption, a comparison, a chart or a drawing)
+   splits in halves, the title and the text on one, the visual on the
+   other, and the next section swaps them (CaseStudyPage). A section
+   without one runs its text across the page. Each level takes a row, its
+   maps with their keys and descriptions on the left and its beat chart on
+   the right, and the pairs of clips run across the page under it all.
+   ======================================== */
+
+.case-study-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--spacing-6);
+}
+
+.case-study-section-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* The visuals and the maps fill their halves: the reading measure some of
+   them keep is for a visual alone across the page. (Scoped to the section
+   to outweigh their own rules, further down.) */
+.case-study-section .case-study-section-visual > *,
+.case-study-section .case-study-map-row-maps > *,
+.case-study-section .case-study-map-row .beat-chart,
+.case-study-section .annotated-map-frame,
+.case-study-section .annotated-map-key {
+  max-width: none;
+}
+
+.case-study-section .case-study-section-visual > *,
+.case-study-section .case-study-map-row-maps > *,
+.case-study-section .case-study-map-row .beat-chart {
+  margin: 0;
+}
+
+.case-study-section .case-study-section-visual > * + *,
+.case-study-section .case-study-map-row-maps > * + *,
+.case-study-section .case-study-map-row > * + * {
+  margin-top: var(--spacing-6);
+}
+
+@media (min-width: 1024px) {
+  .case-study-section,
+  .case-study-map-row {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: start;
+  }
+
+  .case-study-section > * {
+    grid-column: 1 / -1;
+  }
+
+  .case-study-section--split > .case-study-section-text,
+  .case-study-map-row > .case-study-map-row-maps {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+  }
+
+  .case-study-section--split > .case-study-section-visual,
+  .case-study-map-row > .beat-chart {
+    grid-column: 7 / span 6;
+    grid-row: 1;
+  }
+
+  /* Every other section swaps its halves. */
+  .case-study-section--text-end > .case-study-section-text {
+    grid-column: 7 / span 6;
+  }
+
+  .case-study-section--text-end > .case-study-section-visual {
+    grid-column: 1 / span 6;
+  }
+
+  .case-study-map-row {
+    display: grid;
+  }
+
+  .case-study-section .case-study-map-row > * + * {
+    margin-top: 0;
+  }
 }
 
 .game-detail-section-gifs {
@@ -440,10 +511,9 @@
   margin-bottom: var(--spacing-3);
 }
 
-/* Capped at a reading measure: beside an image the column is narrower
-   than this anyway, and alone it would otherwise run the full page. */
+/* The text fills its column: half the page beside a visual, all of it
+   without one. */
 .game-detail-section-task {
-  max-width: 68ch;
   font-family: var(--font-body);
   font-size: var(--text-md);
   color: var(--color-text);
@@ -452,22 +522,12 @@
 
 .game-detail-section-taskImage {
   position: relative;
-  margin-top: auto;
-  margin-bottom: auto;
-  margin-left: 0.5rem;
-  margin-right: 0.5rem;
-  align-items: center;
 }
 
 .game-detail-section-taskImage-image {
-  height: auto;
-  width: auto;
-  padding: 1rem;
-}
-
-.game-detail-section-taskText {
+  display: block;
   width: 100%;
-  padding: 1rem;
+  height: auto;
 }
 
 .game-detail-section-gifs a {
@@ -485,37 +545,22 @@
   border-color: var(--color-accent);
 }
 
+/* The clip or still fills its frame, however wide the frame grows: a pair
+   stacked at the full width is wider than the clips' own 640 px. */
+.game-detail-section-gifs a > img,
+.game-detail-section-gifs a > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .game-detail-section-caption {
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-fg-light);
   text-align: center;
   padding: 0.5rem;
-}
-
-.game-detail-section-media {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-}
-
-.game-detail-section-media > .game-detail-section-gifs {
-  grid-column: span 2;
-  grid-template-columns: 1fr 1fr;
-}
-
-.game-detail-section-media > .game-detail-span-full {
-  grid-column: 1 / -1;
-}
-
-.game-detail-section-media--single {
-  grid-template-columns: 1fr 1fr;
-}
-
-.game-detail-section-media--single > .game-detail-section-gifs {
-  grid-column: span 1;
-  grid-template-columns: 1fr;
 }
 
 .game-detail-gif-player {
@@ -671,36 +716,9 @@
   color: var(--accent);
 }
 
-/* Tablets and phones: one column. Side by side, the trailer shrank to a
-   thumbnail beside a narrow text column, and a section's text was squeezed
-   to about 200px next to its task image, even on a portrait tablet. */
+/* Tablets and phones: a pair of clips stacks at the full width, over the
+   same row of controls. Side by side, each was a small thumbnail. */
 @media (max-width: 1023px) {
-  .game-detail-screenshots {
-    padding: 0;
-  }
-
-  .game-detail-section-body {
-    flex-direction: column;
-    gap: var(--spacing-4);
-  }
-
-  .game-detail-section-taskText {
-    padding: var(--spacing-4) 0 0;
-  }
-
-  .game-detail-section-taskImage {
-    margin: 0;
-  }
-
-  .game-detail-section-taskImage-image {
-    width: 100%;
-    padding: 0;
-  }
-}
-
-/* Phones: side by side, each GIF of a pair was about 110px wide. Here the
-   pair stacks at full width, over the same row of controls. */
-@media (max-width: 639px) {
   .game-detail-section-gifs {
     flex-direction: column;
   }

@@ -18,7 +18,6 @@ import ScreenshotViewer from '@/components/CaseStudy/ScreenshotViewer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import SectionNav from '@/components/Template/SectionNav';
-import Testimonial from '@/components/Testimonial/Testimonial';
 import { t } from '@/data/i18n/ui';
 import { localizeProject } from '@/data/localized';
 import type { ProjectDetails } from '@/data/projects';
@@ -33,8 +32,11 @@ import { createPageMetadata, type ShareImage } from '@/lib/metadata';
 import { breadcrumbNode, SITE_URL, webPageNode } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
 
-/** The section menu shows on pages with at least this many sections. */
-const MIN_MENU_ENTRIES = 4;
+/**
+ * The section menu lists the sections below it, and shows when there are
+ * at least this many: a menu of one isn't one.
+ */
+const MIN_MENU_ENTRIES = 2;
 
 /** One page per project with a slug, in each language. */
 export function caseStudyStaticParams(): Array<{ slug: string }> {
@@ -164,13 +166,6 @@ export default function CaseStudyPage({
                 title={text.portfolio.context}
                 items={project.context}
               />
-              {project.quote && (
-                <Testimonial
-                  testimonial={project.quote}
-                  lang={lang}
-                  className="case-study-quote"
-                />
-              )}
             </div>
             <div className="case-study-intro-aside">
               <CaseStudyList
@@ -214,11 +209,15 @@ export default function CaseStudyPage({
             />
           ))}
 
+          {/* Sections swap sides as they go: the first's text on the left,
+              the second's on the right, and so on, counting every section,
+              so each keeps its side whatever its neighbours show. */}
           {project.sections?.map((section, index) => (
             <CaseStudySection
               key={section.task}
               section={section}
               headingId={ids.sections[index] ?? ''}
+              textSide={index % 2 === 0 ? 'start' : 'end'}
             />
           ))}
 

@@ -70,9 +70,3 @@
 .testimonial-source:hover {
   background-image: linear-gradient(transparent calc(100% - 1.5px), var(--color-accent) 1.5px);
 }
-
-/* In a case study, under the context: the column spaces it
-   (.case-study-intro-main, portfolio.css). */
-.case-study-quote {
-  margin-block: 0;
-}

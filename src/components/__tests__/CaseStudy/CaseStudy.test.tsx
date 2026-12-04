@@ -157,29 +157,82 @@ describe('CaseStudyPage', () => {
     );
   });
 
-  it("quotes Ricardo's TMNT recommendation under the context, in English on both sites", () => {
-    for (const lang of ['en', 'es'] as const) {
+  it("leaves colleagues' words to the home page", () => {
+    for (const slug of [TMNT, DRAGONS, SPIRIT]) {
       const { container, unmount } = render(
-        <CaseStudyPage slug={TMNT} lang={lang} />,
+        <CaseStudyPage slug={slug} lang="en" />,
       );
-
-      const quote = container.querySelector('.case-study-quote');
-      expect(quote, lang).not.toBeNull();
-      expect(quote).toHaveTextContent('met 100% of its deadlines');
-      expect(quote).toHaveTextContent('Ricardo Caballero');
-      // It follows the context, in my role's column.
-      const context = quote?.previousElementSibling;
-      const heading = context?.querySelector('h2');
-      expect(heading).toHaveTextContent(
-        lang === 'en' ? 'Context and constraints' : 'Contexto y restricciones',
-      );
-      expect(context).toHaveAttribute('aria-labelledby', heading?.id);
-      expect(quote?.closest('.case-study-intro-main')).not.toBeNull();
+      expect(container.querySelector('blockquote'), slug).toBeNull();
       unmount();
     }
+  });
 
-    render(<CaseStudyPage slug={DRAGONS} lang="en" />);
-    expect(document.querySelector('.case-study-quote')).toBeNull();
+  it('lists in its menu only the sections below it', () => {
+    render(<CaseStudyPage slug={TMNT} lang="en" />);
+
+    const menu = screen.getByRole('navigation', { name: 'On this page' });
+    expect(
+      within(menu)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual([
+      'Narrated walkthrough',
+      'Traversal and combat solutions',
+      'Creative challenges',
+      'Camera work',
+      'Level Guidelines',
+      'Production pipeline',
+      'Level maps',
+    ]);
+  });
+
+  it('splits a section with a visual in halves, swapping sides from one section to the next', () => {
+    const { container } = render(<CaseStudyPage slug={TMNT} lang="en" />);
+
+    const layout = (title: string) => {
+      const section = screen
+        .getByRole('heading', { level: 2, name: title })
+        .closest('section') as HTMLElement;
+      return [...section.classList]
+        .filter((name) => name.startsWith('case-study-section--'))
+        .join(' ');
+    };
+    expect(layout('Traversal and combat solutions')).toBe(
+      'case-study-section--full',
+    );
+    expect(layout('Creative challenges')).toBe(
+      'case-study-section--split case-study-section--text-end',
+    );
+    expect(layout('Camera work')).toBe(
+      'case-study-section--split case-study-section--text-start',
+    );
+    expect(layout('Level Guidelines')).toBe(
+      'case-study-section--split case-study-section--text-end',
+    );
+    expect(layout('Production pipeline')).toBe(
+      'case-study-section--split case-study-section--text-start',
+    );
+    // The level maps' text runs across; each level gets a row, its maps
+    // beside its chart (the bridge has two, the deck and under it).
+    expect(layout('Level maps')).toBe('case-study-section--full');
+    const rows = [...container.querySelectorAll('.case-study-map-row')];
+    expect(
+      rows.map((row) => row.querySelectorAll('.annotated-map').length),
+    ).toEqual([1, 1, 2]);
+    for (const row of rows) {
+      expect(row.children[0]).toHaveClass('case-study-map-row-maps');
+      expect(row.children[1]).toHaveClass('beat-chart');
+    }
+
+    // The camera drawings sit with the image, beside the text.
+    const camera = screen
+      .getByRole('heading', { level: 2, name: 'Camera work' })
+      .closest('section') as HTMLElement;
+    const visual = camera.querySelector('.case-study-section-visual');
+    expect(
+      visual?.querySelector('.game-detail-section-taskImage'),
+    ).not.toBeNull();
+    expect(visual?.querySelector('.camera-diagrams')).not.toBeNull();
   });
 
   it('plays the Dragons developer diary with sound and controls, credited', () => {
