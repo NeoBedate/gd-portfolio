@@ -126,7 +126,19 @@
 }
 
 /* The store page and the engine, by their logos: the store's, a link, in
-   the accent. */
+   the accent. Each logo sits in the middle of the space under its label. */
+.case-study-facts--logos .case-study-fact {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-study-facts--logos .case-study-fact dd {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .case-study-fact-icon {
   display: inline-flex;
   color: var(--color-fg-bold);
