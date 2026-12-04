@@ -57,7 +57,7 @@ export default function AboutPage({ lang }: { lang: Lang }) {
         <p className="about-summary"></p>
         <AboutContent
           markdown={aboutMarkdownFor(lang)}
-          navLabel={text.about.sectionsLabel}
+          navLabel={text.onThisPage}
         />
       </section>
     </PageWrapper>

@@ -16,6 +16,8 @@ const en = {
     goTo: 'Read this site in English',
   },
   skipToContent: 'Skip to content',
+  /** The section menu of About, Experience and the case studies. */
+  onThisPage: 'On this page',
   opensInNewTab: '(opens in new tab)',
   nav: {
     primary: 'Primary',
@@ -84,7 +86,6 @@ const en = {
   },
   about: {
     title: 'About Me',
-    sectionsLabel: 'About sections',
   },
   experience: {
     title: 'Experience',
@@ -93,7 +94,6 @@ const en = {
     education: 'Education',
     courses: 'Courses',
     coursesTitle: 'University Courses',
-    sectionsLabel: 'Experience sections',
     credits: 'Full game credits on MobyGames',
     present: 'Present',
     allSkills: 'All',
@@ -124,7 +124,6 @@ const en = {
     outcome: 'Outcome',
     results: 'Results',
     lessons: "What I'd do differently",
-    onThisPage: 'On this page',
     compare: 'Compare',
     mapKey: 'Map key',
     intensity: 'Intensity',
@@ -179,6 +178,7 @@ const es: UiStrings = {
     goTo: 'Leer esta web en español',
   },
   skipToContent: 'Saltar al contenido',
+  onThisPage: 'En esta página',
   opensInNewTab: '(se abre en una pestaña nueva)',
   nav: {
     primary: 'Principal',
@@ -242,7 +242,6 @@ const es: UiStrings = {
   },
   about: {
     title: 'Sobre mí',
-    sectionsLabel: 'Secciones de Sobre mí',
   },
   experience: {
     title: 'Experiencia',
@@ -251,7 +250,6 @@ const es: UiStrings = {
     education: 'Formación',
     courses: 'Asignaturas',
     coursesTitle: 'Asignaturas impartidas',
-    sectionsLabel: 'Secciones de Experiencia',
     credits: 'Créditos completos en MobyGames',
     present: 'Actualidad',
     allSkills: 'Todas',
@@ -282,7 +280,6 @@ const es: UiStrings = {
     outcome: 'Resultado',
     results: 'Resultados',
     lessons: 'Qué haría distinto',
-    onThisPage: 'En esta página',
     compare: 'Comparar',
     mapKey: 'Leyenda del mapa',
     intensity: 'Intensidad',

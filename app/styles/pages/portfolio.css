@@ -767,59 +767,11 @@
   display: block;
 }
 
-/* ========================================
-   ON THIS PAGE (sticky table of contents)
-   A strip of switches under the header; the section being read is the
-   one lit, like a selected object in an editor's outliner.
-   ======================================== */
-
-.case-study-toc {
-  position: sticky;
-  top: var(--header-height);
-  z-index: var(--z-sticky);
-  margin-top: var(--spacing-8);
-  overflow-x: auto;
-  scrollbar-width: none;
-  background-color: color-mix(in srgb, var(--color-bg-alt) 97%, transparent);
-  border-top: var(--rule) solid var(--color-border);
-  border-bottom: var(--rule) solid var(--color-border);
-}
-
-.case-study-toc::-webkit-scrollbar {
-  display: none;
-}
-
-/* Wide screens: the links wrap, so all of them show at once; the bar may
-   take two rows, and CaseStudyToc publishes its height (--toc-height). */
-.case-study-toc ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0.5rem 0;
-  list-style: none;
-}
-
-/* The links are styled with the other section indexes (utilities.css). */
-
-/* A section reached from the table of contents lands just below the site
-   header and the bar, however many rows the bar takes: the root's
-   scroll-padding clears both (reset.css), and this is the gap below. */
+/* A section reached from the menu lands just below the site header and
+   the menu: the root's scroll-padding clears both (reset.css), and this
+   is the gap below. */
 .case-study .game-detail-section-title {
   scroll-margin-top: var(--spacing-4);
-}
-
-/* Phones: one row that scrolls sideways under a thumb, keeping the bar
-   short; the current link is scrolled into view (CaseStudyToc). */
-@media (max-width: 639px) {
-  .case-study-toc {
-    top: var(--header-height-mobile);
-  }
-
-  .case-study-toc ol {
-    flex-wrap: nowrap;
-    white-space: nowrap;
-  }
 }
 
 /* ========================================

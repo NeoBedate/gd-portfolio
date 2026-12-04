@@ -1,18 +1,17 @@
 interface CaseStudyListProps {
-  /** Used for the heading's id, e.g. 'context'. */
-  id: string;
+  /** The heading's id (caseStudyOutline). */
+  headingId?: string;
   title: string;
   items?: string[];
 }
 
 /** A titled list of short points: context, results, lessons… */
 export default function CaseStudyList({
-  id,
+  headingId,
   title,
   items,
 }: CaseStudyListProps) {
-  if (!items || items.length === 0) return null;
-  const headingId = `case-study-${id}`;
+  if (!items || items.length === 0 || !headingId) return null;
 
   return (
     <section

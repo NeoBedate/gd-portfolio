@@ -32,7 +32,6 @@ const getRows = (courses: CourseType[], lang: Lang) =>
 
 const Courses: React.FC<CoursesProps> = ({ data, lang = 'en' }) => (
   <div className="courses">
-    <div className="link-to" id="courses" />
     <div className="title">
       <h2>{t(lang).experience.coursesTitle}</h2>
     </div>

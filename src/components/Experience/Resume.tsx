@@ -18,7 +18,6 @@ interface ResumeProps {
 
 const Resume: React.FC<ResumeProps> = ({ data, lang = 'en' }) => (
   <div className="resume">
-    <div className="link-to" id="resume" />
     <div className="title">
       <h2>{t(lang).experience.resume}</h2>
     </div>

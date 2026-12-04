@@ -7,9 +7,9 @@ import { t } from '@/data/i18n/ui';
 import type { Walkthrough } from '@/data/projects';
 import type { Lang } from '@/lib/i18n';
 
-import { WALKTHROUGH_ID } from './caseStudyOutline';
-
 interface CaseStudyWalkthroughProps {
+  /** The heading's id, linked from the top of the page and the menu. */
+  headingId: string;
   name: string;
   walkthroughs: Walkthrough[];
   lang: Lang;
@@ -27,6 +27,7 @@ function embedUrl(youtubeId: string): string {
  * stops the one playing.
  */
 export default function CaseStudyWalkthrough({
+  headingId,
   name,
   walkthroughs,
   lang,
@@ -48,9 +49,9 @@ export default function CaseStudyWalkthrough({
   return (
     <section
       className="game-detail-section case-study-walkthrough"
-      aria-labelledby={WALKTHROUGH_ID}
+      aria-labelledby={headingId}
     >
-      <h2 id={WALKTHROUGH_ID} className="game-detail-section-title">
+      <h2 id={headingId} className="game-detail-section-title">
         {text.walkthrough}
       </h2>
 

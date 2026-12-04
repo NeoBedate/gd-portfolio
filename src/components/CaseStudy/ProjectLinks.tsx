@@ -2,13 +2,13 @@ import { t } from '@/data/i18n/ui';
 import type { ProjectLink, Walkthrough } from '@/data/projects';
 import type { Lang } from '@/lib/i18n';
 
-import { WALKTHROUGH_ID } from './caseStudyOutline';
-
 interface ProjectLinksProps {
   links: ProjectLink[];
   lang: Lang;
   /** When the page has a walkthrough, the first button jumps down to it. */
   walkthrough?: Walkthrough;
+  /** The walkthrough heading's id. */
+  walkthroughId?: string;
 }
 
 /** Buttons to the walkthrough, the project's store page, videos, documents… */
@@ -16,16 +16,18 @@ export default function ProjectLinks({
   links,
   lang,
   walkthrough,
+  walkthroughId,
 }: ProjectLinksProps) {
-  if (links.length === 0 && !walkthrough) return null;
+  const jump = walkthrough && walkthroughId;
+  if (links.length === 0 && !jump) return null;
   const text = t(lang);
 
   return (
     <ul className="case-study-links" aria-label={text.portfolio.links}>
-      {walkthrough && (
+      {jump && (
         <li>
           <a
-            href={`#${WALKTHROUGH_ID}`}
+            href={`#${walkthroughId}`}
             className="button case-study-walkthrough-jump"
           >
             {/* The spaces keep the words apart for screen readers; the

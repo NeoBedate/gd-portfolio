@@ -1,12 +1,13 @@
 /**
  * What a case-study page contains, in page order: the media the lightbox
- * steps through, and the sections the table of contents links to. Kept
+ * steps through, and the sections the section menu links to. Kept
  * next to the components that render those ids, and free of React so it
  * runs on the server and in tests.
  */
 
 import type { UiStrings } from '@/data/i18n/ui';
 import type { ProjectDetails } from '@/data/projects';
+import { createUniqueHeadingIds } from '@/lib/anchors';
 
 export interface LightboxItem {
   src: string;
@@ -19,8 +20,22 @@ export interface TocEntry {
   label: string;
 }
 
-/** The narrated walkthrough's heading, linked from the top of the page. */
-export const WALKTHROUGH_ID = 'case-study-walkthrough';
+/** The id of every section heading on a case-study page. */
+export interface CaseStudyIds {
+  walkthrough?: string;
+  context?: string;
+  videos: string[];
+  sections: string[];
+  problems?: string;
+  results?: string;
+  lessons?: string;
+}
+
+export interface CaseStudyOutline {
+  ids: CaseStudyIds;
+  /** The sections in page order, for the section menu. */
+  entries: TocEntry[];
+}
 
 /** Every screenshot, image and clip on the page, in the order they appear. */
 export function lightboxItems(project: ProjectDetails): LightboxItem[] {
@@ -52,41 +67,49 @@ export function lightboxItems(project: ProjectDetails): LightboxItem[] {
 }
 
 /**
- * The page's sections, by the ids their headings carry (see
- * CaseStudyWalkthrough, CaseStudyList, ProjectVideoPlayer, CaseStudySection
- * and ProblemCards).
+ * The page's sections in order, each with an id made from its title
+ * ("Level Guidelines" → #level-guidelines), so a section can be linked
+ * from an email. The headings take their ids from here (see
+ * CaseStudyWalkthrough, CaseStudyList, ProjectVideoPlayer,
+ * CaseStudySection and ProblemCards).
  */
-export function tocEntries(
+export function caseStudyOutline(
   project: ProjectDetails,
   text: UiStrings['portfolio'],
-): TocEntry[] {
-  const entries: TocEntry[] = [];
+): CaseStudyOutline {
   const has = (list?: unknown[]) => Boolean(list && list.length > 0);
+  const parts: Array<{ key: keyof CaseStudyIds; label: string }> = [];
 
   if (has(project.walkthroughs)) {
-    entries.push({ id: WALKTHROUGH_ID, label: text.walkthrough });
+    parts.push({ key: 'walkthrough', label: text.walkthrough });
   }
   if (has(project.context)) {
-    entries.push({ id: 'case-study-context', label: text.context });
+    parts.push({ key: 'context', label: text.context });
   }
-  project.videos?.forEach((video, index) => {
-    entries.push({ id: `case-study-video-${index + 1}`, label: video.title });
-  });
-  project.sections?.forEach((section, index) => {
-    entries.push({
-      id: `case-study-section-${index + 1}`,
-      label: section.task,
-    });
-  });
+  for (const video of project.videos ?? []) {
+    parts.push({ key: 'videos', label: video.title });
+  }
+  for (const section of project.sections ?? []) {
+    parts.push({ key: 'sections', label: section.task });
+  }
   if (has(project.problems)) {
-    entries.push({ id: 'case-study-problems', label: text.problems });
+    parts.push({ key: 'problems', label: text.problems });
   }
   if (has(project.results)) {
-    entries.push({ id: 'case-study-results', label: text.results });
+    parts.push({ key: 'results', label: text.results });
   }
   if (has(project.lessons)) {
-    entries.push({ id: 'case-study-lessons', label: text.lessons });
+    parts.push({ key: 'lessons', label: text.lessons });
   }
 
-  return entries;
+  const slugs = createUniqueHeadingIds(parts.map(({ label }) => label));
+  const ids: CaseStudyIds = { videos: [], sections: [] };
+  const entries = parts.map(({ key, label }, index) => {
+    const id = slugs[index] ?? 'section';
+    if (key === 'videos' || key === 'sections') ids[key].push(id);
+    else ids[key] = id;
+    return { id, label };
+  });
+
+  return { ids, entries };
 }

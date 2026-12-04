@@ -26,6 +26,7 @@
 @import './styles/components/icons.css';
 @import './styles/components/language.css';
 @import './styles/components/testimonial.css';
+@import './styles/components/section-nav.css';
 
 /* Layout */
 @import './styles/layout/header.css';

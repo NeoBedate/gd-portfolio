@@ -7,13 +7,19 @@ import ProjectLinks from './ProjectLinks';
 interface CaseStudyRoleProps {
   project: ProjectDetails;
   lang: Lang;
+  /** The walkthrough heading's id, for the button that jumps to it. */
+  walkthroughId?: string;
 }
 
 /**
  * My role on the project, what I owned (or, until that's written, the
  * responsibilities from the résumé) and the project's links.
  */
-export default function CaseStudyRole({ project, lang }: CaseStudyRoleProps) {
+export default function CaseStudyRole({
+  project,
+  lang,
+  walkthroughId,
+}: CaseStudyRoleProps) {
   const text = t(lang).portfolio;
 
   return (
@@ -38,6 +44,7 @@ export default function CaseStudyRole({ project, lang }: CaseStudyRoleProps) {
         links={project.links ?? []}
         lang={lang}
         walkthrough={project.walkthroughs?.[0]}
+        walkthroughId={walkthroughId}
       />
     </div>
   );

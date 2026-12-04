@@ -14,16 +14,15 @@ import SectionGallery from './SectionGallery';
 
 interface CaseStudySectionProps {
   section: ProjectResponsibilities;
-  index: number;
+  /** The heading's id (caseStudyOutline). */
+  headingId: string;
 }
 
 /** One section of a case study: its text, an optional image, and its media pairs. */
 export default function CaseStudySection({
   section,
-  index,
+  headingId,
 }: CaseStudySectionProps) {
-  const headingId = `case-study-section-${index + 1}`;
-
   return (
     <section className="game-detail-section" aria-labelledby={headingId}>
       <h2 id={headingId} className="game-detail-section-title">
@@ -46,8 +45,8 @@ export default function CaseStudySection({
               <ProjectMedia
                 src={section.taskImage}
                 alt={section.taskImageAlt ?? ''}
-                width={512}
-                height={512}
+                width={section.taskImageSize?.width ?? 512}
+                height={section.taskImageSize?.height ?? 512}
                 className="game-detail-section-taskImage-image"
               />
             </LightboxLink>

@@ -4,7 +4,8 @@ import type { Lang } from '@/lib/i18n';
 
 interface ProjectVideoPlayerProps {
   video: ProjectVideo;
-  index: number;
+  /** The heading's id (caseStudyOutline). */
+  headingId: string;
   lang: Lang;
 }
 
@@ -14,11 +15,9 @@ interface ProjectVideoPlayerProps {
  */
 export default function ProjectVideoPlayer({
   video,
-  index,
+  headingId,
   lang,
 }: ProjectVideoPlayerProps) {
-  const headingId = `case-study-video-${index + 1}`;
-
   return (
     <section
       className="game-detail-section case-study-video"

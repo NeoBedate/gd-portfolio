@@ -50,12 +50,6 @@ describe('Education', () => {
       'https://other.edu',
     );
   });
-
-  it('has anchor link for navigation', () => {
-    render(<Education data={mockDegrees} />);
-
-    expect(document.getElementById('education')).toBeInTheDocument();
-  });
 });
 
 describe('Degree', () => {

@@ -16,8 +16,10 @@
 .skills-section,
 .courses-section,
 .references-section {
-  /* The root's scroll-padding clears the header and the bar (reset.css). */
-  scroll-margin-top: var(--spacing-4);
+  /* The root's scroll-padding clears the header and the menu (reset.css);
+     the margin takes back the padding above the heading's text, so a jump
+     sets the text a spacing-4 under the menu. */
+  scroll-margin-top: calc(var(--spacing-4) - var(--spacing-5));
 }
 
 .experience-content .education .title h2,
@@ -69,45 +71,6 @@
 
 .experience-page .references {
   margin: var(--spacing-8) 0;
-}
-
-/* ========================================
-   NAVIGATION BAR
-   ======================================== */
-
-/* Navigation bar that sticks on the upper part of the screen. */
-
-/* Section index — switches on a rule, like the About page's and the case
-   studies' (utilities.css styles the links). */
-.experience-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-top: var(--spacing-8);
-  margin-bottom: var(--spacing-4);
-  position: sticky;
-  top: var(--header-height);
-  z-index: var(--z-sticky);
-  background-color: color-mix(in srgb, var(--color-bg-alt) 97%, transparent);
-  padding: 0.5rem 0;
-  border-top: var(--rule) solid var(--color-border);
-  border-bottom: var(--rule) solid var(--color-border);
-}
-
-/* Phones: one row that scrolls sideways, as on the About page, so the
-   sticky bar never grows to two rows. */
-@media (max-width: 639px) {
-  .experience-nav {
-    top: var(--header-height-mobile);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    /* No scrollbar, as on the About page and the case studies. */
-    scrollbar-width: none;
-  }
-
-  .experience-nav::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 /* ========================================

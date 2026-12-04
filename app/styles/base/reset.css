@@ -12,14 +12,11 @@
     scroll-padding-top: calc(var(--header-height) + var(--sticky-bar-height, 0px));
   }
 
-  /* The case studies' bar reports its own height (CaseStudyToc); the About
-     and Experience bars are one row of switches. */
-  html:has(.case-study-toc) {
-    --sticky-bar-height: var(--toc-height, 3rem);
-  }
-
-  html:has(.about-section-nav, .experience-nav) {
-    --sticky-bar-height: 3.125rem;
+  /* The section menu reports its own height (SectionNav). It sticks one
+     rule up, its top line on the header's, so it covers one rule less;
+     where it's hidden its height is 0 and so is the bar's. */
+  html:has(.section-nav) {
+    --sticky-bar-height: max(0px, var(--section-nav-height, 3rem) - var(--rule));
   }
 
   @media (max-width: 639px) {

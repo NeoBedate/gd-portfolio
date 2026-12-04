@@ -7,11 +7,10 @@ import CaseStudyList from '@/components/CaseStudy/CaseStudyList';
 import CaseStudyPager from '@/components/CaseStudy/CaseStudyPager';
 import CaseStudyRole from '@/components/CaseStudy/CaseStudyRole';
 import CaseStudySection from '@/components/CaseStudy/CaseStudySection';
-import CaseStudyToc from '@/components/CaseStudy/CaseStudyToc';
 import CaseStudyWalkthrough from '@/components/CaseStudy/CaseStudyWalkthrough';
 import {
+  caseStudyOutline,
   lightboxItems,
-  tocEntries,
 } from '@/components/CaseStudy/caseStudyOutline';
 import { LightboxProvider } from '@/components/CaseStudy/Lightbox';
 import ProblemCards from '@/components/CaseStudy/ProblemCards';
@@ -19,6 +18,7 @@ import ProjectVideoPlayer from '@/components/CaseStudy/ProjectVideoPlayer';
 import ScreenshotViewer from '@/components/CaseStudy/ScreenshotViewer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import SectionNav from '@/components/Template/SectionNav';
 import Testimonial from '@/components/Testimonial/Testimonial';
 import { t } from '@/data/i18n/ui';
 import { localizeProject } from '@/data/localized';
@@ -34,8 +34,8 @@ import { createPageMetadata, type ShareImage } from '@/lib/metadata';
 import { breadcrumbNode, SITE_URL, webPageNode } from '@/lib/schema';
 import { AUTHOR_NAME } from '@/lib/utils';
 
-/** The table of contents shows on pages with at least this many sections. */
-const MIN_TOC_ENTRIES = 4;
+/** The section menu shows on pages with at least this many sections. */
+const MIN_MENU_ENTRIES = 4;
 
 /** One page per project with a slug, in each language. */
 export function caseStudyStaticParams(): Array<{ slug: string }> {
@@ -102,7 +102,7 @@ export default function CaseStudyPage({
   const { previous, next } = caseStudyNeighbours(slug);
 
   const portfolioPath = localizePath('/portfolio/', lang);
-  const toc = tocEntries(project, text.portfolio);
+  const { ids, entries } = caseStudyOutline(project, text.portfolio);
   const url = `${SITE_URL}${localizePath(caseStudyPath(slug), lang)}`;
 
   return (
@@ -165,14 +165,21 @@ export default function CaseStudyPage({
               alts={project.imageAlts}
               trailer={project.trailer}
             />
-            <CaseStudyRole project={project} lang={lang} />
+            <CaseStudyRole
+              project={project}
+              lang={lang}
+              walkthroughId={ids.walkthrough}
+            />
           </div>
 
           {/* Short pages don't need one. */}
-          {toc.length >= MIN_TOC_ENTRIES && <CaseStudyToc entries={toc} />}
+          {entries.length >= MIN_MENU_ENTRIES && (
+            <SectionNav entries={entries} label={text.onThisPage} />
+          )}
 
-          {project.walkthroughs && (
+          {project.walkthroughs && ids.walkthrough && (
             <CaseStudyWalkthrough
+              headingId={ids.walkthrough}
               name={name}
               walkthroughs={project.walkthroughs}
               lang={lang}
@@ -180,7 +187,7 @@ export default function CaseStudyPage({
           )}
 
           <CaseStudyList
-            id="context"
+            headingId={ids.context}
             title={text.portfolio.context}
             items={project.context}
           />
@@ -189,7 +196,7 @@ export default function CaseStudyPage({
             <ProjectVideoPlayer
               key={video.src}
               video={video}
-              index={index}
+              headingId={ids.videos[index] ?? ''}
               lang={lang}
             />
           ))}
@@ -198,11 +205,15 @@ export default function CaseStudyPage({
             <CaseStudySection
               key={section.task}
               section={section}
-              index={index}
+              headingId={ids.sections[index] ?? ''}
             />
           ))}
 
-          <ProblemCards cards={project.problems} lang={lang} />
+          <ProblemCards
+            cards={project.problems}
+            headingId={ids.problems}
+            lang={lang}
+          />
           {project.quote && (
             <Testimonial
               testimonial={project.quote}
@@ -211,12 +222,12 @@ export default function CaseStudyPage({
             />
           )}
           <CaseStudyList
-            id="results"
+            headingId={ids.results}
             title={text.portfolio.results}
             items={project.results}
           />
           <CaseStudyList
-            id="lessons"
+            headingId={ids.lessons}
             title={text.portfolio.lessons}
             items={project.lessons}
           />

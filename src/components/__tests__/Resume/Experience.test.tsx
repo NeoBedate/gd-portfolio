@@ -51,12 +51,6 @@ describe('Resume', () => {
     ).toBe(true);
   });
 
-  it('has anchor link for navigation', () => {
-    render(<Resume data={work} />);
-
-    expect(document.getElementById('resume')).toBeInTheDocument();
-  });
-
   it('links to the MobyGames credits profile in a new tab', () => {
     render(<Resume data={work} />);
 

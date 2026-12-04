@@ -1,9 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeAll, describe, expect, it } from 'vitest';
-import CaseStudyToc from '@/components/CaseStudy/CaseStudyToc';
 import {
+  caseStudyOutline,
   lightboxItems,
-  tocEntries,
 } from '@/components/CaseStudy/caseStudyOutline';
 import {
   LightboxLink,
@@ -141,22 +140,23 @@ describe('case-study outline', () => {
     expect(list.at(-1)?.caption).toBe(lastGallery?.captions.at(-1));
   });
 
-  it('links the table of contents to headings that exist', () => {
+  it('links the section menu to headings that exist once', () => {
     const { container } = render(
       <CaseStudyPage slug="dragons-legends-of-the-nine-realms" lang="en" />,
     );
 
-    const toc = screen.getByRole('navigation', { name: 'On this page' });
-    const links = within(toc).getAllByRole('link');
+    const menu = screen.getByRole('navigation', { name: 'On this page' });
+    const links = within(menu).getAllByRole('link');
     expect(links.length).toBeGreaterThanOrEqual(4);
     for (const link of links) {
       const id = link.getAttribute('href')?.slice(1) ?? '';
       expect(container.querySelector(`h2[id="${id}"]`), id).not.toBeNull();
+      expect(container.querySelectorAll(`[id="${id}"]`), id).toHaveLength(1);
     }
   });
 
   it('names the sections in the order they appear', () => {
-    const entries = tocEntries(
+    const { entries } = caseStudyOutline(
       getCaseStudy('dragons-legends-of-the-nine-realms')!,
       t('en').portfolio,
     );
@@ -172,33 +172,15 @@ describe('case-study outline', () => {
     ]);
   });
 
-  it('marks no section as current before any has been reached', () => {
-    render(
-      <CaseStudyToc
-        entries={[
-          { id: 'one', label: 'One' },
-          { id: 'two', label: 'Two' },
-        ]}
-      />,
-    );
+  it('gives the sections ids read from their titles, in each language', () => {
+    const dragons = getCaseStudy('dragons-legends-of-the-nine-realms')!;
 
-    expect(
-      screen
-        .getAllByRole('link')
-        .some((link) => link.hasAttribute('aria-current')),
-    ).toBe(false);
-  });
-
-  it('publishes its height for the headings to land below it, and clears it on leaving', () => {
-    const root = document.documentElement;
-    const { unmount } = render(
-      <CaseStudyToc entries={[{ id: 'one', label: 'One' }]} />,
-    );
-
-    // jsdom lays nothing out, so the height reads 0.
-    expect(root.style.getPropertyValue('--toc-height')).toBe('0px');
-
-    unmount();
-    expect(root.style.getPropertyValue('--toc-height')).toBe('');
+    expect(caseStudyOutline(dragons, t('en').portfolio).ids).toMatchObject({
+      context: 'context-and-constraints',
+      results: 'results',
+    });
+    expect(caseStudyOutline(dragons, t('es').portfolio).ids).toMatchObject({
+      results: 'resultados',
+    });
   });
 });

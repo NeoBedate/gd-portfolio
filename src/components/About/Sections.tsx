@@ -2,12 +2,13 @@
 
 import Markdown from 'markdown-to-jsx';
 import { Children, type ReactNode } from 'react';
+import SectionNav from '@/components/Template/SectionNav';
 import { createUniqueHeadingIds } from '@/lib/anchors';
 import { extractLogMarker } from '@/lib/logEntry';
 
 interface AboutContentProps {
   markdown: string;
-  /** Accessible name of the section index. */
+  /** Accessible name of the section menu. */
   navLabel?: string;
 }
 
@@ -143,7 +144,7 @@ function isLogSection(title: string) {
 
 export default function AboutContent({
   markdown,
-  navLabel = 'About sections',
+  navLabel = 'On this page',
 }: AboutContentProps) {
   const { intro, sections } = splitAboutMarkdown(markdown);
 
@@ -155,17 +156,10 @@ export default function AboutContent({
         </div>
       ) : null}
       {sections.length > 0 ? (
-        <nav className="about-section-nav" aria-label={navLabel}>
-          {sections.map((section) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className="about-section-nav-link"
-            >
-              {section.title}
-            </a>
-          ))}
-        </nav>
+        <SectionNav
+          entries={sections.map(({ id, title }) => ({ id, label: title }))}
+          label={navLabel}
+        />
       ) : null}
       {sections.map((section) => (
         <section
