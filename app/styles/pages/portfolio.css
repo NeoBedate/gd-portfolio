@@ -1,18 +1,22 @@
 /* ========================================
-   PORTFOLIO (/portfolio/)
+   PORTFOLIO (/portfolio/) AND ARCHIVE (/archive/)
    The title and intro as on About and Experience, the games in the vertical
-   cards Home uses (components/game-card.css), then the way to the Archive.
+   cards Home uses (components/game-card.css), then, on Portfolio, the way
+   to the Archive. The Archive is the same page, with its two groups.
    ======================================== */
 
-.portfolio-header .page-title {
+.portfolio-header .page-title,
+.archive-header .page-title {
   margin-bottom: var(--spacing-10);
 }
 
-.portfolio-projects {
+.portfolio-projects,
+.archive-projects {
   margin-top: var(--spacing-10);
 }
 
-.portfolio-projects .projects-section-title {
+.portfolio-projects .projects-section-title,
+.archive-projects .projects-section-title {
   margin: 0 0 var(--spacing-5);
 }
 
@@ -22,14 +26,16 @@
 }
 
 @media (max-width: 639px) {
-  .portfolio-projects .projects-section-title {
+  .portfolio-projects .projects-section-title,
+  .archive-projects .projects-section-title {
     padding-top: var(--spacing-4);
     font-size: 1.25rem;
   }
 }
 
 @media (min-width: 640px) {
-  .portfolio-projects {
+  .portfolio-projects,
+  .archive-projects {
     margin-top: var(--spacing-16);
   }
 }

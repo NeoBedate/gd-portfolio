@@ -69,9 +69,3 @@
 .page-intro p:last-child {
   margin-bottom: 0;
 }
-
-.page-subtitle {
-  font-size: var(--text-lg);
-  color: var(--color-fg-light);
-  margin-bottom: 2rem;
-}

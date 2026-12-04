@@ -168,7 +168,11 @@ const en = {
   },
   archive: {
     title: 'Archive',
-    subtitle: 'Other professional and amateur projects.',
+    /** The page's intro, one paragraph each, in the tone of Portfolio's. */
+    intro: [
+      'Training courses, fantasy football and a kingdom without a crown: the projects that came before the console games.',
+      "Here you'll find my first steps as a professional, from churning out puzzle levels to designing serious games, along with the indie games we made at Pelta Games to learn the craft. In short, where it all began.",
+    ],
     otherProjects: 'Other Projects',
     learningProjects: 'Learning Projects',
   },
@@ -332,7 +336,10 @@ const es: UiStrings = {
   },
   archive: {
     title: 'Archivo',
-    subtitle: 'Otros proyectos, profesionales y amateur.',
+    intro: [
+      'Cursos de formación, fútbol fantasy y un reino sin corona: los proyectos que vinieron antes de los juegos de consola.',
+      'Aquí encontrarás mis primeros pasos como profesional, desde producir niveles de puzles a destajo hasta diseñar juegos serios, junto con los juegos indie que hicimos en Pelta Games para aprender el oficio. En definitiva, donde empezó todo.',
+    ],
     otherProjects: 'Otros proyectos',
     learningProjects: 'Proyectos de aprendizaje',
   },

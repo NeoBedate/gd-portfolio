@@ -60,6 +60,7 @@ const ProjectList: React.FC<ProjectsListWrap> = ({ projects }) => {
                 data={project}
                 key={project.id}
                 href={pageOf(project)}
+                lang={lang}
               />
             ))}
           </ul>

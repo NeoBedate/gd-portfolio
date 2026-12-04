@@ -53,8 +53,8 @@ export interface ProjectDetails {
   lessons?: string[];
   coverImage: string;
   /**
-   * Key art at 16:9 for the vertical game cards on Home and Portfolio. Only
-   * the games those cards show have one.
+   * Key art at 16:9 for the vertical game cards on Home, Portfolio and the
+   * Archive.
    */
   cardImage?: string;
   dimensions?: string;
@@ -1598,6 +1598,7 @@ const data: ProjectDetails[] = [
       },
     ],
     coverImage: '/images/projects/project-card-07-2100.webp',
+    cardImage: '/images/projects/image-07-2100-alt.webp',
     dimensions: '2D',
     genre: 'Training course',
     startDate: '',
@@ -1625,6 +1626,7 @@ const data: ProjectDetails[] = [
       },
     ],
     coverImage: '/images/projects/project-card-06-merchants.webp',
+    cardImage: '/images/projects/image-06-merchants.webp',
     dimensions: '2D',
     genre: 'Graphic Adventure / Training course',
     startDate: '',
@@ -1644,6 +1646,7 @@ const data: ProjectDetails[] = [
   {
     id: '05_futbol4',
     coverImage: '/images/projects/project-card-05-futbolcuatro.webp',
+    cardImage: '/images/projects/cover-images/image-05-futbolcuatro.webp',
     dimensions: '3D',
     genre: 'Fantasy Sport',
     startDate: '2014-12-10',
@@ -1670,6 +1673,7 @@ const data: ProjectDetails[] = [
       },
     ],
     coverImage: '/images/projects/project-card-04-futbolstars.webp',
+    cardImage: '/images/projects/cover-images/image-04-futbolstars.webp',
     dimensions: '3D',
     genre: 'Sports Puzzle',
     startDate: '',
@@ -1691,6 +1695,7 @@ const data: ProjectDetails[] = [
   {
     id: '03_developers',
     coverImage: '/images/projects/project-card-03-developers.webp',
+    cardImage: '/images/projects/cover-images/image-03-developers.webp',
     dimensions: '3D',
     genre: 'Game Tycoon',
     startDate: '2017-06-09',
@@ -1711,6 +1716,7 @@ const data: ProjectDetails[] = [
   {
     id: '02_mercenaries',
     coverImage: '/images/projects/project-card-02-daredevils.webp',
+    cardImage: '/images/projects/cover-images/image-02-mercenaries.webp',
     dimensions: '3D',
     genre: 'Strategy RPG',
     startDate: '2014-08-15',
@@ -1731,6 +1737,7 @@ const data: ProjectDetails[] = [
   {
     id: '01_crownless',
     coverImage: '/images/projects/project-card-01-crownless.webp',
+    cardImage: '/images/projects/cover-images/image-01-crownless.webp',
     dimensions: '3D',
     genre: 'Action RPG',
     startDate: '2012-09-14',
