@@ -302,6 +302,13 @@ describe('CaseStudyPage: the template', () => {
     expect(steam.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     const engine = within(facts).getByTitle('Unity');
     expect(engine.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+
+    // The two logos come first, in a table of their own.
+    const [logos, rest] = [...facts.querySelectorAll('dl')];
+    expect(
+      [...(logos?.querySelectorAll('dt') ?? [])].map((dt) => dt.textContent),
+    ).toEqual(['Engine', 'Store']);
+    expect(rest).not.toContainElement(steam);
   });
 
   it('reads in the order of the introduction, then the details', () => {

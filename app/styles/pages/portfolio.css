@@ -60,9 +60,41 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--rule);
-  margin: var(--spacing-5) 0 var(--spacing-4);
+  margin: 0;
   border: var(--rule) solid var(--color-border);
   background: var(--color-border);
+}
+
+/* Two tables a gutter apart: the engine and the store, by their logos,
+   then the rest. Below 1024 px the logos come first, side by side across
+   the width; from 1024 px they stack on the left of the rest, as tall as
+   it, each half its height. */
+.case-study-facts-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gutter);
+  margin: var(--spacing-5) 0 var(--spacing-4);
+}
+
+@media (min-width: 1024px) {
+  .case-study-facts-group {
+    flex-direction: row;
+  }
+
+  .case-study-facts-group > .case-study-facts {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .case-study-facts-group > .case-study-facts--logos {
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .case-study-facts--logos .case-study-fact {
+    flex: 1 1 0;
+  }
 }
 
 .case-study-fact {

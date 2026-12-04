@@ -39,11 +39,32 @@ interface Fact {
   wide?: boolean;
 }
 
+/** One group of facts, as a spec table of cells. */
+function FactList({ facts, className }: { facts: Fact[]; className: string }) {
+  const present = facts.filter((fact) => Boolean(fact.value));
+  if (present.length === 0) return null;
+  return (
+    <dl className={className}>
+      {present.map(({ label, value, wide }) => (
+        <div
+          key={label}
+          className={
+            wide ? 'case-study-fact case-study-fact--wide' : 'case-study-fact'
+          }
+        >
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 /**
- * The credits block under a case study's title: studio, publisher, genre,
- * release, team, my time on the project and the store page, then the
- * platforms, engine and tech stack. Facts the data doesn't have are left
- * out.
+ * The credits block under a case study's title, in two groups: the engine
+ * and the store page, by their logos, then studio, publisher, genre,
+ * release, team, my time on the project, platforms and tech stack. Facts
+ * the data doesn't have are left out.
  */
 export default function CaseStudyFacts({ project, lang }: CaseStudyFactsProps) {
   const strings = t(lang);
@@ -63,13 +84,18 @@ export default function CaseStudyFacts({ project, lang }: CaseStudyFactsProps) {
   const steam = project.links?.find((link) => link.kind === 'steam');
   const engineIcon = project.engine && ENGINE_ICONS[project.engine];
 
-  const facts: Fact[] = [
-    { label: text.studio, value: project.studio, wide: true },
-    { label: text.publisher, value: project.publisher },
-    { label: text.genre, value: genre, wide: true },
-    { label: text.releaseDate, value: release },
-    { label: text.team, value: project.team },
-    { label: text.onProject, value: onProject },
+  const logos: Fact[] = [
+    {
+      label: text.engine,
+      value:
+        project.engine && engineIcon ? (
+          <span className="case-study-fact-icon" title={project.engine}>
+            <FactIcon icon={engineIcon} name={project.engine} />
+          </span>
+        ) : (
+          project.engine
+        ),
+    },
     {
       label: text.store,
       value: steam && (
@@ -85,40 +111,36 @@ export default function CaseStudyFacts({ project, lang }: CaseStudyFactsProps) {
         </a>
       ),
     },
+  ];
+
+  const facts: Fact[] = [
+    { label: text.studio, value: project.studio, wide: true },
+    { label: text.publisher, value: project.publisher },
+    { label: text.genre, value: genre, wide: true },
+    { label: text.releaseDate, value: release },
+    { label: text.team, value: project.team },
+    { label: text.onProject, value: onProject },
     {
       label: text.platforms,
       value: project.platforms?.join(', '),
       wide: true,
     },
-    {
-      label: text.engine,
-      value:
-        project.engine && engineIcon ? (
-          <span className="case-study-fact-icon" title={project.engine}>
-            <FactIcon icon={engineIcon} name={project.engine} />
-          </span>
-        ) : (
-          project.engine
-        ),
-    },
     { label: text.techStack, value: project.tech?.join(', '), wide: true },
   ];
 
+  // Laid out in portfolio.css: the logos beside the rest from 1024 px,
+  // above it below.
   return (
-    <dl className="case-study-facts" aria-label={text.facts}>
-      {facts
-        .filter((fact) => Boolean(fact.value))
-        .map(({ label, value, wide }) => (
-          <div
-            key={label}
-            className={
-              wide ? 'case-study-fact case-study-fact--wide' : 'case-study-fact'
-            }
-          >
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-    </dl>
+    <div
+      className="case-study-facts-group"
+      role="group"
+      aria-label={text.facts}
+    >
+      <FactList
+        facts={logos}
+        className="case-study-facts case-study-facts--logos"
+      />
+      <FactList facts={facts} className="case-study-facts" />
+    </div>
   );
 }
