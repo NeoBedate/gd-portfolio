@@ -9,50 +9,54 @@
 .about-title {
   text-align: left;
   margin-bottom: var(--spacing-10);
-  letter-spacing: -0.04em;
   font-family: var(--font-display);
   font-size: var(--text-3xl);
   font-weight: var(--font-weight-black);
   letter-spacing: var(--tracking-display);
-  margin-bottom: var(--spacing-10);
-}
-
-/* Set ragged, at the reading width: justified, the lines opened wide
-   gaps around long names. */
-.about-intro p {
-  max-width: var(--grid-read);
-  font-size: var(--text-md);
-  line-height: 1.7;
 }
 
 .about-content {
   line-height: 1.7;
 }
 
-.about-section p,
-.about-section ul {
-  max-width: var(--grid-read);
+.about-content p {
+  margin-block: 0 var(--spacing-5);
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.about-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* The intro takes every column, and its type grows with the window: 18 px
+   on phones, 24 px at 1280, 26 px at most. Set ragged: justified, the
+   lines opened wide gaps around long names. */
+.about-intro p {
+  margin-bottom: 0.85em;
+  font-size: clamp(1.125rem, 0.75rem + 0.9375vw, 1.625rem);
+  line-height: 1.6;
+}
+
+/* The sections on the page's columns. From 1024 px the log takes nine and
+   the other sections stack in the last three; below, they follow the log
+   at full width, in the menu's order. */
+.about-body {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: start;
+}
+
+.about-body > * {
+  grid-column: 1 / -1;
 }
 
 .about-section {
   margin-top: var(--spacing-10);
 }
 
-.experience-content .education .title h2,
-.experience-content .resume .title h2,
-.experience-content .skills .title h2,
-.experience-content .courses .title h2,
-.experience-content .references .title h2 {
-  display: block;
-  margin-bottom: 2.5rem;
-  padding-top: 0.875rem;
-}
-
-/* The root's scroll-padding clears the header and the menu (reset.css);
-   the margin takes back the padding above the heading's text, so a jump
-   sets the text a spacing-4 under the menu. */
 .about-section h2 {
-  scroll-margin-top: calc(var(--spacing-4) - var(--spacing-5));
   margin: 0 0 var(--spacing-5);
   padding-top: var(--spacing-5);
   border-bottom: var(--rule) solid var(--color-fg-light);
@@ -62,12 +66,17 @@
   line-height: 1.15;
   letter-spacing: var(--tracking-tight);
   color: var(--color-fg-bold);
+  text-wrap: balance;
 }
 
+/* The link carries the section's id. The root's scroll-padding clears the
+   header and the menu (reset.css), and this sets the title's text a
+   spacing-4 under them. */
 .about-content .about-section-heading-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  scroll-margin-top: var(--spacing-4);
   color: inherit;
   text-decoration: none;
 }
@@ -96,16 +105,6 @@
 .about-section:hover .about-section-heading-hash,
 .about-content .about-section-heading-link:focus-visible .about-section-heading-hash {
   opacity: 1;
-}
-
-.about-content p {
-  margin-block: 0 var(--spacing-5);
-  color: var(--color-text);
-  text-wrap: pretty;
-}
-
-.about-content p:last-child {
-  margin-bottom: 0;
 }
 
 .about-content ul {
@@ -137,9 +136,10 @@
 }
 
 /* ========================================
-   ABOUT — LOG SECTIONS
-   The history and travel lists are a chronological record, so they
-   are set as log entries hanging off a spine rather than as bullets.
+   ABOUT — THE LOG
+   The history is a chronological record, so its entries hang off a spine
+   with a tick each, the same device the resume uses, set tight to the
+   column edge.
    ======================================== */
 
 .about-section--log ul {
@@ -148,22 +148,18 @@
   padding-left: 0;
 }
 
-/* Same gutter-then-spine-then-body arrangement as the resume, so the two
-   records on the site read as one device. */
 .about-section--log .log-entry {
   position: relative;
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0 1.75rem;
   margin-bottom: 1.1rem;
-  padding-left: 0;
+  padding-left: 1.5rem;
 }
 
-/* Drawn per entry so the spine runs unbroken through the margin gaps. */
+/* A one-pixel spine three pixels in, drawn per entry so it runs unbroken
+   through the gaps between them. */
 .about-section--log .log-entry::before {
   content: '';
   position: absolute;
-  left: calc(4.5rem + 0.855rem);
+  left: 3px;
   top: 0;
   bottom: -1.1rem;
   width: var(--rule);
@@ -177,15 +173,18 @@
   background: linear-gradient(to bottom, var(--color-border), transparent);
 }
 
-/* One tick per entry: a small square, like the pivots elsewhere. */
+/* One tick per entry, a small square like the pivots elsewhere: seven
+   pixels, border included, from the column edge on whole pixels, so its
+   middle pixel column is the spine's. */
 .about-section--log .log-entry::after {
   content: '';
   position: absolute;
-  left: calc(4.5rem + 0.875rem);
-  top: 0.68em;
+  left: 0;
+  top: calc(0.68em - 3.5px);
+  top: round(0.68em - 3.5px, 1px);
+  box-sizing: border-box;
   width: 7px;
   height: 7px;
-  transform: translate(-50%, -50%);
   border: var(--rule) solid var(--color-accent);
   background: var(--color-bg-alt);
 }
@@ -197,26 +196,33 @@
   background: var(--color-fg-bold);
 }
 
-/* Empty for entries that carry no marker; the column still holds so the
-   spine stays straight down the list. */
+/* A date or age lifted from the head of an entry (logEntry.ts) sits on
+   its own line above it; entries without one leave no trace. */
 .log-entry-marker {
+  display: block;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--tracking-wide);
-  color: var(--color-fg-light);
-  text-align: right;
-  padding-top: 0.4em;
   line-height: 1.4;
+  color: var(--color-fg-light);
 }
 
-.log-entry-body {
-  min-width: 0;
+.log-entry-marker:empty {
+  display: none;
+}
+
+/* ========================================
+   ABOUT — THE SHORT LISTS
+   Order carries no meaning here: one column of square points.
+   ======================================== */
+
+.about-section--compact ul {
+  list-style: square;
 }
 
 @media (max-width: 639px) {
   .about-section h2 {
-    scroll-margin-top: 0;
     padding-top: var(--spacing-4);
     font-size: 1.25rem;
   }
@@ -231,56 +237,41 @@
     margin-top: var(--spacing-16);
   }
 
-  .about-section h2 {
-    margin-bottom: var(--spacing-5);
-  }
-
-  .about-section--compact ul {
-    columns: 2;
-    column-gap: var(--spacing-10);
-    list-style: square;
-  }
-
   .about-section--compact li {
+    margin-bottom: 0.35rem;
     font-size: var(--text-base);
     line-height: 1.5;
-    margin-bottom: 0.35rem;
-    break-inside: avoid;
-  }
-
-  .about-section--links ul {
-    columns: 3;
-    column-gap: var(--spacing-8);
-  }
-
-  .about-section--links li {
-    margin-bottom: 0.5rem;
-    break-inside: avoid;
   }
 }
 
-@media (max-width: 639px) {
-  .about-section--log .log-entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.2rem;
-    padding-left: 1.5rem;
-  }
-
-  .about-section--log .log-entry::before,
-  .about-section--log .log-entry:last-child::before {
-    left: 0;
-  }
-
-  .about-section--log .log-entry::after {
-    left: 0;
-  }
-
-  .log-entry-marker {
-    text-align: left;
-    padding-top: 0;
-  }
-
-  .log-entry-marker:empty {
+@media (min-width: 1024px) {
+  /* Every section shows at once beside the log, so the page needs no
+     menu here. */
+  .about-content .section-nav {
     display: none;
+  }
+
+  .about-log {
+    grid-column: 1 / span 9;
+  }
+
+  .about-aside {
+    grid-column: 10 / span 3;
+  }
+
+  .about-aside .about-section + .about-section {
+    margin-top: var(--spacing-12);
+  }
+
+  /* A title that takes two lines rises into the space above it, so its
+     rule stays level with the log's and its list starts where the others
+     do. */
+  .about-section h2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    box-sizing: content-box;
+    height: 1lh;
   }
 }

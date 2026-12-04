@@ -54,7 +54,6 @@ export default function AboutPage({ lang }: { lang: Lang }) {
         <header className="about-header">
           <h1 className="about-title">{text.about.title}</h1>
         </header>
-        <p className="about-summary"></p>
         <AboutContent
           markdown={aboutMarkdownFor(lang)}
           navLabel={text.onThisPage}

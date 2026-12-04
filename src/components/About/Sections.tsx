@@ -77,7 +77,6 @@ const sectionVariants: Record<string, string> = {
   'Más allá de los videojuegos': 'about-section--compact',
   'Lo que me inspira': 'about-section--compact',
   'Por el mundo': 'about-section--compact',
-  //'Websites from People I Admire': 'about-section--links',
 };
 
 function splitAboutMarkdown(markdown: string) {
@@ -142,11 +141,43 @@ function isLogSection(title: string) {
   return sectionVariants[title] === LOG_VARIANT;
 }
 
+function AboutSectionView({ section }: { section: AboutSection }) {
+  return (
+    <section className={getSectionClassName(section.title)}>
+      <h2>
+        {/* The id is on the link, not the heading: the link's top is the
+            text's, however many lines the title takes (a two-line title
+            rises above its heading box on wide screens). */}
+        <a
+          id={section.id}
+          href={`#${section.id}`}
+          className="about-section-heading-link"
+        >
+          <span>{section.title}</span>
+          <span className="about-section-heading-hash" aria-hidden="true">
+            #
+          </span>
+        </a>
+      </h2>
+      {isLogSection(section.title) ? (
+        <Markdown options={LOG_MARKDOWN_OPTIONS}>{section.body}</Markdown>
+      ) : (
+        <Markdown>{section.body}</Markdown>
+      )}
+    </section>
+  );
+}
+
 export default function AboutContent({
   markdown,
   navLabel = 'On this page',
 }: AboutContentProps) {
   const { intro, sections } = splitAboutMarkdown(markdown);
+  // The log takes most of the width and the other sections stack beside
+  // it; on narrower screens they follow it, in the same order.
+  const log = sections.filter((section) => isLogSection(section.title));
+  const others = sections.filter((section) => !isLogSection(section.title));
+  const ordered = [...log, ...others];
 
   return (
     <article className="about-content">
@@ -155,32 +186,28 @@ export default function AboutContent({
           <Markdown>{intro}</Markdown>
         </div>
       ) : null}
-      {sections.length > 0 ? (
+      {ordered.length > 0 ? (
         <SectionNav
-          entries={sections.map(({ id, title }) => ({ id, label: title }))}
+          entries={ordered.map(({ id, title }) => ({ id, label: title }))}
           label={navLabel}
         />
       ) : null}
-      {sections.map((section) => (
-        <section
-          key={section.id}
-          className={getSectionClassName(section.title)}
-        >
-          <h2 id={section.id}>
-            <a href={`#${section.id}`} className="about-section-heading-link">
-              <span>{section.title}</span>
-              <span className="about-section-heading-hash" aria-hidden="true">
-                #
-              </span>
-            </a>
-          </h2>
-          {isLogSection(section.title) ? (
-            <Markdown options={LOG_MARKDOWN_OPTIONS}>{section.body}</Markdown>
-          ) : (
-            <Markdown>{section.body}</Markdown>
-          )}
-        </section>
-      ))}
+      <div className="about-body">
+        {log.length > 0 ? (
+          <div className="about-log">
+            {log.map((section) => (
+              <AboutSectionView key={section.id} section={section} />
+            ))}
+          </div>
+        ) : null}
+        {others.length > 0 ? (
+          <div className="about-aside">
+            {others.map((section) => (
+              <AboutSectionView key={section.id} section={section} />
+            ))}
+          </div>
+        ) : null}
+      </div>
     </article>
   );
 }
