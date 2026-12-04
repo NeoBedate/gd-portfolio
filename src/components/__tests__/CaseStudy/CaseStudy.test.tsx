@@ -224,10 +224,12 @@ describe('CaseStudyPage', () => {
       expect(row.children[1]).toHaveClass('beat-chart');
     }
 
-    // The camera drawings sit with the image, beside the text.
+    // The title heads both halves; the camera drawings sit with the image,
+    // beside the text.
     const camera = screen
       .getByRole('heading', { level: 2, name: 'Camera work' })
       .closest('section') as HTMLElement;
+    expect(camera.firstElementChild).toHaveClass('game-detail-section-title');
     const visual = camera.querySelector('.case-study-section-visual');
     expect(
       visual?.querySelector('.game-detail-section-taskImage'),

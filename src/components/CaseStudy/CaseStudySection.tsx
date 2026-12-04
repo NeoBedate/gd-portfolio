@@ -54,11 +54,11 @@ export function hasVisual(section: ProjectResponsibilities): boolean {
 }
 
 /**
- * One section of a case study, laid out in portfolio.css. From 1024 px a
- * section with a visual (its image and caption, a comparison, a chart or
- * a drawing) splits in two halves, the title and the text on one, the
- * visual on the other; a section without one gives its text the full
- * width. Each level then takes a row of its own, its maps on the left and
+ * One section of a case study, laid out in portfolio.css. The title runs
+ * across the page. From 1024 px a section with a visual (its image and
+ * caption, a comparison, a chart or a drawing) splits in two halves under
+ * it, the text on one, the visual on the other; a section without one
+ * gives its text the full width. Each level then takes a row of its own, its maps on the left and
  * its beat chart on the right, and the pairs of clips close the section
  * at the full width.
  */
@@ -77,10 +77,10 @@ export default function CaseStudySection({
       className={`game-detail-section case-study-section ${layout}`}
       aria-labelledby={headingId}
     >
+      <h2 id={headingId} className="game-detail-section-title">
+        {section.task}
+      </h2>
       <div className="case-study-section-text">
-        <h2 id={headingId} className="game-detail-section-title">
-          {section.task}
-        </h2>
         {section.taskExecution.map((paragraph) => (
           <p
             className="game-detail-section-task"

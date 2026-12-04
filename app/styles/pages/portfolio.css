@@ -417,12 +417,13 @@
 
 /* ========================================
    SECTIONS
-   Below the menu. Under 1024 px, one column: the title and the text, the
-   visual, the level maps, the pairs of clips. From 1024 px a section with
-   a visual (its image and caption, a comparison, a chart or a drawing)
-   splits in halves, the title and the text on one, the visual on the
-   other, and the next section swaps them (CaseStudyPage). A section
-   without one runs its text across the page. Each level takes a row, its
+   Below the menu. Under 1024 px, one column: the title, the text, the
+   visual, the level maps, the pairs of clips. From 1024 px the title and
+   its rule run across the page, and a section with a visual (its image
+   and caption, a comparison, a chart or a drawing) splits in halves under
+   it, the text on one, the visual on the other. The next section swaps
+   them, and its title moves to the right with its text (CaseStudyPage).
+   A section without a visual runs its text across the page. Each level takes a row, its
    maps with their keys and descriptions on the left and its beat chart on
    the right, and the pairs of clips run across the page under it all.
    ======================================== */
@@ -431,6 +432,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: var(--spacing-6);
+}
+
+/* The grid's gap spaces the title from what's under it. */
+.case-study-section > .game-detail-section-title {
+  margin-bottom: 0;
 }
 
 .case-study-section-text > :last-child {
@@ -472,25 +478,53 @@
     grid-column: 1 / -1;
   }
 
+  /* The halves sit in the row under the title. */
+  .case-study-section--split > .case-study-section-text,
+  .case-study-section--split > .case-study-section-visual {
+    grid-row: 2;
+  }
+
   .case-study-section--split > .case-study-section-text,
   .case-study-map-row > .case-study-map-row-maps {
     grid-column: 1 / span 6;
-    grid-row: 1;
   }
 
   .case-study-section--split > .case-study-section-visual,
   .case-study-map-row > .beat-chart {
     grid-column: 7 / span 6;
+  }
+
+  .case-study-map-row > * {
     grid-row: 1;
   }
 
-  /* Every other section swaps its halves. */
+  /* Every other section swaps its halves, and its title follows the text
+     to the right: set right, the square at its end. */
   .case-study-section--text-end > .case-study-section-text {
     grid-column: 7 / span 6;
   }
 
   .case-study-section--text-end > .case-study-section-visual {
     grid-column: 1 / span 6;
+  }
+
+  .case-study-section--text-end > .game-detail-section-title {
+    text-align: right;
+  }
+
+  .case-study-section--text-end > .game-detail-section-title::before {
+    content: none;
+  }
+
+  /* The square of utilities.css, mirrored. */
+  .case-study-section--text-end > .game-detail-section-title::after {
+    content: '';
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin-left: 0.5em;
+    vertical-align: 0.12em;
+    background: var(--color-signal-mark);
   }
 
   .case-study-map-row {
