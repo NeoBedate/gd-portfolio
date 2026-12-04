@@ -141,7 +141,7 @@
     list-style: disc;
   }
 
-  /* The entries are grid containers on screen; restore list semantics so the
+  /* The entries are plain blocks on screen; restore list semantics so the
      disc markers above actually render. */
   .about-section--log .log-entry {
     display: list-item;
