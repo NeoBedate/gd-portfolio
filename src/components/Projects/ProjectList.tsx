@@ -41,7 +41,9 @@ const ProjectList: React.FC<ProjectsListWrap> = ({ projects }) => {
         <h1 className="page-title">{text.title}</h1>
       </header>
       <div className="page-intro">
-        <p>{text.intro}</p>
+        {text.intro.map((paragraph) => (
+          <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+        ))}
       </div>
 
       {projects.length > 0 && (
@@ -65,7 +67,8 @@ const ProjectList: React.FC<ProjectsListWrap> = ({ projects }) => {
       )}
 
       {/* The rest of the work, past jobs and indie games, lives on the
-          Archive; the tooltip says so (language.css). */}
+          Archive; the tooltip says so (language.css). The button sits at
+          the right, so the tooltip opens leftwards from its end. */}
       <p className="portfolio-archive">
         <span className="archive-link">
           <Link
@@ -79,7 +82,7 @@ const ProjectList: React.FC<ProjectsListWrap> = ({ projects }) => {
           <span
             id="portfolio-archive-note"
             role="tooltip"
-            className="cv-tooltip cv-tooltip--start"
+            className="cv-tooltip cv-tooltip--end"
           >
             {text.archiveNote}
           </span>

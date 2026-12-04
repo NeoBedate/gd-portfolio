@@ -39,15 +39,18 @@ describe('ProjectList', () => {
     );
   });
 
-  it('opens with the title and the intro', () => {
+  it('opens with the title and the intro, in two paragraphs', () => {
     render(<ProjectList projects={projects} />);
 
     expect(
       screen.getByRole('heading', { level: 1, name: 'Portfolio' }),
     ).toBeInTheDocument();
-    expect(document.querySelector('.page-intro p')?.textContent).toMatch(
-      /^Ninja turtles, dragons/,
+    const paragraphs = [...document.querySelectorAll('.page-intro p')].map(
+      (p) => p.textContent,
     );
+    expect(paragraphs).toHaveLength(2);
+    expect(paragraphs[0]).toMatch(/^Ninja turtles, dragons/);
+    expect(paragraphs[1]).toMatch(/what I'd do differently next time\.$/);
   });
 
   it('heads each card with its game, under its dimensions, genre and year', () => {

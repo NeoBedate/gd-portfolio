@@ -102,9 +102,11 @@ const en = {
   },
   portfolio: {
     title: 'Portfolio',
-    /** The page's opening line, a light note of what the case studies hold. */
-    intro:
-      "Ninja turtles, dragons and one very determined horse: three console games, each with its own case study. Between them you'll find blockouts, level maps, camera rigs and production pipelines, plus an honest look at what I'd do differently next time.",
+    /** The page's intro, one paragraph each: a light note of what's ahead. */
+    intro: [
+      'Ninja turtles, dragons and an adventurous horse: three console games and their case studies.',
+      "Between them you'll find blockouts, level maps, production pipelines and various elements of level design. In short, an honest look at my roles in professional productions and what I'd do differently next time.",
+    ],
     selectedProjects: 'Selected Projects',
     /** The button to the Archive at the foot of the page, and its tooltip. */
     archiveLink: 'See the Archive',
@@ -264,8 +266,10 @@ const es: UiStrings = {
   },
   portfolio: {
     title: 'Portfolio',
-    intro:
-      'Tortugas ninja, dragones y un caballo muy decidido: tres juegos de consola, cada uno con su propia página. Entre los tres encontrarás blockouts, mapas de niveles, cámaras y pipelines de producción, y una mirada honesta a lo que haría diferente la próxima vez.',
+    intro: [
+      'Tortugas ninja, dragones y un caballo aventurero: tres juegos de consola y sus correspondientes casos de estudio.',
+      'Entre los tres encontrarás blockouts, mapas de niveles, pipelines de producción y varios elementos del diseño de niveles. En definitiva, una mirada honesta de mis roles en producciones profesionales y lo que haría diferente la próxima vez.',
+    ],
     selectedProjects: 'Proyectos destacados',
     archiveLink: 'Ver el Archivo',
     archiveNote: 'Proyectos profesionales anteriores y desarrollo indie',
