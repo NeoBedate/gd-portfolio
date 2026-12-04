@@ -21,13 +21,6 @@ describe('References', () => {
     expect(link).toHaveAttribute('href', '/contact');
   });
 
-  it('has an anchor for navigation', () => {
-    render(<References />);
-
-    const anchor = document.getElementById('references');
-    expect(anchor).toBeInTheDocument();
-  });
-
   it('wraps text in a heading', () => {
     render(<References />);
 

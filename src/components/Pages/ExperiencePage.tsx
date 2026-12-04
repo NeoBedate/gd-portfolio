@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 
 import Courses from '@/components/Experience/Courses';
 import Education from '@/components/Experience/Education';
-import ExperienceNav from '@/components/Experience/ExperienceNav';
 import Resume from '@/components/Experience/Resume';
 import Skills from '@/components/Experience/Skills';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
+import SectionNav from '@/components/Template/SectionNav';
 import courses from '@/data/experience/courses';
 import degrees from '@/data/experience/degrees';
 import { categories, skills } from '@/data/experience/skills';
@@ -79,7 +79,12 @@ export default function ExperiencePage({ lang }: { lang: Lang }) {
           <a href={SITE_URL}>{SITE_URL}</a>
         </address>
 
-        <ExperienceNav lang={lang} />
+        <SectionNav
+          label={text.onThisPage}
+          entries={(['skills', 'resume', 'education', 'courses'] as const).map(
+            (id) => ({ id, label: text.experience[id] }),
+          )}
+        />
 
         <div className="experience-content">
           <section id="skills" className="skills-section">

@@ -110,6 +110,9 @@ export interface ProjectResponsibilities {
   taskExecution: string[];
   pageSize: number;
   taskImage?: string;
+  /** The task image's or clip's own size, so its frame keeps its shape
+   *  while it loads and the page below doesn't move. */
+  taskImageSize?: { width: number; height: number };
   taskImageAlt?: string;
   taskCaption?: string;
   gifs: string[][];
@@ -497,6 +500,7 @@ const data: ProjectDetails[] = [
         ],
         pageSize: 1,
         taskImage: '/images/projects/12_tmnt/mt-04-pre.webp',
+        taskImageSize: { width: 1850, height: 1174 },
         taskImageAlt:
           'Planning sheet for the Midtown metro level: a layout diagram with portals, quest routes and reference photos.',
         taskCaption:
@@ -560,6 +564,7 @@ const data: ProjectDetails[] = [
         ],
         pageSize: 1,
         taskImage: '/images/projects/12_tmnt/map-hud-04.webp',
+        taskImageSize: { width: 1440, height: 810 },
         taskImageAlt:
           "Illustrated map of New York's boroughs: Uptown, Midtown, Hell's Kitchen, Downtown, the Bronx, Queens, Brooklyn and Staten Island.",
         taskCaption:
@@ -1029,6 +1034,7 @@ const data: ProjectDetails[] = [
         ],
         pageSize: 1,
         taskImage: '/images/projects/12_tmnt/sub-start.mp4',
+        taskImageSize: { width: 684, height: 382 },
         taskImageAlt:
           'Leo runs through a subway car and up onto its roof to fight, as the camera moves across the screen.',
         taskCaption:
@@ -1221,6 +1227,7 @@ const data: ProjectDetails[] = [
         ],
         pageSize: 0,
         taskImage: '/images/projects/11_dragons/traversal-mix.mp4',
+        taskImageSize: { width: 1000, height: 562 },
         taskImageAlt:
           'A montage of the dragons traversing caverns in several realms, seen from the isometric camera.',
         gifs: [

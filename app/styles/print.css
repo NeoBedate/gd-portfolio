@@ -50,11 +50,10 @@
   .site-footer,
   .theme-toggle,
   .reading-progress,
-  .experience-nav,
+  .section-nav,
   .resume-credits,
   .hero-bg,
   .writing-rss-link,
-  .about-section-nav,
   .about-section-heading-hash {
     display: none !important;
   }

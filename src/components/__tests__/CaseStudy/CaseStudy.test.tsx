@@ -137,10 +137,12 @@ describe('CaseStudyPage', () => {
       expect(quote).toHaveTextContent('met 100% of its deadlines');
       expect(quote).toHaveTextContent('Ricardo Caballero');
       // It sits between the problem cards and the results.
-      expect(quote?.nextElementSibling).toHaveAttribute(
-        'aria-labelledby',
-        'case-study-results',
+      const results = quote?.nextElementSibling;
+      const heading = results?.querySelector('h2');
+      expect(heading).toHaveTextContent(
+        lang === 'en' ? 'Results' : 'Resultados',
       );
+      expect(results).toHaveAttribute('aria-labelledby', heading?.id);
       unmount();
     }
 
@@ -172,6 +174,15 @@ describe('CaseStudyPage', () => {
       const label =
         element.getAttribute('alt') ?? element.getAttribute('aria-label');
       expect(label, element.outerHTML).toBeTruthy();
+    }
+  });
+
+  it('gives each task image its size, so the page keeps its place as images load', () => {
+    for (const project of getCaseStudies()) {
+      for (const section of project.sections ?? []) {
+        if (!section.taskImage) continue;
+        expect(section.taskImageSize, section.taskImage).toBeDefined();
+      }
     }
   });
 });
@@ -215,8 +226,12 @@ describe('CaseStudyPage: the template', () => {
     const { container } = render(
       <>
         <CaseStudyRole project={project} lang="en" />
-        <ProblemCards cards={project.problems} lang="en" />
-        <CaseStudyList id="lessons" title="Lessons" items={project.lessons} />
+        <ProblemCards cards={project.problems} lang="en" headingId="problems" />
+        <CaseStudyList
+          headingId="lessons"
+          title="Lessons"
+          items={project.lessons}
+        />
       </>,
     );
 
@@ -277,6 +292,7 @@ describe('CaseStudyWalkthrough', () => {
         name="Game"
         walkthroughs={walkthroughs}
         lang="en"
+        headingId="walkthrough"
       />,
     );
 
@@ -316,7 +332,7 @@ describe('CaseStudyWalkthrough', () => {
     ).toHaveAttribute('href', 'https://youtu.be/shortId0000');
   });
 
-  it('opens on the TMNT page, linked from the top and the table of contents', () => {
+  it('opens on the TMNT page, linked from the top and the section menu', () => {
     const { container } = render(<CaseStudyPage slug={TMNT} lang="en" />);
 
     const heading = screen.getByRole('heading', {
@@ -326,8 +342,8 @@ describe('CaseStudyWalkthrough', () => {
     expect(
       screen.getByRole('link', { name: 'Narrated walkthrough 2:25' }),
     ).toHaveAttribute('href', `#${heading.id}`);
-    const toc = screen.getByRole('navigation', { name: 'On this page' });
-    expect(within(toc).getAllByRole('link')[0]).toHaveAttribute(
+    const menu = screen.getByRole('navigation', { name: 'On this page' });
+    expect(within(menu).getAllByRole('link')[0]).toHaveAttribute(
       'href',
       `#${heading.id}`,
     );

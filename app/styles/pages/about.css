@@ -34,25 +34,6 @@
   max-width: var(--grid-read);
 }
 
-/* Section index — switches on a rule, like the resume's and the case
-   studies' (utilities.css styles the links). */
-.about-section-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-top: var(--spacing-8);
-  margin-bottom: var(--spacing-4);
-  position: sticky;
-  top: var(--header-height);
-  z-index: var(--z-sticky);
-  background-color: color-mix(in srgb, var(--color-bg-alt) 97%, transparent);
-  padding: 0.5rem 0;
-  border-top: var(--rule) solid var(--color-border);
-  border-bottom: var(--rule) solid var(--color-border);
-  border-radius: 0;
-  box-shadow: none;
-}
-
 .about-section {
   margin-top: var(--spacing-10);
 }
@@ -67,9 +48,11 @@
   padding-top: 0.875rem;
 }
 
-/* The root's scroll-padding clears the header and the bar (reset.css). */
+/* The root's scroll-padding clears the header and the menu (reset.css);
+   the margin takes back the padding above the heading's text, so a jump
+   sets the text a spacing-4 under the menu. */
 .about-section h2 {
-  scroll-margin-top: var(--spacing-4);
+  scroll-margin-top: calc(var(--spacing-4) - var(--spacing-5));
   margin: 0 0 var(--spacing-5);
   padding-top: var(--spacing-5);
   border-bottom: var(--rule) solid var(--color-fg-light);
@@ -232,25 +215,8 @@
 }
 
 @media (max-width: 639px) {
-  /* One row that scrolls sideways. */
-  .about-section-nav {
-    top: var(--header-height-mobile);
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: var(--spacing-6) 0 var(--spacing-5);
-    padding: var(--spacing-2) 0;
-    border-radius: 0;
-    /* No scrollbar, as on the case studies' bar: the clipped last switch
-       shows the row scrolls, and the bar keeps the height the root's
-       scroll-padding allows for (reset.css). */
-    scrollbar-width: none;
-  }
-
-  .about-section-nav::-webkit-scrollbar {
-    display: none;
-  }
-
   .about-section h2 {
+    scroll-margin-top: 0;
     padding-top: var(--spacing-4);
     font-size: 1.25rem;
   }

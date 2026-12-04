@@ -110,7 +110,6 @@ const Skills: React.FC<SkillsProps> = ({ skills, categories, lang = 'en' }) => {
 
   return (
     <div className="skills">
-      <div className="link-to" id="skills" />
       <div className="title">
         <h2>{t(lang).experience.skills}</h2>
       </div>

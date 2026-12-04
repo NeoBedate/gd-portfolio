@@ -13,7 +13,6 @@ interface EducationProps {
 
 const Education: React.FC<EducationProps> = ({ data, lang = 'en' }) => (
   <div className="education">
-    <div className="link-to" id="education" />
     <div className="title">
       <h2>{t(lang).experience.education}</h2>
     </div>
