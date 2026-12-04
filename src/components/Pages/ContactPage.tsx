@@ -32,7 +32,7 @@ export default function ContactPage({ lang }: { lang: Lang }) {
   const text = t(lang);
 
   return (
-    <PageWrapper hideFooter mainClassName="page-main--contact" lang={lang}>
+    <PageWrapper mainClassName="page-main--contact" lang={lang}>
       <section className="contact-page">
         <header className="contact-header">
           <h1 className="page-title">{text.contact.title}</h1>
