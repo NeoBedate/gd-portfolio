@@ -1,25 +1,60 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
+import { t } from '@/data/i18n/ui';
 import type { ProjectDetails } from '@/data/projects';
+import type { Lang } from '@/lib/i18n';
 
 import { cardYears } from './cardYears';
 
 interface PortfolioCardProps {
   data: ProjectDetails;
-  /** The game's case study; without one, the card links nowhere. */
+  /**
+   * Where the card leads: a page on this site (a case study), or another
+   * site (a course page, a video), opened in a new tab. Without one, the
+   * card links nowhere.
+   */
   href?: string;
+  lang?: Lang;
 }
 
 /**
- * A game on Portfolio, in the vertical card Home uses (game-card.css), but
- * describing the game rather than selling it: its dimensions, genre and
- * year, the studio, and an overview.
+ * A game on Portfolio and the Archive, in the vertical card Home uses
+ * (game-card.css), but describing the game rather than selling it: its
+ * dimensions, genre and year, the studio, and an overview.
  */
-export default function PortfolioCard({ data, href }: PortfolioCardProps) {
+export default function PortfolioCard({
+  data,
+  href,
+  lang = 'en',
+}: PortfolioCardProps) {
   const { cardImage, coverImage, dimensions, genre, name, studio, overview } =
     data;
   const { from, to } = cardYears(data);
   const facts = [dimensions, genre].filter(Boolean).join(' · ');
+  const title = name.trim();
+
+  // The link covers the whole card (game-card.css).
+  let heading: ReactNode = title;
+  if (href && /^https?:\/\//.test(href)) {
+    heading = (
+      <a
+        href={href}
+        className="game-card-link"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {title}
+        <span className="sr-only"> {t(lang).opensInNewTab}</span>
+      </a>
+    );
+  } else if (href) {
+    heading = (
+      <Link href={href} className="game-card-link">
+        {title}
+      </Link>
+    );
+  }
 
   return (
     <li className="game-card">
@@ -46,16 +81,7 @@ export default function PortfolioCard({ data, href }: PortfolioCardProps) {
           </>
         )}
       </p>
-      <h3 className="game-card-name">
-        {href ? (
-          // The link covers the whole card (game-card.css).
-          <Link href={href} className="game-card-link">
-            {name.trim()}
-          </Link>
-        ) : (
-          name.trim()
-        )}
-      </h3>
+      <h3 className="game-card-name">{heading}</h3>
       {studio ? <p className="game-card-accent">{studio}</p> : null}
       <p className="game-card-text">{overview}</p>
     </li>

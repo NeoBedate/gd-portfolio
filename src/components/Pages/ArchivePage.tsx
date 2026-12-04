@@ -50,11 +50,17 @@ export default function ArchivePage({ lang }: { lang: Lang }) {
           ]),
         ]}
       />
-      <section className="projects-archive-page">
-        <header className="projects-archive-header">
+      {/* The title and intro as on Portfolio, then the projects in its
+          cards (archive.css). */}
+      <section className="archive-page">
+        <header className="archive-header">
           <h1 className="page-title">{text.archive.title}</h1>
-          <p className="page-subtitle">{text.archive.subtitle}</p>
         </header>
+        <div className="page-intro">
+          {text.archive.intro.map((paragraph) => (
+            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+          ))}
+        </div>
 
         <ArchiveList
           otherProjects={otherProjects}
