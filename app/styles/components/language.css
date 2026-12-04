@@ -1,7 +1,8 @@
 /* ========================================
    LANGUAGE SWITCH + TOOLTIPS
-   EN ES as one switch, the bar's tooltips, and the note on the CV buttons
-   saying which language the PDF is in.
+   EN ES as one switch, the bar's tooltips, the note on the CV buttons
+   saying which language the PDF is in, and the note on Portfolio's Archive
+   button.
    ======================================== */
 
 /* One switch for both languages, the same height and type as the CV button
@@ -70,7 +71,8 @@
 
 /* Tooltips: shown on hover and on keyboard focus, so they are not
    mouse-only. The CV's text is also the link's accessible description. */
-.cv-button {
+.cv-button,
+.archive-link {
   position: relative;
   display: inline-flex;
 }
@@ -120,7 +122,9 @@
 }
 
 .cv-button:hover .cv-tooltip,
-.cv-button:focus-within .cv-tooltip {
+.cv-button:focus-within .cv-tooltip,
+.archive-link:hover .cv-tooltip,
+.archive-link:focus-within .cv-tooltip {
   opacity: 1;
   visibility: visible;
   transform: none;

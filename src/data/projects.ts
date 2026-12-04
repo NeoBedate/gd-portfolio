@@ -54,6 +54,11 @@ export interface ProjectDetails {
   /** Case study: what I'd do differently. */
   lessons?: string[];
   coverImage: string;
+  /**
+   * Key art at 16:9 for the vertical game cards on Home and Portfolio. Only
+   * the games those cards show have one.
+   */
+  cardImage?: string;
   dimensions?: string;
   genre?: string;
   startDate?: string;
@@ -383,6 +388,7 @@ const data: ProjectDetails[] = [
       "Don't design around features that aren't ready. We designed around interactables and props we were still waiting for, which caused a lot of back and forth.",
     ],
     coverImage: '/images/projects/project-card-10-tmnt.webp',
+    cardImage: '/images/home/featured-tmnt.webp',
     dimensions: '3D',
     genre: 'Action platformer',
     startDate: '2022-03-15',
@@ -1175,6 +1181,7 @@ const data: ProjectDetails[] = [
       "Leave time to learn a new tool. The modular kit was a good idea, but in a 12-month project we couldn't learn it fully or fix the bugs that plagued it, and we chased our own schedule for most of the project.",
     ],
     coverImage: '/images/projects/project-card-09-dragons.webp',
+    cardImage: '/images/home/featured-dragons.webp',
     dimensions: '3D',
     genre: 'Action',
     startDate: '2021-02-15',
@@ -1465,6 +1472,7 @@ const data: ProjectDetails[] = [
       'Start UI early. It mattered far more to our publisher than to us, and on the next projects we started on it earlier.',
     ],
     coverImage: '/images/projects/project-card-08-spirit.webp',
+    cardImage: '/images/home/featured-spirit.webp',
     dimensions: '3D',
     genre: 'Open World',
     startDate: '2019-12-04',

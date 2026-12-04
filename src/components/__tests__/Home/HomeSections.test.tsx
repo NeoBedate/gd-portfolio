@@ -13,7 +13,7 @@ describe('FeaturedGames', () => {
   it('shows one tile per featured game, each linking to its own page', () => {
     render(<FeaturedGames />);
 
-    const tiles = document.querySelectorAll('.home-featured-tile');
+    const tiles = document.querySelectorAll('.game-card');
     expect(tiles).toHaveLength(featuredGames.length);
 
     expect(
@@ -41,7 +41,7 @@ describe('FeaturedGames', () => {
   it('names the IP owner, the publisher and my role on each tile', () => {
     render(<FeaturedGames />);
 
-    const tiles = document.querySelectorAll<HTMLElement>('.home-featured-tile');
+    const tiles = document.querySelectorAll<HTMLElement>('.game-card');
     featuredGames.forEach((game, index) => {
       const tile = within(tiles[index]);
       const project = projects.find((p) => p.id === game.projectId);

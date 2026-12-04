@@ -24,41 +24,41 @@ export default function FeaturedGames({ lang = 'en' }: { lang?: Lang }) {
         </Link>
       </header>
 
-      <ul className="home-featured-list">
+      <ul className="game-card-list">
         {featuredGames.map((game) => {
           const found = projects.find((p) => p.id === game.projectId);
           if (!found) return null;
           const project = localizeProject(found, lang);
 
           return (
-            <li key={game.projectId} className="home-featured-tile">
+            <li key={game.projectId} className="game-card">
               {/* biome-ignore lint/performance/noImgElement: Using native img to avoid next/image runtime overhead for static export */}
               <img
-                className="home-featured-image"
-                src={game.image}
+                className="game-card-image"
+                src={project.cardImage}
                 alt=""
                 width={960}
                 height={540}
                 loading="lazy"
                 decoding="async"
               />
-              <p className="home-featured-meta">
+              <p className="game-card-meta">
                 {game.ip} · {game.publisher}
               </p>
-              <h3 className="home-featured-name">
-                {/* The link covers the whole tile (see home.css). */}
+              <h3 className="game-card-name">
+                {/* The link covers the whole card (game-card.css). */}
                 <Link
                   href={localizePath(
                     project.slug ? caseStudyPath(project.slug) : '/portfolio/',
                     lang,
                   )}
-                  className="home-featured-link"
+                  className="game-card-link"
                 >
                   {project.name.trim()}
                 </Link>
               </h3>
-              <p className="home-featured-role">{project.position}</p>
-              <ul className="home-featured-facts">
+              <p className="game-card-accent">{project.position}</p>
+              <ul className="game-card-facts">
                 {game.facts.map((fact) => (
                   <li key={fact}>{fact}</li>
                 ))}

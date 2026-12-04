@@ -54,6 +54,22 @@
   margin-bottom: var(--spacing-10);
 }
 
+/* A page's opening paragraphs, under its title (About's intro is the same
+   in about.css): every column, and type that grows with the window, 18 px on
+   phones, 24 px at 1280, 26 px at most. Ragged: justified, the lines opened
+   wide gaps around long names. */
+.page-intro p {
+  margin: 0 0 0.85em;
+  font-size: clamp(1.125rem, 0.75rem + 0.9375vw, 1.625rem);
+  line-height: 1.6;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.page-intro p:last-child {
+  margin-bottom: 0;
+}
+
 .page-subtitle {
   font-size: var(--text-lg);
   color: var(--color-fg-light);
