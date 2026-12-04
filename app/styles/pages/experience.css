@@ -5,20 +5,7 @@
    follow the résumé at full width, in the menu's order.
    ======================================== */
 
-/* The summary takes every column, and its type grows with the window, like
-   About's intro: 18 px on phones, 24 px at 1280, 26 px at most. Ragged:
-   justified, it opened wide gaps around long words such as AHEARTFULOFGAMES. */
-.experience-summary p {
-  margin: 0 0 0.85em;
-  font-size: clamp(1.125rem, 0.75rem + 0.9375vw, 1.625rem);
-  line-height: 1.6;
-  color: var(--color-text);
-  text-wrap: pretty;
-}
-
-.experience-summary p:last-child {
-  margin-bottom: 0;
-}
+/* The summary is the page's intro (.page-intro, page.css). */
 
 .experience-body {
   display: grid;

@@ -32,10 +32,52 @@ describe('ProjectList', () => {
   it('links every card to its game page', () => {
     render(<ProjectList projects={projects} />);
 
-    const links = screen.getAllByRole('link');
+    const links = [...document.querySelectorAll('.game-card-link')];
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
       // next/link drops the trailing slash in tests; the export adds it back.
       projects.map((p) => `/portfolio/${p.slug}`),
+    );
+  });
+
+  it('opens with the title and the intro', () => {
+    render(<ProjectList projects={projects} />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Portfolio' }),
+    ).toBeInTheDocument();
+    expect(document.querySelector('.page-intro p')?.textContent).toMatch(
+      /^Ninja turtles, dragons/,
+    );
+  });
+
+  it('heads each card with its game, under its dimensions, genre and year', () => {
+    render(<ProjectList projects={projects} />);
+
+    const cards = document.querySelectorAll<HTMLElement>('.game-card');
+    expect(cards).toHaveLength(projects.length);
+    projects.forEach((project, index) => {
+      const card = cards[index];
+      expect(card.querySelector('h3')?.textContent).toBe(project.name.trim());
+      expect(card.querySelector('.game-card-meta')?.textContent).toContain(
+        `${project.dimensions} · ${project.genre}`,
+      );
+      expect(card.querySelector('.game-card-accent')?.textContent).toBe(
+        project.studio,
+      );
+      expect(card.querySelector('.game-card-image')).toHaveAttribute(
+        'src',
+        project.cardImage,
+      );
+    });
+  });
+
+  it('ends with a button to the Archive that says what is there', () => {
+    render(<ProjectList projects={projects} />);
+
+    const link = screen.getByRole('link', { name: /see the archive/i });
+    expect(link).toHaveAttribute('href', '/archive');
+    expect(link).toHaveAccessibleDescription(
+      'Past professional projects and indie development',
     );
   });
 });

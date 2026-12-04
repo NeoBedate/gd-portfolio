@@ -1,33 +1,35 @@
-.portfolio-page {
-  padding-bottom: 2rem;
-}
+/* ========================================
+   PORTFOLIO (/portfolio/)
+   The title and intro as on About and Experience, the games in the vertical
+   cards Home uses (components/game-card.css), then the way to the Archive.
+   ======================================== */
 
-.portfolio-header {
-  margin-bottom: 3rem;
+.portfolio-header .page-title {
+  margin-bottom: var(--spacing-10);
 }
 
 .portfolio-projects {
-  margin-bottom: 4rem;
-  position: relative;
+  margin-top: var(--spacing-10);
 }
 
-.portfolio-projects-logo img {
-  margin: 0 auto;
-  margin-top: 1rem;
-  margin-bottom: 1rem;
+.portfolio-projects .projects-section-title {
+  margin: 0 0 var(--spacing-5);
 }
 
-.portfolio-projects-jobDescription {
-  margin-top: 2rem;
-  height: 7.5rem;
-  font-style: italic;
+.portfolio-archive {
+  margin: var(--spacing-10) 0 0;
 }
 
 @media (max-width: 639px) {
-  .portfolio-projects-jobDescription {
-    margin-top: 2rem;
-    height: auto;
-    font-style: italic;
+  .portfolio-projects .projects-section-title {
+    padding-top: var(--spacing-4);
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .portfolio-projects {
+    margin-top: var(--spacing-16);
   }
 }
 

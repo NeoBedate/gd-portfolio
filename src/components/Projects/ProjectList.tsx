@@ -1,9 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
-import Cell from '@/components/Projects/Cell';
+import PortfolioCard from '@/components/Projects/PortfolioCard';
 import { t } from '@/data/i18n/ui';
 import type { ProjectDetails } from '@/data/projects';
 import { useLang } from '@/hooks/useLang';
@@ -38,19 +39,52 @@ const ProjectList: React.FC<ProjectsListWrap> = ({ projects }) => {
     <section className="portfolio-page">
       <header className="portfolio-header">
         <h1 className="page-title">{text.title}</h1>
-        <p className="page-subtitle">{text.subtitle}</p>
       </header>
+      <div className="page-intro">
+        <p>{text.intro}</p>
+      </div>
 
       {projects.length > 0 && (
-        <section className="portfolio-projects">
-          <h2 className="projects-section-title">{text.selectedProjects}</h2>
-          <div className="projects-grid projects-grid-selected">
+        <section
+          className="portfolio-projects"
+          aria-labelledby="portfolio-selected-title"
+        >
+          <h2 id="portfolio-selected-title" className="projects-section-title">
+            {text.selectedProjects}
+          </h2>
+          <ul className="game-card-list">
             {projects.map((project) => (
-              <Cell data={project} key={project.id} href={pageOf(project)} />
+              <PortfolioCard
+                data={project}
+                key={project.id}
+                href={pageOf(project)}
+              />
             ))}
-          </div>
+          </ul>
         </section>
       )}
+
+      {/* The rest of the work, past jobs and indie games, lives on the
+          Archive; the tooltip says so (language.css). */}
+      <p className="portfolio-archive">
+        <span className="archive-link">
+          <Link
+            href={localizePath('/archive/', lang)}
+            className="nav-cv archive-button"
+            aria-describedby="portfolio-archive-note"
+          >
+            {text.archiveLink}
+            <span aria-hidden="true"> →</span>
+          </Link>
+          <span
+            id="portfolio-archive-note"
+            role="tooltip"
+            className="cv-tooltip cv-tooltip--start"
+          >
+            {text.archiveNote}
+          </span>
+        </span>
+      </p>
     </section>
   );
 };

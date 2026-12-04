@@ -1,0 +1,146 @@
+/* ========================================
+   GAME CARDS
+   The vertical card for a shipped game, on Home ("Selected work") and on
+   Portfolio. Both share the look: the key art at 16:9 on top, a mono line
+   of facts, the game's name (its link covers the card), one line in the
+   accent, then a short body. What fills it differs: Home sells the game
+   (IP owner and publisher, my role, a few facts), Portfolio describes it
+   (dimensions, genre and year, the studio, an overview).
+   ======================================== */
+
+.game-card-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each card is a list item: the base list's left padding (typography.css)
+   would push the art off the card's left edge. */
+.game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: var(--rule) solid var(--color-border);
+  background: var(--color-bg);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.game-card:hover,
+.game-card:focus-within {
+  border-color: var(--color-accent);
+}
+
+.game-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: var(--rule) solid var(--color-border);
+}
+
+.game-card-meta {
+  margin: 1rem 1.25rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-fg-light);
+}
+
+.game-card-name {
+  margin: 0.4rem 1.25rem 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-fg-bold);
+  text-wrap: balance;
+}
+
+.game-card-link {
+  color: inherit;
+  text-decoration: none;
+  background-image: none;
+}
+
+/* Stretch the name's link over the whole card. */
+.game-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.game-card-link:hover {
+  color: var(--color-accent);
+  background-image: none;
+}
+
+.game-card-link:focus-visible {
+  outline: none;
+}
+
+.game-card:has(.game-card-link:focus-visible) {
+  outline: var(--rule-strong) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.game-card:hover .game-card-name {
+  color: var(--color-accent);
+}
+
+/* My role on Home, the studio on Portfolio. */
+.game-card-accent {
+  margin: 0.4rem 1.25rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-ui);
+  line-height: var(--leading-snug);
+  color: var(--color-accent);
+}
+
+/* The body: Home's facts, Portfolio's overview. */
+.game-card-text,
+.game-card-facts {
+  margin: 0.75rem 1.25rem 1.25rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-fg);
+}
+
+.game-card-text {
+  text-wrap: pretty;
+}
+
+.game-card-facts {
+  padding: 0;
+  list-style: none;
+}
+
+.game-card-facts li {
+  position: relative;
+  padding-left: 0.9rem;
+}
+
+.game-card-facts li + li {
+  margin-top: 0.2rem;
+}
+
+.game-card-facts li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--color-accent);
+}
+
+@media (max-width: 639px) {
+  .game-card-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

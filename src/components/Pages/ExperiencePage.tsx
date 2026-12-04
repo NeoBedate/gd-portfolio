@@ -80,7 +80,7 @@ export default function ExperiencePage({ lang }: { lang: Lang }) {
         <header>
           <h1 className="page-title">{text.experience.title}</h1>
         </header>
-        <div className="experience-summary">
+        <div className="experience-summary page-intro">
           {SUMMARY[lang].map((paragraph) => (
             <p key={paragraph.slice(0, 24)}>{paragraph}</p>
           ))}

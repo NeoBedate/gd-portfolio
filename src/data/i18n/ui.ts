@@ -102,8 +102,13 @@ const en = {
   },
   portfolio: {
     title: 'Portfolio',
-    subtitle: 'A selection of video games I helped to create.',
+    /** The page's opening line, a light note of what the case studies hold. */
+    intro:
+      "Ninja turtles, dragons and one very determined horse: three console games, each with its own case study. Between them you'll find blockouts, level maps, camera rigs and production pipelines, plus an honest look at what I'd do differently next time.",
     selectedProjects: 'Selected Projects',
+    /** The button to the Archive at the foot of the page, and its tooltip. */
+    archiveLink: 'See the Archive',
+    archiveNote: 'Past professional projects and indie development',
     tech: 'Tech:',
     responsibilities: 'Responsibilities',
     released: 'Released',
@@ -259,8 +264,11 @@ const es: UiStrings = {
   },
   portfolio: {
     title: 'Portfolio',
-    subtitle: 'Una selección de los videojuegos en los que he trabajado.',
+    intro:
+      'Tortugas ninja, dragones y un caballo muy decidido: tres juegos de consola, cada uno con su propia página. Entre los tres encontrarás blockouts, mapas de niveles, cámaras y pipelines de producción, y una mirada honesta a lo que haría diferente la próxima vez.',
     selectedProjects: 'Proyectos destacados',
+    archiveLink: 'Ver el Archivo',
+    archiveNote: 'Proyectos profesionales anteriores y desarrollo indie',
     tech: 'Tecnología:',
     responsibilities: 'Responsabilidades',
     released: 'Lanzado en',

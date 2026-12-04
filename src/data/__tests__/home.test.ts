@@ -25,8 +25,9 @@ describe('home data', () => {
 
   it('has key art for every featured game, as WebP', () => {
     for (const game of featuredGames) {
-      expect(game.image).toMatch(/\.webp$/);
-      expect(publicFileExists(game.image)).toBe(true);
+      const image = projects.find((p) => p.id === game.projectId)?.cardImage;
+      expect(image, game.projectId).toMatch(/\.webp$/);
+      expect(publicFileExists(image ?? '')).toBe(true);
     }
   });
 

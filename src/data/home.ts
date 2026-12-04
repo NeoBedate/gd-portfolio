@@ -7,10 +7,11 @@
 import profile from './profile.json';
 
 export interface FeaturedGame {
-  /** Id in `projects.ts`: the tile takes the name and role from there. */
+  /**
+   * Id in `projects.ts`: the tile takes the name, the role and the key art
+   * (`cardImage`, shared with the Portfolio cards) from there.
+   */
   projectId: string;
-  /** Key art, 16:9. */
-  image: string;
   /** Who owns the IP. */
   ip: string;
   publisher: string;
@@ -60,21 +61,18 @@ export const heroTagline: HeroTagline = {
 export const featuredGames: FeaturedGame[] = [
   {
     projectId: '12_tmnt',
-    image: '/images/home/featured-tmnt.webp',
     ip: 'Nickelodeon',
     publisher: 'Outright Games',
     facts: ['Led a team of 4 level designers', '40 levels'],
   },
   {
     projectId: '11_dragons',
-    image: '/images/home/featured-dragons.webp',
     ip: 'DreamWorks',
     publisher: 'Outright Games',
     facts: ['60% of the levels', 'Modular level kit', '20+ languages'],
   },
   {
     projectId: '10_spirit',
-    image: '/images/home/featured-spirit.webp',
     ip: 'DreamWorks',
     publisher: 'Outright Games',
     facts: ['5 km² open world', 'Shipped through COVID with a junior team'],
