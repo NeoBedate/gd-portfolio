@@ -291,10 +291,17 @@ describe('CaseStudyPage: the template', () => {
     expect(fact('Tech stack')).toBe(
       'Unity, Plastic SCM, Jira, Confluence, GDocs, Excel, Draw.io',
     );
-    expect(within(facts).getByRole('link', { name: /^Steam/ })).toHaveAttribute(
+    // The store and the engine show their logos, their names kept for
+    // screen readers and as tooltips.
+    const steam = within(facts).getByRole('link', { name: /^Steam/ });
+    expect(steam).toHaveAttribute(
       'href',
       expect.stringContaining('store.steampowered.com'),
     );
+    expect(steam).toHaveAttribute('title', 'Steam');
+    expect(steam.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    const engine = within(facts).getByTitle('Unity');
+    expect(engine.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('reads in the order of the introduction, then the details', () => {

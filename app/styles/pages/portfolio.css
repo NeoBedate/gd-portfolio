@@ -93,9 +93,28 @@
   color: var(--color-fg-bold);
 }
 
-/* The store page, in the accent. */
-.case-study-fact dd a {
+/* The store page and the engine, by their logos: the store's, a link, in
+   the accent. */
+.case-study-fact-icon {
+  display: inline-flex;
+  color: var(--color-fg-bold);
+}
+
+.case-study-fact-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+a.case-study-fact-icon {
   color: var(--color-accent);
+  background-image: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a.case-study-fact-icon:hover,
+a.case-study-fact-icon:focus-visible {
+  color: var(--color-accent-hover);
+  background-image: none;
 }
 
 .case-study-role-detail {

@@ -1,3 +1,8 @@
+import type { IconDefinition } from '@fortawesome/fontawesome-common-types';
+import { faSteam } from '@fortawesome/free-brands-svg-icons/faSteam';
+import { faUnity } from '@fortawesome/free-brands-svg-icons/faUnity';
+import { faUnrealEngine } from '@fortawesome/free-brands-svg-icons/faUnrealEngine';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { ReactNode } from 'react';
 
 import { t } from '@/data/i18n/ui';
@@ -9,6 +14,22 @@ import { monthYear } from './monthYear';
 interface CaseStudyFactsProps {
   project: ProjectDetails;
   lang: Lang;
+}
+
+/** Engines shown by their logo; any other is shown by name. */
+const ENGINE_ICONS: Record<string, IconDefinition> = {
+  Unity: faUnity,
+  'Unreal Engine': faUnrealEngine,
+};
+
+/** A logo in place of a name: the name stays for screen readers and as a tooltip. */
+function FactIcon({ icon, name }: { icon: IconDefinition; name: string }) {
+  return (
+    <>
+      <FontAwesomeIcon icon={icon} aria-hidden="true" />
+      <span className="sr-only">{name}</span>
+    </>
+  );
 }
 
 interface Fact {
@@ -40,6 +61,7 @@ export default function CaseStudyFacts({ project, lang }: CaseStudyFactsProps) {
         : undefined;
   const genre = [project.dimensions, project.genre].filter(Boolean).join(' · ');
   const steam = project.links?.find((link) => link.kind === 'steam');
+  const engineIcon = project.engine && ENGINE_ICONS[project.engine];
 
   const facts: Fact[] = [
     { label: text.studio, value: project.studio, wide: true },
@@ -51,9 +73,14 @@ export default function CaseStudyFacts({ project, lang }: CaseStudyFactsProps) {
     {
       label: text.store,
       value: steam && (
-        <a href={steam.href} target="_blank" rel="noopener noreferrer">
-          {steam.label}
-          <span aria-hidden="true"> ↗</span>
+        <a
+          href={steam.href}
+          className="case-study-fact-icon"
+          title={steam.label}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FactIcon icon={faSteam} name={steam.label} />
           <span className="sr-only"> {strings.opensInNewTab}</span>
         </a>
       ),
@@ -63,7 +90,17 @@ export default function CaseStudyFacts({ project, lang }: CaseStudyFactsProps) {
       value: project.platforms?.join(', '),
       wide: true,
     },
-    { label: text.engine, value: project.engine },
+    {
+      label: text.engine,
+      value:
+        project.engine && engineIcon ? (
+          <span className="case-study-fact-icon" title={project.engine}>
+            <FactIcon icon={engineIcon} name={project.engine} />
+          </span>
+        ) : (
+          project.engine
+        ),
+    },
     { label: text.techStack, value: project.tech?.join(', '), wide: true },
   ];
 
