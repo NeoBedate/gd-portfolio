@@ -31,8 +31,9 @@
      that are not prose, and each of those had to opt out by hand. The mobile
      menu shipped looking broken for exactly this reason. Prose lists get
      their underline from their own container rules (`.about-content a`,
-     `.prose a`) instead. */
-  p a:not(.hero-highlight) {
+     `.prose a`) instead. A link drawn as a button (.nav-cv) is not prose
+     either, even inside a `p`. */
+  p a:not(.hero-highlight, .nav-cv) {
     background-image: linear-gradient(
       transparent calc(100% - 1.5px),
       var(--color-accent-underline) 1.5px
@@ -44,7 +45,7 @@
       background-image var(--duration-fast) var(--ease-out);
   }
 
-  p a:not(.hero-highlight):hover {
+  p a:not(.hero-highlight, .nav-cv):hover {
     color: var(--color-accent-hover);
     background-image: linear-gradient(transparent calc(100% - 1.5px), var(--color-accent) 1.5px);
   }

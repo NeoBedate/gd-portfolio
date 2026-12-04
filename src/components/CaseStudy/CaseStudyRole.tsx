@@ -13,7 +13,8 @@ interface CaseStudyRoleProps {
 
 /**
  * My role on the project, what I owned (or, until that's written, the
- * responsibilities from the résumé) and the project's links.
+ * responsibilities from the résumé) and the project's links other than
+ * its store page.
  */
 export default function CaseStudyRole({
   project,
@@ -40,8 +41,9 @@ export default function CaseStudyRole({
           <li key={item}>{item}</li>
         ))}
       </ul>
+      {/* The store page is among the facts. */}
       <ProjectLinks
-        links={project.links ?? []}
+        links={(project.links ?? []).filter((link) => link.kind !== 'steam')}
         lang={lang}
         walkthrough={project.walkthroughs?.[0]}
         walkthroughId={walkthroughId}

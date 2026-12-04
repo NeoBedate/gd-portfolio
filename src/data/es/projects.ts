@@ -255,6 +255,60 @@ const projects: Record<string, ProjectTranslation> = {
         ],
       },
       {
+        task: 'Cámaras',
+        taskExecution: [
+          'Optamos por un <b>enfoque híbrido</b> para las cámaras, haciéndolas más cinematográficas sin perder la solidez que pide una acción de ritmo rápido. Podía haber hasta 15 entidades en pantalla compitiendo por la atención del jugador, así que las cámaras tenían un pivote que anclaba el centro de la pantalla mientras ajustábamos a mano los ángulos de cámara, los bordes suaves para el paneo y los niveles de zoom.',
+          'Cada área tenía tantos triggers de cámara como hicieran falta para que el traversal fuera divertido e interesante a la vista, con el rig que mejor le fuera: confiners de Cinemachine, que mantienen la cámara dentro de unos límites, o dolly shots, un carro que sigue un spline. Eso sí, los portales necesitaban un cuidado extra: cada uno tenía dos triggers de cámara, uno para cuando el jugador entra y otro para cuando sale, para que la cámara pudiera guiarlo en los dos sentidos (y sí, probamos cada ruta en ambas direcciones).',
+          'Las arenas, en cambio, no tienen paredes visibles: <b>el borde de la cámara es la pared</b>. Las cámaras de arena toman el relevo de las del área, con una dirección de mirada fija que roza justo los límites de la arena. Teniendo esto en cuenta, una cámara nunca debía sugerir un camino que no existe, así que las superficies por las que el jugador no puede andar se cerraban con colliders y se les daba otro aspecto. Si una cámara mostraba geometría cortada, se añadían más mallas fuera de los límites.',
+          'En espacios pequeños esto resultó todo un reto, ya que mantener la cámara cerca para evitar líos fuera de los límites era primordial. Lo resolvimos jugando con la apertura de las lentes, moviendo menos la cámara y dándonos cierto margen con planos negros que cubrían los espacios vacíos.',
+          'Por último, las cámaras siempre se pensaron con la acción hacia delante en mente. Trazar líneas invisibles que guiaran al jugador hacia el siguiente lugar era de suma importancia, ya que priorizábamos una <b>orientación natural guiada por la cámara</b> frente a la ayuda extradiegética.',
+        ],
+        taskImageAlt:
+          'Leo corre por un vagón de metro y sube a su techo para pelear, mientras la cámara recorre la pantalla.',
+        taskCaption:
+          'En este caso, la cámara nos lleva de la esquina inferior izquierda a la superior derecha de la pantalla.',
+        alts: [
+          [
+            'Leo cruza una plaza de puestos de comida mientras la cámara lo sigue en paneo.',
+            'Donnie pelea en la misma plaza, y la cámara gira hacia un ángulo más cinematográfico.',
+          ],
+          [
+            'Blockout: la cámara sigue a Leo desde detrás por un pasillo gris hacia una abertura.',
+            'Arte final: tras un combate, la cámara gira hasta quedar detrás de Leo mientras avanza por un callejón hacia un claro iluminado.',
+          ],
+          [
+            'Mikey pelea cruzando una calle y salta sobre un taxi en marcha.',
+            'Mikey hace grind por los raíles del casco del dirigible y sale a su cubierta.',
+          ],
+        ],
+        captions: [
+          '1. En la misma plaza, intentamos mantener el movimiento vectorial en pantalla mientras se corre, pero optamos por una sensación más cinematográfica en cuanto empieza el combate.',
+          '2. Una de las primeras decisiones fue poner algunas cámaras desde detrás para apoyar las revelaciones. Nuestra primera pasada era tosca... pero la segunda funcionó mejor con la cinemática que viene después.',
+          '3. Y, por supuesto, las cámaras ayudaban a potenciar movimientos y situaciones especiales, como combates de alto riesgo o grinds peligrosos.',
+        ],
+        cameraDiagrams: {
+          title: 'Cómo se montaban las cámaras',
+          note: 'Esquema, no a escala.',
+          framing: {
+            title: 'Encuadre',
+            pivot: 'Pivote',
+            softEdges: 'Bordes suaves: paneo',
+            zoom: 'Zoom',
+            entities: 'Hasta 15 entidades',
+            caption:
+              'El pivote ancla la acción en el centro de la pantalla, los bordes suaves le dicen a la cámara cuándo hacer paneo, y cada cámara tiene su propio nivel de zoom.',
+          },
+          rigs: {
+            title: 'Rigs de arena, vistos desde arriba',
+            arena: 'Arena',
+            confiner: 'Confiner',
+            dolly: 'Dolly sobre un spline',
+            caption:
+              'Las cámaras de arena usaban un confiner o un dolly sobre un spline, pero siempre con una dirección de mirada fija que roza justo los límites de la arena.',
+          },
+        },
+      },
+      {
         task: 'Pautas de diseño de niveles',
         taskExecution: [
           'Nuestro objetivo principal era <b>agilizar el diseño de niveles</b> y poder producir al menos el doble o el triple de los niveles necesarios, para ofrecer a Dirección Creativa una selección de ideas, así que trabajamos a 3 niveles de profundidad.',
@@ -447,60 +501,6 @@ const projects: Record<string, ProjectTranslation> = {
             },
           },
         ],
-      },
-      {
-        task: 'Cámaras',
-        taskExecution: [
-          'Optamos por un <b>enfoque híbrido</b> para las cámaras, haciéndolas más cinematográficas sin perder la solidez que pide una acción de ritmo rápido. Podía haber hasta 15 entidades en pantalla compitiendo por la atención del jugador, así que las cámaras tenían un pivote que anclaba el centro de la pantalla mientras ajustábamos a mano los ángulos de cámara, los bordes suaves para el paneo y los niveles de zoom.',
-          'Cada área tenía tantos triggers de cámara como hicieran falta para que el traversal fuera divertido e interesante a la vista, con el rig que mejor le fuera: confiners de Cinemachine, que mantienen la cámara dentro de unos límites, o dolly shots, un carro que sigue un spline. Eso sí, los portales necesitaban un cuidado extra: cada uno tenía dos triggers de cámara, uno para cuando el jugador entra y otro para cuando sale, para que la cámara pudiera guiarlo en los dos sentidos (y sí, probamos cada ruta en ambas direcciones).',
-          'Las arenas, en cambio, no tienen paredes visibles: <b>el borde de la cámara es la pared</b>. Las cámaras de arena toman el relevo de las del área, con una dirección de mirada fija que roza justo los límites de la arena. Teniendo esto en cuenta, una cámara nunca debía sugerir un camino que no existe, así que las superficies por las que el jugador no puede andar se cerraban con colliders y se les daba otro aspecto. Si una cámara mostraba geometría cortada, se añadían más mallas fuera de los límites.',
-          'En espacios pequeños esto resultó todo un reto, ya que mantener la cámara cerca para evitar líos fuera de los límites era primordial. Lo resolvimos jugando con la apertura de las lentes, moviendo menos la cámara y dándonos cierto margen con planos negros que cubrían los espacios vacíos.',
-          'Por último, las cámaras siempre se pensaron con la acción hacia delante en mente. Trazar líneas invisibles que guiaran al jugador hacia el siguiente lugar era de suma importancia, ya que priorizábamos una <b>orientación natural guiada por la cámara</b> frente a la ayuda extradiegética.',
-        ],
-        taskImageAlt:
-          'Leo corre por un vagón de metro y sube a su techo para pelear, mientras la cámara recorre la pantalla.',
-        taskCaption:
-          'En este caso, la cámara nos lleva de la esquina inferior izquierda a la superior derecha de la pantalla.',
-        alts: [
-          [
-            'Leo cruza una plaza de puestos de comida mientras la cámara lo sigue en paneo.',
-            'Donnie pelea en la misma plaza, y la cámara gira hacia un ángulo más cinematográfico.',
-          ],
-          [
-            'Blockout: la cámara sigue a Leo desde detrás por un pasillo gris hacia una abertura.',
-            'Arte final: tras un combate, la cámara gira hasta quedar detrás de Leo mientras avanza por un callejón hacia un claro iluminado.',
-          ],
-          [
-            'Mikey pelea cruzando una calle y salta sobre un taxi en marcha.',
-            'Mikey hace grind por los raíles del casco del dirigible y sale a su cubierta.',
-          ],
-        ],
-        captions: [
-          '1. En la misma plaza, intentamos mantener el movimiento vectorial en pantalla mientras se corre, pero optamos por una sensación más cinematográfica en cuanto empieza el combate.',
-          '2. Una de las primeras decisiones fue poner algunas cámaras desde detrás para apoyar las revelaciones. Nuestra primera pasada era tosca... pero la segunda funcionó mejor con la cinemática que viene después.',
-          '3. Y, por supuesto, las cámaras ayudaban a potenciar movimientos y situaciones especiales, como combates de alto riesgo o grinds peligrosos.',
-        ],
-        cameraDiagrams: {
-          title: 'Cómo se montaban las cámaras',
-          note: 'Esquema, no a escala.',
-          framing: {
-            title: 'Encuadre',
-            pivot: 'Pivote',
-            softEdges: 'Bordes suaves: paneo',
-            zoom: 'Zoom',
-            entities: 'Hasta 15 entidades',
-            caption:
-              'El pivote ancla la acción en el centro de la pantalla, los bordes suaves le dicen a la cámara cuándo hacer paneo, y cada cámara tiene su propio nivel de zoom.',
-          },
-          rigs: {
-            title: 'Rigs de arena, vistos desde arriba',
-            arena: 'Arena',
-            confiner: 'Confiner',
-            dolly: 'Dolly sobre un spline',
-            caption:
-              'Las cámaras de arena usaban un confiner o un dolly sobre un spline, pero siempre con una dirección de mirada fija que roza justo los límites de la arena.',
-          },
-        },
       },
     ],
   },

@@ -147,7 +147,8 @@ describe('case-study outline', () => {
 
     const menu = screen.getByRole('navigation', { name: 'On this page' });
     const links = within(menu).getAllByRole('link');
-    expect(links.length).toBeGreaterThanOrEqual(4);
+    // The developer diary and two sections.
+    expect(links).toHaveLength(3);
     for (const link of links) {
       const id = link.getAttribute('href')?.slice(1) ?? '';
       expect(container.querySelector(`h2[id="${id}"]`), id).not.toBeNull();
@@ -161,14 +162,11 @@ describe('case-study outline', () => {
       t('en').portfolio,
     );
 
+    // Only the details below the menu.
     expect(entries.map((entry) => entry.label)).toEqual([
-      'Context and constraints',
       'Developer diary',
       'Camera work & set pieces',
       'Level Guidelines & modularization',
-      'Problems, decisions, outcomes',
-      'Results',
-      "What I'd do differently",
     ]);
   });
 

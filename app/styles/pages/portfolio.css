@@ -60,9 +60,41 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--rule);
-  margin: var(--spacing-5) 0 var(--spacing-4);
+  margin: 0;
   border: var(--rule) solid var(--color-border);
   background: var(--color-border);
+}
+
+/* Two tables a gutter apart: the engine and the store, by their logos,
+   then the rest. Below 1024 px the logos come first, side by side across
+   the width; from 1024 px they stack on the left of the rest, as tall as
+   it, each half its height. */
+.case-study-facts-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gutter);
+  margin: var(--spacing-5) 0 var(--spacing-4);
+}
+
+@media (min-width: 1024px) {
+  .case-study-facts-group {
+    flex-direction: row;
+  }
+
+  .case-study-facts-group > .case-study-facts {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .case-study-facts-group > .case-study-facts--logos {
+    flex: none;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .case-study-facts--logos .case-study-fact {
+    flex: 1 1 0;
+  }
 }
 
 .case-study-fact {
@@ -93,6 +125,42 @@
   color: var(--color-fg-bold);
 }
 
+/* The store page and the engine, by their logos: the store's, a link, in
+   the accent. Each logo sits in the middle of the space under its label. */
+.case-study-facts--logos .case-study-fact {
+  display: flex;
+  flex-direction: column;
+}
+
+.case-study-facts--logos .case-study-fact dd {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.case-study-fact-icon {
+  display: inline-flex;
+  color: var(--color-fg-bold);
+}
+
+.case-study-fact-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+a.case-study-fact-icon {
+  color: var(--color-accent);
+  background-image: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+a.case-study-fact-icon:hover,
+a.case-study-fact-icon:focus-visible {
+  color: var(--color-accent-hover);
+  background-image: none;
+}
+
 .case-study-role-detail {
   margin: -0.25rem 0 0.75rem;
   font-family: var(--font-mono);
@@ -109,11 +177,10 @@
   margin-top: var(--spacing-5);
 }
 
-/* Full-width lists (context, results, lessons): keep the square markers
-   inside the column. */
+/* The introduction's lists (context, results, lessons) fill their
+   columns, the square markers inside them. */
 .case-study-list-items {
   display: flex;
-  max-width: var(--grid-read);
   padding-left: 1.25rem;
 }
 
@@ -150,82 +217,78 @@
   margin-bottom: 0;
 }
 
-.case-study-back {
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
-  letter-spacing: 0.04em;
-}
-
-.case-study-back--top {
-  margin-bottom: var(--spacing-6);
-}
-
-/* A 44px touch target. The gap spaces the arrow: inside a flex box, a
-   trailing space in the arrow's span would collapse. */
-.case-study-back a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  min-height: 2.75rem;
-}
-
-.game-detail-tag {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-label);
-  color: var(--color-accent);
-}
-
-/* Tech tags — squared, quiet, mono. */
-.tech-tag {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: var(--font-weight-bold);
-  text-align: center;
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-fg-light);
-  background: transparent;
-  border: var(--rule) solid var(--color-border-alt);
-  border-radius: var(--radius-sm);
-  padding: 0.5rem;
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
-}
-
-/* Labelled like the facts above it. */
-.game-detail-tech-label {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-label);
-  color: var(--color-fg-light);
-}
-
-.game-detail-tech {
+/* All projects on the left, the next game on the right: buttons in the
+   look of the header's CV button (.nav-cv), at the top of the page and at
+   its foot. Where the two don't fit side by side, the next one drops to a
+   line of its own, still on the right. */
+.case-study-nav {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.625rem;
-  margin-top: 1rem;
-  margin-bottom: -0.5rem;
+  gap: var(--spacing-3);
 }
 
-.game-detail-responsibilities {
-  position: relative;
-  padding: 2rem 0 0;
-  border-top: 1px solid var(--border);
+.case-study-nav-next {
+  margin-left: auto;
+}
+
+.case-study-nav--top {
+  margin-bottom: var(--spacing-8);
+}
+
+/* ========================================
+   THE INTRODUCTION
+   Below 1024 px, one column in reading order: the media, my role, the
+   context, the results, the lessons. From 1024 px the media takes six
+   columns with the results and the lessons under it, and my role the six
+   to its right with the context under it. The role's column spans both
+   rows, so the lists under the media rise to meet it however long the
+   role runs. The problem cards close the introduction across the page.
+   ======================================== */
+
+.case-study-intro {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-8) var(--grid-gutter);
+  padding-top: var(--spacing-8);
+  border-top: var(--rule) solid var(--color-border);
+}
+
+.case-study-intro-main > * + *,
+.case-study-intro-aside > * + * {
+  margin-top: var(--spacing-8);
+}
+
+.case-study-intro + .case-study-problems {
+  margin-top: var(--spacing-8);
+}
+
+@media (min-width: 1024px) {
+  .case-study-intro {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .case-study-intro > .game-detail-screenshots {
+    grid-column: 1 / span 6;
+    grid-row: 1;
+  }
+
+  .case-study-intro-main {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
+  }
+
+  .case-study-intro-aside {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+  }
 }
 
 .game-detail-screenshots {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 1rem;
 }
 
 .game-detail-main {
@@ -356,7 +419,6 @@
   font-size: var(--text-md);
   color: var(--color-text);
   margin-bottom: 1rem;
-  padding-left: 1rem;
 }
 
 .game-detail-overview p {
@@ -399,12 +461,6 @@
   margin-top: 1.5rem;
 }
 
-#game-detail-sections {
-  display: table-footer-group;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 3rem;
-}
-
 .game-detail-section {
   padding: 1rem 0;
   border-top: 1px solid var(--border);
@@ -422,12 +478,125 @@
   border-bottom: var(--rule) solid var(--color-fg-light);
 }
 
-.game-detail-section-body {
-  display: flex;
-  font-family: var(--font-body);
-  font-size: var(--text-md);
-  color: var(--color-text);
-  margin-bottom: 2rem;
+/* ========================================
+   SECTIONS
+   Below the menu. Under 1024 px, one column: the title, the text, the
+   visual, the level maps, the pairs of clips. From 1024 px the title and
+   its rule run across the page, and a section with a visual (its image
+   and caption, a comparison, a chart or a drawing) splits in halves under
+   it, the text on one, the visual on the other. The next section swaps
+   them, and its title moves to the right with its text (CaseStudyPage).
+   A section without a visual runs its text across the page. Each level takes a row, its
+   maps with their keys and descriptions on the left and its beat chart on
+   the right, and the pairs of clips run across the page under it all.
+   ======================================== */
+
+.case-study-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--spacing-6);
+}
+
+/* The grid's gap spaces the title from what's under it. */
+.case-study-section > .game-detail-section-title {
+  margin-bottom: 0;
+}
+
+.case-study-section-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* The visuals and the maps fill their halves: the reading measure some of
+   them keep is for a visual alone across the page. (Scoped to the section
+   to outweigh their own rules, further down.) */
+.case-study-section .case-study-section-visual > *,
+.case-study-section .case-study-map-row-maps > *,
+.case-study-section .case-study-map-row .beat-chart,
+.case-study-section .annotated-map-frame,
+.case-study-section .annotated-map-key {
+  max-width: none;
+}
+
+.case-study-section .case-study-section-visual > *,
+.case-study-section .case-study-map-row-maps > *,
+.case-study-section .case-study-map-row .beat-chart {
+  margin: 0;
+}
+
+.case-study-section .case-study-section-visual > * + *,
+.case-study-section .case-study-map-row-maps > * + *,
+.case-study-section .case-study-map-row > * + * {
+  margin-top: var(--spacing-6);
+}
+
+@media (min-width: 1024px) {
+  .case-study-section,
+  .case-study-map-row {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: start;
+  }
+
+  .case-study-section > * {
+    grid-column: 1 / -1;
+  }
+
+  /* The halves sit in the row under the title. */
+  .case-study-section--split > .case-study-section-text,
+  .case-study-section--split > .case-study-section-visual {
+    grid-row: 2;
+  }
+
+  .case-study-section--split > .case-study-section-text,
+  .case-study-map-row > .case-study-map-row-maps {
+    grid-column: 1 / span 6;
+  }
+
+  .case-study-section--split > .case-study-section-visual,
+  .case-study-map-row > .beat-chart {
+    grid-column: 7 / span 6;
+  }
+
+  .case-study-map-row > * {
+    grid-row: 1;
+  }
+
+  /* Every other section swaps its halves, and its title follows the text
+     to the right: set right, the square at its end. */
+  .case-study-section--text-end > .case-study-section-text {
+    grid-column: 7 / span 6;
+  }
+
+  .case-study-section--text-end > .case-study-section-visual {
+    grid-column: 1 / span 6;
+  }
+
+  .case-study-section--text-end > .game-detail-section-title {
+    text-align: right;
+  }
+
+  .case-study-section--text-end > .game-detail-section-title::before {
+    content: none;
+  }
+
+  /* The square of utilities.css, mirrored. */
+  .case-study-section--text-end > .game-detail-section-title::after {
+    content: '';
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin-left: 0.5em;
+    vertical-align: 0.12em;
+    background: var(--color-signal-mark);
+  }
+
+  .case-study-map-row {
+    display: grid;
+  }
+
+  .case-study-section .case-study-map-row > * + * {
+    margin-top: 0;
+  }
 }
 
 .game-detail-section-gifs {
@@ -439,10 +608,9 @@
   margin-bottom: var(--spacing-3);
 }
 
-/* Capped at a reading measure: beside an image the column is narrower
-   than this anyway, and alone it would otherwise run the full page. */
+/* The text fills its column: half the page beside a visual, all of it
+   without one. */
 .game-detail-section-task {
-  max-width: 68ch;
   font-family: var(--font-body);
   font-size: var(--text-md);
   color: var(--color-text);
@@ -451,22 +619,12 @@
 
 .game-detail-section-taskImage {
   position: relative;
-  margin-top: auto;
-  margin-bottom: auto;
-  margin-left: 0.5rem;
-  margin-right: 0.5rem;
-  align-items: center;
 }
 
 .game-detail-section-taskImage-image {
-  height: auto;
-  width: auto;
-  padding: 1rem;
-}
-
-.game-detail-section-taskText {
+  display: block;
   width: 100%;
-  padding: 1rem;
+  height: auto;
 }
 
 .game-detail-section-gifs a {
@@ -484,37 +642,22 @@
   border-color: var(--color-accent);
 }
 
+/* The clip or still fills its frame, however wide the frame grows: a pair
+   stacked at the full width is wider than the clips' own 640 px. */
+.game-detail-section-gifs a > img,
+.game-detail-section-gifs a > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .game-detail-section-caption {
   font-size: var(--text-sm);
   font-weight: var(--font-weight-medium);
   color: var(--color-fg-light);
   text-align: center;
   padding: 0.5rem;
-}
-
-.game-detail-section-media {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-}
-
-.game-detail-section-media > .game-detail-section-gifs {
-  grid-column: span 2;
-  grid-template-columns: 1fr 1fr;
-}
-
-.game-detail-section-media > .game-detail-span-full {
-  grid-column: 1 / -1;
-}
-
-.game-detail-section-media--single {
-  grid-template-columns: 1fr 1fr;
-}
-
-.game-detail-section-media--single > .game-detail-section-gifs {
-  grid-column: span 1;
-  grid-template-columns: 1fr;
 }
 
 .game-detail-gif-player {
@@ -649,62 +792,11 @@
   background: var(--color-video-badge);
 }
 
-/* Previous / next case study, like the devlog's pager. */
+/* The foot of the page: the same two buttons as at the top. */
 .case-study-footer {
   margin-top: var(--spacing-10);
-  padding-top: 1.5rem;
+  padding-top: var(--spacing-6);
   border-top: var(--rule) solid var(--color-border);
-}
-
-.case-study-pager {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.case-study-pager-link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-height: 2.75rem;
-  background-image: none;
-}
-
-.case-study-pager-next {
-  grid-column: 2;
-  text-align: right;
-}
-
-.case-study-pager-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-fg-light);
-}
-
-.case-study-pager-title {
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-fg-bold);
-  line-height: var(--leading-snug);
-  transition: color var(--duration-instant) var(--ease-out);
-}
-
-.case-study-pager-link:hover .case-study-pager-title,
-.case-study-pager-link:focus-visible .case-study-pager-title {
-  color: var(--color-accent-hover);
-}
-
-@media (max-width: 639px) {
-  .case-study-pager {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .case-study-pager-next {
-    grid-column: 1;
-    text-align: left;
-  }
 }
 
 .game-detail-steam-link {
@@ -721,41 +813,9 @@
   color: var(--accent);
 }
 
-/* Tablets and phones: one column. Side by side, the trailer shrank to a
-   thumbnail beside a narrow text column, and a section's text was squeezed
-   to about 200px next to its task image, even on a portrait tablet. */
+/* Tablets and phones: a pair of clips stacks at the full width, over the
+   same row of controls. Side by side, each was a small thumbnail. */
 @media (max-width: 1023px) {
-  .game-detail-responsibilities {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-6);
-  }
-
-  .game-detail-screenshots {
-    padding: 0;
-  }
-
-  .game-detail-section-body {
-    flex-direction: column;
-    gap: var(--spacing-4);
-  }
-
-  .game-detail-section-taskText {
-    padding: var(--spacing-4) 0 0;
-  }
-
-  .game-detail-section-taskImage {
-    margin: 0;
-  }
-
-  .game-detail-section-taskImage-image {
-    width: 100%;
-    padding: 0;
-  }
-}
-
-/* Phones: side by side, each GIF of a pair was about 110px wide. Here the
-   pair stacks at full width, over the same row of controls. */
-@media (max-width: 639px) {
   .game-detail-section-gifs {
     flex-direction: column;
   }

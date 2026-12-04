@@ -15,7 +15,7 @@ import CaseStudyPage, {
   caseStudyStaticParams,
 } from '@/components/Pages/CaseStudyPage';
 import type { ProjectDetails, Walkthrough } from '@/data/projects';
-import { caseStudyNeighbours, getCaseStudies } from '@/lib/caseStudies';
+import { getCaseStudies, nextCaseStudy } from '@/lib/caseStudies';
 
 const TMNT = 'tmnt-mutants-unleashed';
 const DRAGONS = 'dragons-legends-of-the-nine-realms';
@@ -35,12 +35,11 @@ describe('case-study pages', () => {
     ]);
   });
 
-  it('chain each game to the one before and after it', () => {
-    expect(caseStudyNeighbours(TMNT).previous).toBeUndefined();
-    expect(caseStudyNeighbours(TMNT).next?.slug).toBe(DRAGONS);
-    expect(caseStudyNeighbours(DRAGONS).previous?.slug).toBe(TMNT);
-    expect(caseStudyNeighbours(DRAGONS).next?.slug).toBe(SPIRIT);
-    expect(caseStudyNeighbours(SPIRIT).next).toBeUndefined();
+  it('lead each game on to the next, and the last back to the first', () => {
+    expect(nextCaseStudy(TMNT)?.slug).toBe(DRAGONS);
+    expect(nextCaseStudy(DRAGONS)?.slug).toBe(SPIRIT);
+    expect(nextCaseStudy(SPIRIT)?.slug).toBe(TMNT);
+    expect(nextCaseStudy('no-such-game')).toBeUndefined();
   });
 
   it('give each page its own title, description and canonical URL', () => {
@@ -103,51 +102,139 @@ describe('CaseStudyPage', () => {
       0,
     );
 
-    const pager = screen.getByRole('navigation', { name: 'Other projects' });
-    expect(within(pager).getAllByRole('link')).toHaveLength(1);
-    expect(
-      within(pager).getByRole('link', { name: /next project/i }),
-    ).toHaveAttribute('href', `/portfolio/${DRAGONS}`);
-
-    for (const link of screen.getAllByRole('link', { name: /all projects/i })) {
-      expect(link).toHaveAttribute('href', '/portfolio');
+    // The same two buttons at the top of the page and at its foot.
+    const navs = screen.getAllByRole('navigation', { name: 'Other projects' });
+    expect(navs).toHaveLength(2);
+    for (const nav of navs) {
+      const [all, next] = within(nav).getAllByRole('link');
+      expect(all).toHaveAccessibleName('All projects');
+      expect(all).toHaveAttribute(
+        'href',
+        expect.stringMatching(/^\/portfolio\/?$/),
+      );
+      expect(all).toHaveClass('nav-cv');
+      expect(next).toHaveAccessibleName('Next project: Dragons');
+      expect(next).toHaveAttribute(
+        'href',
+        expect.stringMatching(new RegExp(`^/portfolio/${DRAGONS}/?$`)),
+      );
+      expect(next).toHaveClass('nav-cv');
     }
   });
 
   it('links between the Spanish pages on the Spanish site', () => {
     render(<CaseStudyPage slug={DRAGONS} lang="es" />);
 
-    const pager = screen.getByRole('navigation', { name: 'Otros proyectos' });
+    const [nav] = screen.getAllByRole('navigation', {
+      name: 'Otros proyectos',
+    });
     expect(
-      within(pager).getByRole('link', { name: /proyecto anterior/i }),
-    ).toHaveAttribute('href', `/es/portfolio/${TMNT}`);
+      within(nav as HTMLElement).getByRole('link', {
+        name: 'Todos los proyectos',
+      }),
+    ).toHaveAttribute('href', expect.stringMatching(/^\/es\/portfolio\/?$/));
     expect(
-      within(pager).getByRole('link', { name: /proyecto siguiente/i }),
-    ).toHaveAttribute('href', `/es/portfolio/${SPIRIT}`);
+      within(nav as HTMLElement).getByRole('link', {
+        name: 'Proyecto siguiente: Spirit',
+      }),
+    ).toHaveAttribute(
+      'href',
+      expect.stringMatching(new RegExp(`^/es/portfolio/${SPIRIT}/?$`)),
+    );
   });
 
-  it("quotes Ricardo's TMNT recommendation before the results, in English on both sites", () => {
-    for (const lang of ['en', 'es'] as const) {
-      const { container, unmount } = render(
-        <CaseStudyPage slug={TMNT} lang={lang} />,
-      );
+  it('leads from the last game back to the first', () => {
+    render(<CaseStudyPage slug={SPIRIT} lang="en" />);
 
-      const quote = container.querySelector('.case-study-quote');
-      expect(quote, lang).not.toBeNull();
-      expect(quote).toHaveTextContent('met 100% of its deadlines');
-      expect(quote).toHaveTextContent('Ricardo Caballero');
-      // It sits between the problem cards and the results.
-      const results = quote?.nextElementSibling;
-      const heading = results?.querySelector('h2');
-      expect(heading).toHaveTextContent(
-        lang === 'en' ? 'Results' : 'Resultados',
+    const [nav] = screen.getAllByRole('navigation', { name: 'Other projects' });
+    expect(
+      within(nav as HTMLElement).getByRole('link', {
+        name: 'Next project: TMNT',
+      }),
+    ).toHaveAttribute(
+      'href',
+      expect.stringMatching(new RegExp(`^/portfolio/${TMNT}/?$`)),
+    );
+  });
+
+  it("leaves colleagues' words to the home page", () => {
+    for (const slug of [TMNT, DRAGONS, SPIRIT]) {
+      const { container, unmount } = render(
+        <CaseStudyPage slug={slug} lang="en" />,
       );
-      expect(results).toHaveAttribute('aria-labelledby', heading?.id);
+      expect(container.querySelector('blockquote'), slug).toBeNull();
       unmount();
     }
+  });
 
-    render(<CaseStudyPage slug={DRAGONS} lang="en" />);
-    expect(document.querySelector('.case-study-quote')).toBeNull();
+  it('lists in its menu only the sections below it', () => {
+    render(<CaseStudyPage slug={TMNT} lang="en" />);
+
+    const menu = screen.getByRole('navigation', { name: 'On this page' });
+    expect(
+      within(menu)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    ).toEqual([
+      'Narrated walkthrough',
+      'Traversal and combat solutions',
+      'Creative challenges',
+      'Camera work',
+      'Level Guidelines',
+      'Production pipeline',
+      'Level maps',
+    ]);
+  });
+
+  it('splits a section with a visual in halves, swapping sides from one section to the next', () => {
+    const { container } = render(<CaseStudyPage slug={TMNT} lang="en" />);
+
+    const layout = (title: string) => {
+      const section = screen
+        .getByRole('heading', { level: 2, name: title })
+        .closest('section') as HTMLElement;
+      return [...section.classList]
+        .filter((name) => name.startsWith('case-study-section--'))
+        .join(' ');
+    };
+    expect(layout('Traversal and combat solutions')).toBe(
+      'case-study-section--full',
+    );
+    expect(layout('Creative challenges')).toBe(
+      'case-study-section--split case-study-section--text-end',
+    );
+    expect(layout('Camera work')).toBe(
+      'case-study-section--split case-study-section--text-start',
+    );
+    expect(layout('Level Guidelines')).toBe(
+      'case-study-section--split case-study-section--text-end',
+    );
+    expect(layout('Production pipeline')).toBe(
+      'case-study-section--split case-study-section--text-start',
+    );
+    // The level maps' text runs across; each level gets a row, its maps
+    // beside its chart (the bridge has two, the deck and under it).
+    expect(layout('Level maps')).toBe('case-study-section--full');
+    const rows = [...container.querySelectorAll('.case-study-map-row')];
+    expect(
+      rows.map((row) => row.querySelectorAll('.annotated-map').length),
+    ).toEqual([1, 1, 2]);
+    for (const row of rows) {
+      expect(row.children[0]).toHaveClass('case-study-map-row-maps');
+      expect(row.children[1]).toHaveClass('beat-chart');
+    }
+
+    // The title heads both halves; the camera drawings sit with the image,
+    // beside the text.
+    const camera = screen
+      .getByRole('heading', { level: 2, name: 'Camera work' })
+      .closest('section') as HTMLElement;
+    expect(camera.firstElementChild).toHaveClass('game-detail-section-title');
+    const visual = camera.querySelector('.case-study-section-visual');
+    expect(
+      visual?.querySelector('.game-detail-section-taskImage'),
+    ).not.toBeNull();
+    expect(visual?.querySelector('.camera-diagrams')).not.toBeNull();
   });
 
   it('plays the Dragons developer diary with sound and controls, credited', () => {
@@ -200,6 +287,46 @@ describe('CaseStudyPage: the template', () => {
     expect(fact('Released')).toBe('Oct 2024');
     expect(fact('On the project')).toBe('Mar 2022 – Aug 2024');
     expect(fact('Platforms')).toContain('Nintendo Switch');
+    expect(fact('Genre')).toBe('3D · Action platformer');
+    expect(fact('Tech stack')).toBe(
+      'Unity, Plastic SCM, Jira, Confluence, GDocs, Excel, Draw.io',
+    );
+    // The store and the engine show their logos, their names kept for
+    // screen readers and as tooltips.
+    const steam = within(facts).getByRole('link', { name: /^Steam/ });
+    expect(steam).toHaveAttribute(
+      'href',
+      expect.stringContaining('store.steampowered.com'),
+    );
+    expect(steam).toHaveAttribute('title', 'Steam');
+    expect(steam.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    const engine = within(facts).getByTitle('Unity');
+    expect(engine.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+
+    // The two logos come first, in a table of their own.
+    const [logos, rest] = [...facts.querySelectorAll('dl')];
+    expect(
+      [...(logos?.querySelectorAll('dt') ?? [])].map((dt) => dt.textContent),
+    ).toEqual(['Engine', 'Store']);
+    expect(rest).not.toContainElement(steam);
+  });
+
+  it('reads in the order of the introduction, then the details', () => {
+    render(<CaseStudyPage slug={TMNT} lang="en" />);
+
+    const headings = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((heading) => heading.textContent);
+    const order = [
+      'What I owned',
+      'Context and constraints',
+      'Results',
+      "What I'd do differently",
+      'Problems, decisions, outcomes',
+      'Narrated walkthrough',
+    ].map((title) => headings.indexOf(title));
+    expect(order.every((index) => index >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
   });
 
   it('states what I owned instead of the responsibilities, when known', () => {
@@ -259,10 +386,11 @@ describe('CaseStudyPage: the template', () => {
     ).toBeInTheDocument();
   });
 
-  it('opens the store page in a new tab', () => {
+  it('opens the store page in a new tab, once, among the facts', () => {
     render(<CaseStudyPage slug={TMNT} lang="en" />);
 
     const steam = screen.getByRole('link', { name: /^Steam/ });
+    expect(steam.closest('.case-study-facts')).not.toBeNull();
     expect(steam).toHaveAttribute(
       'href',
       expect.stringContaining('store.steampowered.com'),
@@ -343,10 +471,9 @@ describe('CaseStudyWalkthrough', () => {
       screen.getByRole('link', { name: 'Narrated walkthrough 2:25' }),
     ).toHaveAttribute('href', `#${heading.id}`);
     const menu = screen.getByRole('navigation', { name: 'On this page' });
-    expect(within(menu).getAllByRole('link')[0]).toHaveAttribute(
-      'href',
-      `#${heading.id}`,
-    );
+    expect(
+      within(menu).getByRole('link', { name: 'Narrated walkthrough' }),
+    ).toHaveAttribute('href', `#${heading.id}`);
     expect(container.querySelector('iframe')).toBeNull();
   });
 
