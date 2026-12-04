@@ -63,10 +63,13 @@
    A small accent square before each section heading, like the pivot of
    an object in a level editor. One rule, so every page shares it.
    ======================================== */
+/* On About and Experience the square sits on the title's text rather than
+   the h2, which rises from 1024 px as a flex column; on the h2 it would
+   take a line of its own. */
 .projects-section-title::before,
 .home-section-title::before,
-.about-section h2::before,
-.experience-content .title h2::before,
+.about-section-heading-link > span:first-child::before,
+.experience-heading-text::before,
 .game-detail-section-title::before {
   content: '';
   display: inline-block;

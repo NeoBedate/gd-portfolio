@@ -1,21 +1,24 @@
-import React from 'react';
-
 import type { Course as CourseType } from '@/data/experience/courses';
 
 interface CourseProps {
   data: CourseType;
-  last?: boolean;
+  /** "Code" or "Código", before the university's code for the subject. */
+  codeLabel?: string;
 }
 
-const Course: React.FC<CourseProps> = ({ data, last = false }) => (
-  <li className="course-container">
-    <div className="course-dot">
-      <a href={data.link}>
-        <span className="course-number">{data.number}:</span>
-        <p className="course-name">{data.title}</p>
+/** One subject I taught: its code, its name, and its syllabus in a new tab. */
+export default function Course({ data, codeLabel = 'Code' }: CourseProps) {
+  return (
+    <li className="course-container">
+      <a href={data.link} target="_blank" rel="noopener noreferrer">
+        <span className="course-number">
+          {codeLabel}: {data.number}
+        </span>
+        <span className="course-name">
+          {data.title}
+          <span aria-hidden="true"> ↗</span>
+        </span>
       </a>
-    </div>
-  </li>
-);
-
-export default Course;
+    </li>
+  );
+}

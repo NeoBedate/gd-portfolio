@@ -1,6 +1,6 @@
 /**
  * Spanish text for the Experience page: company descriptions, course
- * titles and skill categories. Keyed by the ids and names the English data
+ * titles, tool categories and skills. Keyed by the ids and names the English data
  * uses, so the English files stay the single source for everything else
  * (dates, logos, links). Job titles and degree names stay in English.
  */
@@ -20,7 +20,7 @@ export const companyDescriptions: Record<string, string> = {
   '02_unusualwonder':
     'Empecé en los videojuegos con 11 meses de prácticas, haciendo tareas de Level Designer durante la mayor parte de ese tiempo. Después me ascendieron a Junior Game Designer y trabajé en Fútbol Cuatro Fantasy (antes Epic Eleven) el resto de mi etapa en la empresa, ampliando mis responsabilidades como diseñador y aprendiendo arte y programación de varios seniors.',
   '01_pelta':
-    'Una comunidad informal de aspirantes a desarrolladores que se juntaron para pasarlo bien y aprender a hacer juegos.',
+    'Una comunidad informal de aspirantes a desarrolladores que se juntaron para pasarlo bien y aprender a hacer juegos, en paralelo a los otros trabajos que tuve en esa época.',
 };
 
 /** Course titles, by course code in `../experience/courses.ts`. */
@@ -34,12 +34,43 @@ export const courseTitles: Record<string, string> = {
   MA_GD_GM: 'Mecánicas de Juego',
 };
 
-/** Skill category labels, by the English category name. */
-export const skillCategories: Record<string, string> = {
+/** Tool category labels, by the English category name. */
+export const toolCategories: Record<string, string> = {
   Art: 'Arte',
   'Game Engines': 'Motores de juego',
   Languages: 'Lenguajes',
   Productivity: 'Productividad',
   'Project Management': 'Gestión de proyectos',
   'Version Control': 'Control de versiones',
+};
+
+/** Skill group names, by the English name in `../experience/skills.ts`. */
+export const skillGroupNames: Record<string, string> = {
+  'Level Design': 'Diseño de niveles',
+  Production: 'Producción',
+  Leadership: 'Liderazgo',
+};
+
+/** Skills, by their English name in `../experience/skills.ts`. */
+export const skillNames: Record<string, string> = {
+  Traversal: 'Traversal',
+  'Combat arenas': 'Arenas de combate',
+  Cameras: 'Cámaras',
+  Blockout: 'Blockout',
+  'Modular kits': 'Kits modulares',
+  Metrics: 'Métricas',
+  'Level flowcharts': 'Diagramas de flujo',
+  Puzzles: 'Puzles',
+  'Open-world maps': 'Mapas de mundo abierto',
+  'Jira pipelines': 'Pipelines en Jira',
+  Scheduling: 'Planificación',
+  Documentation: 'Documentación',
+  'Creative reviews': 'Revisiones creativas',
+  'External clients': 'Clientes externos',
+  Outsourcing: 'Outsourcing',
+  Localization: 'Localización',
+  'Team leadership': 'Dirección de equipos',
+  Mentoring: 'Mentoría',
+  Teaching: 'Docencia',
+  Communication: 'Comunicación',
 };

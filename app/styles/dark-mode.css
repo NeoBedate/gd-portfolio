@@ -73,11 +73,12 @@
   filter: brightness(0.85);
 }
 
-/* Course rows, skill tags, and the contact readout are all transparent and
-   hairline-bounded in the base styles now, and the tokens above already carry
-   their dark values. The filled backgrounds and heavy tag borders that used
-   to live here contradicted that, so they are gone rather than re-tuned.
-   `.daterange` and `.school` likewise inherit --color-fg-light directly. */
+/* Course rows, tool and skill tags, and the contact readout are all
+   transparent and hairline-bounded in the base styles now, and the tokens
+   above already carry their dark values. The filled backgrounds and heavy
+   tag borders that used to live here contradicted that, so they are gone
+   rather than re-tuned. The dates and `.school` likewise inherit
+   --color-fg-light directly. */
 
 /* Misc dark mode overrides */
 [data-theme='dark'] code {
@@ -90,16 +91,14 @@
 }
 
 /* Link underlines — scoped to `p` to match base/links.css */
-[data-theme='dark'] p a:not(.hero-highlight),
-[data-theme='dark'] .resume-compName a {
+[data-theme='dark'] p a:not(.hero-highlight) {
   background-image: linear-gradient(
     transparent calc(100% - 1.5px),
     var(--color-accent-underline) 1.5px
   );
 }
 
-[data-theme='dark'] p a:not(.hero-highlight):hover,
-[data-theme='dark'] .resume-compName a:hover {
+[data-theme='dark'] p a:not(.hero-highlight):hover {
   background-image: linear-gradient(transparent calc(100% - 1.5px), var(--color-accent) 1.5px);
 }
 

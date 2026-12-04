@@ -26,7 +26,15 @@ describe('Education', () => {
     render(<Education data={mockDegrees} />);
 
     expect(
-      screen.getByRole('heading', { name: /education/i }),
+      screen.getByRole('heading', { name: /education/i, level: 2 }),
+    ).toBeInTheDocument();
+  });
+
+  it('titles the section in Spanish', () => {
+    render(<Education data={mockDegrees} lang="es" />);
+
+    expect(
+      screen.getByRole('heading', { name: 'Formación', level: 2 }),
     ).toBeInTheDocument();
   });
 

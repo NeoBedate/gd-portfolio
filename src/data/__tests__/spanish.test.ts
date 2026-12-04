@@ -9,13 +9,16 @@ import { aboutMarkdown as aboutEs } from '../es/about';
 import {
   companyDescriptions,
   courseTitles,
-  skillCategories,
+  skillGroupNames,
+  skillNames,
+  toolCategories,
 } from '../es/experience';
 import * as homeEs from '../es/home';
 import openToWorkEs from '../es/openToWork';
 import projectsEs from '../es/projects';
 import courses from '../experience/courses';
-import { categories } from '../experience/skills';
+import skillGroups from '../experience/skills';
+import { categories } from '../experience/tools';
 import * as homeEn from '../home';
 import { localizeProject } from '../localized';
 import openToWorkEn from '../openToWork';
@@ -186,13 +189,22 @@ describe('Spanish content', () => {
     );
   });
 
-  it('names every course and every skill category', () => {
+  it('names every course and every tool category', () => {
     for (const course of courses) {
       expect(courseTitles[course.number], course.number).toBeTruthy();
     }
     for (const category of categories) {
-      expect(skillCategories[category.name], category.name).toBeTruthy();
+      expect(toolCategories[category.name], category.name).toBeTruthy();
     }
+  });
+
+  it('names every skill and skill group, and only those', () => {
+    expect(Object.keys(skillGroupNames).sort()).toEqual(
+      skillGroups.map((group) => group.name).sort(),
+    );
+    expect(Object.keys(skillNames).sort()).toEqual(
+      skillGroups.flatMap((group) => group.skills).sort(),
+    );
   });
 
   it('keeps the home page numbers and facts in step with English', () => {
