@@ -90,13 +90,15 @@ const en = {
   experience: {
     title: 'Experience',
     skills: 'Skills',
+    tools: 'Tools',
     resume: 'Resume',
     education: 'Education',
     courses: 'Courses',
     coursesTitle: 'University Courses',
     credits: 'Full game credits on MobyGames',
     present: 'Present',
-    allSkills: 'All',
+    /** Before each course's code in the university's syllabus. */
+    code: 'Code',
   },
   portfolio: {
     title: 'Portfolio',
@@ -246,13 +248,14 @@ const es: UiStrings = {
   experience: {
     title: 'Experiencia',
     skills: 'Habilidades',
+    tools: 'Herramientas',
     resume: 'Trayectoria',
     education: 'Formación',
     courses: 'Asignaturas',
     coursesTitle: 'Asignaturas impartidas',
     credits: 'Créditos completos en MobyGames',
     present: 'Actualidad',
-    allSkills: 'Todas',
+    code: 'Código',
   },
   portfolio: {
     title: 'Portfolio',

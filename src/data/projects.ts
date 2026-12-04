@@ -1560,7 +1560,7 @@ const data: ProjectDetails[] = [
     endDate: '2024-01-12',
     name: "Master's Degree in Virtual Reality",
     overview: '',
-    position: 'Associate Professor',
+    position: 'Adjunct Lecturer',
     highlights: [
       'Taught Advanced Experiences and Game Design, centered around VR video games and their interactions with real and virtual environments.',
       'Extended the production role-play into a campaign where every student had to deal with a series of real-life situations that happen during the production of a video game.',
@@ -1573,7 +1573,7 @@ const data: ProjectDetails[] = [
     endDate: '2019-07-31',
     name: 'B.A. in Game Design',
     overview: '',
-    position: 'Associate Professor',
+    position: 'Adjunct Lecturer',
     highlights: [
       'Taught Game Mechanics (I), Design for New Platforms, Projects II and VI, A.I. for Designers and several Unity workshops.',
       'Responsible for grading assignments such as GDDs, preparing academic materials and arranging tutorships for these courses.',

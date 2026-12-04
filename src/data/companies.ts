@@ -2,6 +2,11 @@ export interface CompanyDetails {
   id: string;
   url?: string;
   logo: string;
+  /**
+   * A version of the logo for the light theme, where `logo` doesn't show
+   * (AHEARTFULOFGAMES's is white line art).
+   */
+  logoOnLight?: string;
   startDate: string;
   /** Omit while the role is ongoing; the résumé shows "Present". */
   endDate?: string;
@@ -20,6 +25,7 @@ const data: CompanyDetails[] = [
   {
     id: '06_ahog',
     logo: '/images/complogo/aheartfulofgames-complogo.webp',
+    logoOnLight: '/images/complogo/aheartfulofgames-mark.webp',
     startDate: '2020-01-01',
     endDate: '2025-08-15',
     name: 'AHEARTFULOFGAMES',
@@ -66,7 +72,7 @@ const data: CompanyDetails[] = [
     startDate: '2012-09-14',
     endDate: '2018-10-29',
     name: 'Pelta Games',
-    description: `An informal community of wannabe developers who got together to have some fun and learn how to make games.`,
+    description: `An informal community of wannabe developers who got together to have some fun and learn how to make games, alongside the other jobs I had at the time.`,
   },
 ];
 

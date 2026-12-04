@@ -10,6 +10,7 @@ import type { Lang } from '@/lib/i18n';
 import { CREDITS_URL } from '@/lib/utils';
 import type { ProjectProps } from './Resume/Job';
 import CompanyExperience from './Resume/Job';
+import SectionHeading from './SectionHeading';
 
 interface ResumeProps {
   data: StudioJob[];
@@ -18,15 +19,20 @@ interface ResumeProps {
 
 const Resume: React.FC<ResumeProps> = ({ data, lang = 'en' }) => (
   <div className="resume">
-    <div className="title">
-      <h2>{t(lang).experience.resume}</h2>
-    </div>
-    <p className="resume-credits">
-      <a href={CREDITS_URL} target="_blank" rel="noopener noreferrer">
+    {/* The credits sit at the right end of the title's rule, in the look of
+        the header's CV button (navigation.css). */}
+    <div className="resume-heading">
+      <SectionHeading>{t(lang).experience.resume}</SectionHeading>
+      <a
+        className="nav-cv resume-credits"
+        href={CREDITS_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {t(lang).experience.credits}
         <span aria-hidden="true"> ↗</span>
       </a>
-    </p>
+    </div>
     {data.map((item) => (
       <RenderDataFromStudioJob
         key={item.companyId}

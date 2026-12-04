@@ -63,10 +63,20 @@ describe('Courses', () => {
   it('sorts courses by university then number', () => {
     render(<Courses data={mockCourses} />);
 
-    const items = screen.getAllByRole('listitem');
-    // Stanford courses should come before MIT (reverse alpha)
-    // And within Stanford, sorted by number
-    expect(items.length).toBe(3);
+    // Stanford before MIT (reverse alpha), then by number within each.
+    const numbers = [...document.querySelectorAll('.course-number')].map(
+      (el) => el.textContent,
+    );
+    expect(numbers).toEqual(['Code: CS 229', 'Code: CS 230', 'Code: CS 161']);
+  });
+
+  it('labels each code in Spanish', () => {
+    render(<Courses data={mockCourses} lang="es" />);
+
+    expect(
+      screen.getByRole('heading', { name: 'Asignaturas impartidas' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Código: CS 229')).toBeInTheDocument();
   });
 });
 
@@ -85,18 +95,19 @@ describe('Course', () => {
     expect(screen.getByText('Machine Learning')).toBeInTheDocument();
   });
 
-  it('renders course as link', () => {
+  it('says the number is the subject code', () => {
+    render(<Course data={mockCourse} />);
+
+    expect(screen.getByText('Code: CS 229')).toBeInTheDocument();
+  });
+
+  it('opens the syllabus in a new tab', () => {
     render(<Course data={mockCourse} />);
 
     const link = screen.getByRole('link');
     expect(link).toHaveAttribute('href', mockCourse.link);
-  });
-
-  it('wraps the course link in its timeline dot', () => {
-    render(<Course data={mockCourse} />);
-
-    const dot = document.querySelector('.course-dot');
-    expect(dot).toContainElement(screen.getByRole('link'));
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('renders as list item', () => {

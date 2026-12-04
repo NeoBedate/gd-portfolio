@@ -1,137 +1,34 @@
-'use client';
-
-import React, { useReducer } from 'react';
-
-import type { Category, Skill } from '@/data/experience/skills';
+import type { SkillGroup } from '@/data/experience/skills';
 import { t } from '@/data/i18n/ui';
-import { skillCategoryLabel } from '@/data/localized';
+import { localizeSkillGroups } from '@/data/localized';
 import type { Lang } from '@/lib/i18n';
 
-import CategoryButton from './Skills/CategoryButton';
-import SkillTag from './Skills/SkillTag';
+import SectionHeading from './SectionHeading';
 
 interface SkillsProps {
-  skills: Skill[];
-  categories: Category[];
+  groups: SkillGroup[];
   lang?: Lang;
 }
 
-// React 19: Using useReducer for complex filter state management
-type ButtonState = Record<string, boolean>;
-
-type ButtonAction = {
-  type: 'TOGGLE_CATEGORY';
-  label: string;
-};
-
-const buttonReducer = (
-  state: ButtonState,
-  action: ButtonAction,
-): ButtonState => {
-  switch (action.type) {
-    case 'TOGGLE_CATEGORY': {
-      // Toggle button that was clicked. Turn all other buttons off.
-      const newButtons = Object.keys(state).reduce(
-        (obj, key) => ({
-          ...obj,
-          [key]: action.label === key && !state[key],
-        }),
-        {} as ButtonState,
-      );
-      // Turn on 'All' button if other buttons are off
-      newButtons.All = !Object.keys(state).some((key) => newButtons[key]);
-      return newButtons;
-    }
-    default:
-      return state;
-  }
-};
-
-const Skills: React.FC<SkillsProps> = ({ skills, categories, lang = 'en' }) => {
-  const initialButtons = Object.fromEntries(
-    [['All', false]].concat(categories.map(({ name }) => [name, false])),
-  );
-
-  const [buttons, dispatch] = useReducer(buttonReducer, initialButtons);
-
-  const handleChildClick = (label: string) => {
-    dispatch({ type: 'TOGGLE_CATEGORY', label });
-  };
-
-  const getButtons = () =>
-    Object.keys(buttons).map((key) => (
-      <CategoryButton
-        label={key}
-        text={
-          key === 'All'
-            ? t(lang).experience.allSkills
-            : skillCategoryLabel(key, lang)
-        }
-        key={key}
-        active={buttons}
-        handleClick={handleChildClick}
-      />
-    ));
-
-  // Get active category
-  const activeCategory = Object.keys(buttons).reduce(
-    (cat, key) => (buttons[key] ? key : cat),
-    'All',
-  );
-
-  // Sort skills by competency (highest first), then alphabetically
-  const sortedSkills = [...skills].sort((a, b) => {
-    if (a.competency !== b.competency) return b.competency - a.competency;
-    return a.title.localeCompare(b.title);
-  });
-
-  // Filter skills based on active category
-  const filteredSkills = sortedSkills.filter(
-    (skill) =>
-      activeCategory === 'All' || skill.category.includes(activeCategory),
-  );
-
-  // Group skills by their primary category for grouped view
-  const groupedSkills =
-    activeCategory === 'All'
-      ? categories.reduce(
-          (groups, category) => {
-            const categorySkills = filteredSkills.filter((skill) =>
-              skill.category.includes(category.name),
-            );
-            if (categorySkills.length > 0) {
-              groups[category.name] = categorySkills;
-            }
-            return groups;
-          },
-          {} as Record<string, Skill[]>,
-        )
-      : { [activeCategory]: filteredSkills };
-
+/** What I do, in groups: tags in the text face, set apart from the tools. */
+export default function Skills({ groups, lang = 'en' }: SkillsProps) {
   return (
     <div className="skills">
-      <div className="title">
-        <h2>{t(lang).experience.skills}</h2>
-      </div>
-      <div className="skill-button-container">{getButtons()}</div>
-      <div className="skill-groups">
-        {Object.entries(groupedSkills).map(([categoryName, categorySkills]) => {
-          return (
-            <div key={categoryName} className="skill-group">
-              <h3 className="skill-group-title">
-                {skillCategoryLabel(categoryName, lang)}
-              </h3>
-              <div className="skill-tags">
-                {categorySkills.map((skill) => (
-                  <SkillTag key={skill.title} data={skill} />
-                ))}
-              </div>
-            </div>
-          );
-        })}
+      <SectionHeading>{t(lang).experience.skills}</SectionHeading>
+      <div className="tag-groups">
+        {localizeSkillGroups(groups, lang).map((group) => (
+          <div key={group.name} className="tag-group">
+            <h3 className="tag-group-title">{group.name}</h3>
+            <ul className="tag-list">
+              {group.skills.map((skill) => (
+                <li key={skill} className="skill-tag">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   );
-};
-
-export default Skills;
+}

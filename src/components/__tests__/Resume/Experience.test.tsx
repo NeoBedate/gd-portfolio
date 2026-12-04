@@ -21,17 +21,16 @@ describe('Resume', () => {
   it('renders one entry per company', () => {
     render(<Resume data={work} />);
 
-    expect(document.querySelectorAll('.resume-container')).toHaveLength(
-      work.length,
-    );
+    expect(document.querySelectorAll('.resume-job')).toHaveLength(work.length);
   });
 
   it('renders every company in the work history', () => {
     render(<Resume data={work} />);
 
-    // Not every company has a url, so match the name text rather than a link.
-    const names = [...document.querySelectorAll('.resume-compName')].map((el) =>
-      el.textContent?.trim(),
+    // Not every company has a url, so match the name text rather than a
+    // link, without the arrow that marks an external one.
+    const names = [...document.querySelectorAll('.resume-company')].map((el) =>
+      el.textContent?.replace('↗', '').trim(),
     );
     for (const job of work) {
       const company = companies.find((c) => c.id === job.companyId);
@@ -45,8 +44,8 @@ describe('Resume', () => {
     const headings = screen.getAllByRole('heading', { level: 3 });
     expect(headings).toHaveLength(work.length);
     expect(
-      [...document.querySelectorAll('.resume-daterange')].every(
-        (el) => !/^Hd$/.test(el.tagName),
+      [...document.querySelectorAll('.resume-dates')].every(
+        (el) => el.tagName === 'P',
       ),
     ).toBe(true);
   });
@@ -63,12 +62,20 @@ describe('Resume', () => {
     expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
+  it('sets the credits link inside the title row, as a button', () => {
+    render(<Resume data={work} />);
+
+    const link = screen.getByRole('link', { name: /credits on mobygames/i });
+    expect(link.closest('.resume-heading')).not.toBeNull();
+    expect(link).toHaveClass('nav-cv');
+  });
+
   it('handles empty jobs array', () => {
     render(<Resume data={[]} />);
 
     expect(
       screen.getByRole('heading', { name: /resume/i }),
     ).toBeInTheDocument();
-    expect(document.querySelectorAll('.resume-container')).toHaveLength(0);
+    expect(document.querySelectorAll('.resume-job')).toHaveLength(0);
   });
 });

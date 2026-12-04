@@ -12,12 +12,15 @@ import { aboutMarkdown as aboutEs } from './es/about';
 import {
   companyDescriptions,
   courseTitles,
-  skillCategories,
+  skillGroupNames,
+  skillNames,
+  toolCategories,
 } from './es/experience';
 import * as homeEs from './es/home';
 import openToWorkEs from './es/openToWork';
 import projectsEs from './es/projects';
 import type { Course } from './experience/courses';
+import type { SkillGroup } from './experience/skills';
 import * as homeEn from './home';
 import openToWorkEn, { type OpenToWork } from './openToWork';
 import type { ProjectDetails } from './projects';
@@ -159,7 +162,19 @@ export function courseTitle(course: Course, lang: Lang): string {
     : course.title;
 }
 
-/** A skill category's label; the English name stays its key. */
-export function skillCategoryLabel(name: string, lang: Lang): string {
-  return lang === 'es' ? (skillCategories[name] ?? name) : name;
+/** A tool category's label; the English name stays its key. */
+export function toolCategoryLabel(name: string, lang: Lang): string {
+  return lang === 'es' ? (toolCategories[name] ?? name) : name;
+}
+
+/** The skill groups with their names and skills in the given language. */
+export function localizeSkillGroups(
+  groups: SkillGroup[],
+  lang: Lang,
+): SkillGroup[] {
+  if (lang === 'en') return groups;
+  return groups.map((group) => ({
+    name: skillGroupNames[group.name] ?? group.name,
+    skills: group.skills.map((skill) => skillNames[skill] ?? skill),
+  }));
 }

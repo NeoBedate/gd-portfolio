@@ -60,7 +60,6 @@
 
   .page-main,
   .page-main--hero,
-  .experience-page,
   .about-page,
   .writing-page,
   .post-page {
@@ -100,18 +99,12 @@
     font-size: 22pt;
   }
 
-  .resume-summary {
+  .experience-summary p {
     font-size: 10pt;
-    max-width: none;
-  }
-
-  .resume-content {
-    gap: 1.5rem;
-    padding-top: 1rem;
   }
 
   /* Keep a role and its bullets on one page wherever the page allows. */
-  .resume-container,
+  .resume-role,
   .degree-container,
   .about-section--log li,
   .writing-item,
@@ -120,16 +113,22 @@
     page-break-inside: avoid;
   }
 
-  .resume-container {
-    padding-bottom: 1.25rem;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    gap: 0 1.5rem;
+  /* Paper is light: the logo drawn for light grounds, and a rail that
+     scrolls with the page. */
+  .resume-logo--on-light {
+    display: block !important;
   }
 
-  /* The spine and its ticks are screen scaffolding; on paper the dated
-     gutter already does that work, and hairlines cost toner. */
-  .resume-container::before,
-  .job-marker,
+  .resume-logo--on-dark {
+    display: none !important;
+  }
+
+  .resume-rail {
+    position: static;
+  }
+
+  /* The log's spine and ticks are screen scaffolding, and hairlines cost
+     toner. */
   .about-section--log .log-entry::before,
   .about-section--log .log-entry::after {
     display: none;
@@ -162,23 +161,13 @@
     display: inline;
   }
 
-  .resume-container--lead header h3 {
-    font-size: 14pt;
-  }
-
-  .resume-container header h3 {
+  .resume-company {
     font-size: 12pt;
-    margin-bottom: 0.35rem;
   }
 
-  .resume-container .points li {
+  .resume-points li {
     font-size: 9.5pt;
     margin-bottom: 0.25rem;
-  }
-
-  .summary,
-  .resume-container--lead .summary {
-    font-size: 10pt;
   }
 
   .stat-table-value {
@@ -191,31 +180,17 @@
     break-before: auto;
   }
 
-  .resume-page .title h2,
+  .experience-heading,
   .about-section h2,
   .stats-section-title {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  /* Filter controls do nothing on paper, and every skill prints regardless
-     of what is selected on screen — the groups stay in the DOM precisely so
-     this override can reach them. */
-  .skill-button-container {
-    display: none;
-  }
-
-  .skill-group[hidden] {
-    display: block !important;
-  }
-
+  .tool-tag,
   .skill-tag,
   .tech-tag {
     border-color: rgba(0, 0, 0, 0.35);
-  }
-
-  .skill-tag::before {
-    display: none;
   }
 
   /* Reveal destinations for links that are not obvious from their text. */

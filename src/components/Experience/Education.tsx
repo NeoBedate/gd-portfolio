@@ -5,6 +5,7 @@ import { t } from '@/data/i18n/ui';
 import type { Lang } from '@/lib/i18n';
 
 import Degree from './Education/Degree';
+import SectionHeading from './SectionHeading';
 
 interface EducationProps {
   data: DegreeType[];
@@ -13,9 +14,7 @@ interface EducationProps {
 
 const Education: React.FC<EducationProps> = ({ data, lang = 'en' }) => (
   <div className="education">
-    <div className="title">
-      <h2>{t(lang).experience.education}</h2>
-    </div>
+    <SectionHeading>{t(lang).experience.education}</SectionHeading>
     {data.map((degree) => (
       <Degree data={degree} key={degree.school} />
     ))}
