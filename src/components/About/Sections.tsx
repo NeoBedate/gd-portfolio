@@ -5,6 +5,7 @@ import { Children, type ReactNode } from 'react';
 import SectionNav from '@/components/Template/SectionNav';
 import { createUniqueHeadingIds } from '@/lib/anchors';
 import { extractLogMarker } from '@/lib/logEntry';
+import SiteLink from './SiteLink';
 
 interface AboutContentProps {
   markdown: string;
@@ -13,6 +14,8 @@ interface AboutContentProps {
 }
 
 const LOG_VARIANT = 'about-section--log';
+/** A short list of links to websites, each showing its address. */
+const LINKS_VARIANT = 'about-section--compact about-section--links';
 
 /**
  * A single log entry, with any leading temporal marker lifted into the gutter.
@@ -51,6 +54,10 @@ const LOG_MARKDOWN_OPTIONS = {
   overrides: { li: { component: LogEntry } },
 };
 
+const LINKS_MARKDOWN_OPTIONS = {
+  overrides: { a: { component: SiteLink } },
+};
+
 interface AboutSection {
   body: string;
   id: string;
@@ -72,13 +79,13 @@ const sectionVariants: Record<string, string> = {
   'Non-gaming stuff': 'about-section--compact',
   'Life inspirations': 'about-section--compact',
   'I get around': 'about-section--compact',
-  'Websites from People I Admire': 'about-section--compact',
+  'Websites from People I Admire': LINKS_VARIANT,
   // The same sections in Spanish (src/data/es/about.ts).
   'Mis batallitas': 'about-section--log',
   'Más allá de los videojuegos': 'about-section--compact',
   'Lo que me inspira': 'about-section--compact',
   'Por el mundo': 'about-section--compact',
-  'Webs de gente que admiro': 'about-section--compact',
+  'Webs de gente que admiro': LINKS_VARIANT,
 };
 
 function splitAboutMarkdown(markdown: string) {
@@ -143,6 +150,13 @@ function isLogSection(title: string) {
   return sectionVariants[title] === LOG_VARIANT;
 }
 
+function markdownOptionsFor(title: string) {
+  const variant = sectionVariants[title];
+  if (variant === LOG_VARIANT) return LOG_MARKDOWN_OPTIONS;
+  if (variant === LINKS_VARIANT) return LINKS_MARKDOWN_OPTIONS;
+  return undefined;
+}
+
 function AboutSectionView({ section }: { section: AboutSection }) {
   return (
     <section className={getSectionClassName(section.title)}>
@@ -161,11 +175,9 @@ function AboutSectionView({ section }: { section: AboutSection }) {
           </span>
         </a>
       </h2>
-      {isLogSection(section.title) ? (
-        <Markdown options={LOG_MARKDOWN_OPTIONS}>{section.body}</Markdown>
-      ) : (
-        <Markdown>{section.body}</Markdown>
-      )}
+      <Markdown options={markdownOptionsFor(section.title)}>
+        {section.body}
+      </Markdown>
     </section>
   );
 }

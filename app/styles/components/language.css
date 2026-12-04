@@ -76,7 +76,8 @@
 }
 
 .cv-tooltip,
-.home-plate-tooltip {
+.home-plate-tooltip,
+.site-link-tooltip {
   position: absolute;
   top: calc(100% + 0.5rem);
   z-index: var(--z-overlay);
@@ -158,7 +159,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cv-tooltip,
-  .home-plate-tooltip {
+  .home-plate-tooltip,
+  .site-link-tooltip {
     transition: none;
   }
 }
@@ -166,7 +168,8 @@
 @media print {
   .lang-switch,
   .cv-tooltip,
-  .home-plate-tooltip {
+  .home-plate-tooltip,
+  .site-link-tooltip {
     display: none;
   }
 }

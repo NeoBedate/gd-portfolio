@@ -221,6 +221,25 @@
   list-style: square;
 }
 
+/* The websites: each link shows its full address under it, on hover and
+   on keyboard focus, in the site's tooltip (language.css). It opens from
+   the item's start, and wraps only where the window is too narrow. */
+.about-section--links li {
+  position: relative;
+}
+
+.site-link-tooltip {
+  left: 0;
+  max-width: calc(100vw - 2rem);
+  overflow-wrap: anywhere;
+}
+
+.site-link:is(:hover, :focus-within) .site-link-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
 @media (max-width: 639px) {
   .about-section h2 {
     padding-top: var(--spacing-4);
@@ -261,6 +280,13 @@
 
   .about-aside .about-section + .about-section {
     margin-top: var(--spacing-12);
+  }
+
+  /* In the last columns, against the page's edge, the address opens
+     leftwards from the column's end. */
+  .site-link-tooltip {
+    left: auto;
+    right: 0;
   }
 
   /* A title that takes two lines rises into the space above it, so its

@@ -57,6 +57,24 @@ describe.each(['en', 'es'] as const)('the About page in %s', (lang) => {
     expect(links.map((link) => link.textContent)).toEqual([log, ...aside]);
   });
 
+  it('shows each admired website its full address, on hover and to screen readers', () => {
+    const { container } = render(<AboutPage lang={lang} />);
+
+    const sites = {
+      'Damjan Jovanovic': 'https://worldmakingproject.substack.com',
+      'Prof. Ethan Mollick': 'https://www.oneusefulthing.org',
+    };
+    for (const [name, href] of Object.entries(sites)) {
+      const link = screen.getByRole('link', { name });
+      expect(link).toHaveAttribute('href', href);
+      expect(link).toHaveAccessibleDescription(href);
+    }
+    const section = container.querySelector('.about-section--links');
+    expect(
+      within(section as HTMLElement).getAllByRole('tooltip', { hidden: true }),
+    ).toHaveLength(2);
+  });
+
   it('leaves no empty paragraph on the page', () => {
     const { container } = render(<AboutPage lang={lang} />);
 
