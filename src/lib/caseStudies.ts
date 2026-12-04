@@ -26,13 +26,13 @@ export function getCaseStudy(slug: string): CaseStudyProject | undefined {
   return getCaseStudies().find((project) => project.slug === slug);
 }
 
-/** The pages before and after this one, for previous/next links. */
-export function caseStudyNeighbours(slug: string): {
-  previous?: CaseStudyProject;
-  next?: CaseStudyProject;
-} {
+/**
+ * The case study after this one, in portfolio order; the last leads back
+ * to the first.
+ */
+export function nextCaseStudy(slug: string): CaseStudyProject | undefined {
   const all = getCaseStudies();
   const index = all.findIndex((project) => project.slug === slug);
-  if (index === -1) return {};
-  return { previous: all[index - 1], next: all[index + 1] };
+  if (index === -1) return undefined;
+  return all[(index + 1) % all.length];
 }

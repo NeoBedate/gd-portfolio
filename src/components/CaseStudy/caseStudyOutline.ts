@@ -80,26 +80,29 @@ export function caseStudyOutline(
   const has = (list?: unknown[]) => Boolean(list && list.length > 0);
   const parts: Array<{ key: keyof CaseStudyIds; label: string }> = [];
 
-  if (has(project.walkthroughs)) {
-    parts.push({ key: 'walkthrough', label: text.walkthrough });
-  }
+  // The introduction first: the context beside the role, the results and
+  // the lessons under the media, then the problem cards.
   if (has(project.context)) {
     parts.push({ key: 'context', label: text.context });
-  }
-  for (const video of project.videos ?? []) {
-    parts.push({ key: 'videos', label: video.title });
-  }
-  for (const section of project.sections ?? []) {
-    parts.push({ key: 'sections', label: section.task });
-  }
-  if (has(project.problems)) {
-    parts.push({ key: 'problems', label: text.problems });
   }
   if (has(project.results)) {
     parts.push({ key: 'results', label: text.results });
   }
   if (has(project.lessons)) {
     parts.push({ key: 'lessons', label: text.lessons });
+  }
+  if (has(project.problems)) {
+    parts.push({ key: 'problems', label: text.problems });
+  }
+  // Then the details.
+  if (has(project.walkthroughs)) {
+    parts.push({ key: 'walkthrough', label: text.walkthrough });
+  }
+  for (const video of project.videos ?? []) {
+    parts.push({ key: 'videos', label: video.title });
+  }
+  for (const section of project.sections ?? []) {
+    parts.push({ key: 'sections', label: section.task });
   }
 
   const slugs = createUniqueHeadingIds(parts.map(({ label }) => label));

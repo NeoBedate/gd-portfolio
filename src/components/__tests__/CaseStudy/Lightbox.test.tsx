@@ -161,14 +161,15 @@ describe('case-study outline', () => {
       t('en').portfolio,
     );
 
+    // The introduction, then the details.
     expect(entries.map((entry) => entry.label)).toEqual([
       'Context and constraints',
+      'Results',
+      "What I'd do differently",
+      'Problems, decisions, outcomes',
       'Developer diary',
       'Camera work & set pieces',
       'Level Guidelines & modularization',
-      'Problems, decisions, outcomes',
-      'Results',
-      "What I'd do differently",
     ]);
   });
 

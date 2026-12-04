@@ -65,12 +65,14 @@ export interface ProjectDetails {
   endDate?: string;
   publishingDate?: string;
   name: string;
+  /** What the game goes by where space is short, e.g. 'Dragons' on the next-project button. */
+  shortName?: string;
   studio?: string;
   overview: string;
   position: string;
   summary?: string;
   highlights: string[];
-  /** A colleague's words about my work on this game, shown before the results. */
+  /** A colleague's words about my work on this game, shown under the context. */
   quote?: Testimonial;
   images?: string[];
   /** Alt text for each of `images`, in the same order. */
@@ -395,6 +397,7 @@ const data: ProjectDetails[] = [
     endDate: '2024-08-15',
     publishingDate: '2024-10-18',
     name: 'Teenage Mutant Ninja Turtles: Mutants Unleashed',
+    shortName: 'TMNT',
     studio: 'AHEARTFULOFGAMES',
     overview:
       'An action platformer where the player takes control of the four ninja turtles, battling through New York in order to uncover a conspiracy involving the "Mewbies" and the chaos they are spreading through the city.',
@@ -1188,6 +1191,7 @@ const data: ProjectDetails[] = [
     endDate: '2022-03-15',
     publishingDate: '2022-09-23',
     name: 'DreamWorks Dragons: Legends of the Nine Realms ',
+    shortName: 'Dragons',
     studio: 'AHEARTFULOFGAMES',
     overview:
       'A 3D platformer with isometric(ish) view where we take control of Thunder and explore vastly different realms while collecting new allies and fighting powerful dragons.',
@@ -1479,6 +1483,7 @@ const data: ProjectDetails[] = [
     endDate: '2021-03-15',
     publishingDate: '2021-06-01',
     name: "DreamWorks Spirit: Lucky's Big Adventure",
+    shortName: 'Spirit',
     studio: 'AHEARTFULOFGAMES',
     overview:
       "A narrative, chill open world game based on the universe of Spirit where players have the opportunity to explore the wildlife of a valley while riding Spirit and uncover the secrets of an old treasure map related to Lucky's mom.",

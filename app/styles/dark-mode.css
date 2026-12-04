@@ -91,14 +91,14 @@
 }
 
 /* Link underlines — scoped to `p` to match base/links.css */
-[data-theme='dark'] p a:not(.hero-highlight) {
+[data-theme='dark'] p a:not(.hero-highlight, .nav-cv) {
   background-image: linear-gradient(
     transparent calc(100% - 1.5px),
     var(--color-accent-underline) 1.5px
   );
 }
 
-[data-theme='dark'] p a:not(.hero-highlight):hover {
+[data-theme='dark'] p a:not(.hero-highlight, .nav-cv):hover {
   background-image: linear-gradient(transparent calc(100% - 1.5px), var(--color-accent) 1.5px);
 }
 
