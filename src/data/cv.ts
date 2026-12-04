@@ -336,7 +336,7 @@ function earlierJobs(lang: CvLang): CvJob[] {
       start: '2022-09',
       end: '2024-01',
       tools: ['unity', 'gdocs'],
-      role: "Associate Professor, Master's Degree in Virtual Reality",
+      role: "Adjunct Lecturer, Master's Degree in Virtual Reality",
       bullets: text.ceu,
     },
     {
@@ -346,7 +346,7 @@ function earlierJobs(lang: CvLang): CvJob[] {
       start: '2017-02',
       end: '2019-07',
       tools: ['unity', 'gdocs', 'github', 'hacknplan', 'csharp'],
-      role: 'Associate Professor, B.A. in Game Design',
+      role: 'Adjunct Lecturer, B.A. in Game Design',
       bullets: text.utad,
     },
     {
