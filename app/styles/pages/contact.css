@@ -1,6 +1,8 @@
 /* ========================================
    CONTACT PAGE — LinkedIn and "Open to work"
-   The email block lives in content.css.
+   The email block lives in content.css. Below 1024 px the two stack;
+   from 1024 px the title and the ways to reach me take the left six
+   columns, Open to work the right six.
    ======================================== */
 
 .contact-alt {
@@ -69,5 +71,38 @@
   .contact-open-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-page {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+    align-items: start;
+  }
+
+  .contact-content {
+    grid-column: 1 / span 6;
+  }
+
+  .contact-email-block {
+    margin-bottom: 0;
+  }
+
+  /* The address keeps to one line in its six columns: its 35 characters
+     of mono run 20.5 times the type size, so the type follows the
+     column's width, up to the page title's size. */
+  .contact-email-container {
+    container-type: inline-size;
+  }
+
+  .contact-email-link {
+    font-size: min(var(--text-3xl), 100cqi / 20.75);
+  }
+
+  .contact-open {
+    grid-column: 7 / span 6;
+    max-width: none;
   }
 }
