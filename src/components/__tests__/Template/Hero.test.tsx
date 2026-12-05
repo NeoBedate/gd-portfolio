@@ -68,24 +68,24 @@ describe('Hero', () => {
     }
   });
 
-  it('leads with the portfolio, then the CV, then LinkedIn', () => {
+  it('leads with the portfolio, then LinkedIn, then the CV', () => {
     render(<Hero />);
 
     const links = document.querySelectorAll('.hero-cta a');
     expect(links).toHaveLength(3);
 
-    const [portfolio, cv, linkedIn] = links;
+    const [portfolio, linkedIn, cv] = links;
     expect(portfolio).toHaveAttribute('href', '/portfolio');
     expect(portfolio).toHaveClass('button-primary');
-
-    expect(cv).toHaveAttribute('href', cvDownloads[0].href);
-    expect(cv).toHaveAttribute('download');
-    expect(cv).toHaveTextContent(/download cv/i);
 
     const linkedInUrl = contact.find((c) => c.label === 'LinkedIn')?.link;
     expect(linkedIn).toHaveAttribute('href', linkedInUrl);
     expect(linkedIn).toHaveAttribute('target', '_blank');
     expect(linkedIn).toHaveAttribute('rel', 'noopener noreferrer');
+
+    expect(cv).toHaveAttribute('href', cvDownloads[0].href);
+    expect(cv).toHaveAttribute('download');
+    expect(cv).toHaveTextContent(/download cv/i);
   });
 
   it('in Spanish, shows the Spanish text and offers the Spanish CV', () => {
@@ -97,7 +97,7 @@ describe('Hero', () => {
       expect(screen.getByText(item.text)).toBeInTheDocument();
     }
 
-    const [portfolio, cv] = document.querySelectorAll('.hero-cta a');
+    const [portfolio, , cv] = document.querySelectorAll('.hero-cta a');
     expect(portfolio).toHaveAttribute('href', '/es/portfolio');
     expect(cv).toHaveAttribute('href', cvDownloadsFor('es')[0].href);
     expect(cv).toHaveTextContent('Descargar CV (PDF)');

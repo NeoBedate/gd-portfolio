@@ -329,6 +329,12 @@
     display: grid;
   }
 
+  /* The CV's link sits in a wrapper that holds its tooltip: the wrapper
+     takes the row, the link fills it. */
+  .hero-cta .cv-button > .button {
+    flex: 1;
+  }
+
   /* Stacked, the text spans the width: one even veil. The toggle moves to
      the top corner beside the portrait, where the full-width CTAs aren't. */
   .hero-sizzle::after {

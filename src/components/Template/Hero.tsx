@@ -77,14 +77,6 @@ export default function Hero({ lang = 'en' }: { lang?: Lang }) {
             >
               {text.hero.seeWork} <span aria-hidden="true">→</span>
             </Link>
-            <CvButton
-              lang={lang}
-              from="hero"
-              className="button button-secondary"
-              tooltipAlign="start"
-            >
-              {text.cv.download}
-            </CvButton>
             {linkedIn ? (
               <TrackedLink
                 href={linkedIn.link}
@@ -97,6 +89,14 @@ export default function Hero({ lang = 'en' }: { lang?: Lang }) {
                 LinkedIn<span className="sr-only"> {text.opensInNewTab}</span>
               </TrackedLink>
             ) : null}
+            <CvButton
+              lang={lang}
+              from="hero"
+              className="button button-secondary"
+              tooltipAlign="start"
+            >
+              {text.cv.download}
+            </CvButton>
           </div>
         </div>
       </div>
