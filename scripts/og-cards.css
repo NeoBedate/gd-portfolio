@@ -1,0 +1,123 @@
+/*
+  Shared by the link-preview cards (og-card.html, og-case-study.html):
+  1200 × 630, games first. The game fills the top, and the words sit in a
+  dark bar under a magenta rule, like a lower third. Colours are the dark
+  theme's (app/styles/dark-mode.css), fonts the site's own files.
+*/
+
+@font-face {
+  font-family: 'Bricolage';
+  src: url('../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 200 800;
+}
+
+@font-face {
+  font-family: 'JetBrains';
+  src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 800;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  background: #18191c;
+  color: #e8e9ec;
+  font-family: 'Bricolage', sans-serif;
+}
+
+/* The game: the top 450 px. */
+.frames {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 450px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+}
+
+.frames img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The frame darkens into the bar, so the rule reads as an edge. */
+.frames::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, rgba(24, 25, 28, 0.85));
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 180px;
+  border-top: 3px solid #f08af0;
+  background: #18191c;
+}
+
+.mono {
+  font-family: 'JetBrains', monospace;
+}
+
+/* The name and the game's title, set like the site's display type. */
+.display {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  white-space: nowrap;
+  color: #f3f4f6;
+}
+
+/* The magenta label, with the pivot square of the site's section titles. */
+.label {
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #f08af0;
+}
+
+.label::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.6em;
+  vertical-align: 0.05em;
+  background: currentColor;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.url {
+  font-size: 18px;
+  color: #a3a7b0;
+}

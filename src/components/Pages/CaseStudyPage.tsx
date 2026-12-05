@@ -57,8 +57,9 @@ function caseStudyDescription(project: ProjectDetails, lang: Lang): string {
 
 /**
  * The case study's own link-preview image, the same in both languages.
- * Its source is `scripts/og-case-study.html`; keep it under 300 KB, or
- * WhatsApp drops it and shows no preview at all.
+ * Its source is `scripts/og-case-study.html`, rendered by `npm run og`,
+ * which keeps it under 300 KB: WhatsApp drops larger images and shows no
+ * preview at all.
  */
 export function caseStudyShareImage(
   slug: string,
