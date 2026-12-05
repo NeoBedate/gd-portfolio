@@ -28,11 +28,11 @@ export interface ShareImage {
 
 /**
  * The link-preview image, the same in both languages. Its source is
- * `scripts/og-card.html`; keep the file under 300 KB, or WhatsApp drops it
- * and shows no preview at all.
+ * `scripts/og-card.html`, rendered by `npm run og`, which keeps it under
+ * 300 KB: WhatsApp drops larger images and shows no preview at all.
  */
 export const SHARE_IMAGE: ShareImage = {
-  url: '/images/og-image.png',
+  url: '/images/og-image.jpg',
   width: 1200,
   height: 630,
   alt: `${AUTHOR_NAME}: Lead Level Designer, Game Designer and Producer. TMNT: Mutants Unleashed, DreamWorks Dragons: Legends of the Nine Realms and DreamWorks Spirit: Lucky's Big Adventure.`,
