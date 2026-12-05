@@ -3,9 +3,9 @@
 import { useState } from 'react';
 
 import { PlayIcon } from '@/components/Icons';
-import { t } from '@/data/i18n/ui';
-import type { Walkthrough } from '@/data/projects';
+import type { Walkthrough } from '@/content/en/projects';
 import type { Lang } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 interface CaseStudyWalkthroughProps {
   /** The heading's id, linked from the top of the page and the menu. */

@@ -1,7 +1,7 @@
 import type { Tool, ToolCategory } from '@/data/experience/tools';
-import { t } from '@/data/i18n/ui';
-import { toolCategoryLabel } from '@/data/localized';
 import type { Lang } from '@/lib/i18n';
+import { toolCategoryLabel } from '@/lib/localized';
+import { t } from '@/lib/ui';
 
 import SectionHeading from './SectionHeading';
 import ToolTag from './Tools/ToolTag';

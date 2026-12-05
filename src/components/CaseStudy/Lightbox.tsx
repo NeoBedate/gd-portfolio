@@ -14,9 +14,9 @@ import {
 } from 'react';
 
 import { CloseIcon, NextIcon, PreviousIcon } from '@/components/Icons';
-import { t } from '@/data/i18n/ui';
 import { useLang } from '@/hooks/useLang';
 import { isVideo, posterFor } from '@/lib/media';
+import { t } from '@/lib/ui';
 
 import type { LightboxItem } from './caseStudyOutline';
 

@@ -1,6 +1,6 @@
-import { t } from '@/data/i18n/ui';
-import type { Testimonial as TestimonialData } from '@/data/testimonials';
+import type { Testimonial as TestimonialData } from '@/content/testimonials';
 import type { Lang } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 /** A colleague's words, who said them, and a link to the full text. */
 export default function Testimonial({

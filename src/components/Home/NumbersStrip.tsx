@@ -1,6 +1,6 @@
-import { t } from '@/data/i18n/ui';
-import { homeContent } from '@/data/localized';
 import type { Lang } from '@/lib/i18n';
+import { homeContent } from '@/lib/localized';
+import { t } from '@/lib/ui';
 
 export default function NumbersStrip({ lang = 'en' }: { lang?: Lang }) {
   const { stats } = homeContent(lang);

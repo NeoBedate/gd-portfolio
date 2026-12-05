@@ -3,23 +3,17 @@ import type { Metadata } from 'next';
 import ArchiveList from '@/components/Archive/ArchiveList';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
-import { t } from '@/data/i18n/ui';
-import { localizeProject } from '@/data/localized';
-import data from '@/data/projects';
+import data from '@/content/en/projects';
 import { LANG_TAG, type Lang, localizePath } from '@/lib/i18n';
+import { localizeProject } from '@/lib/localized';
 import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbNode, collectionPageNode, SITE_URL } from '@/lib/schema';
-import { AUTHOR_NAME } from '@/lib/utils';
-
-const DESCRIPTION: Record<Lang, string> = {
-  en: `Early professional and amateur projects from ${AUTHOR_NAME} (2017 and earlier).`,
-  es: `Primeros proyectos profesionales y amateur de ${AUTHOR_NAME} (2017 y anteriores).`,
-};
+import { t } from '@/lib/ui';
 
 export function archiveMetadata(lang: Lang): Metadata {
   return createPageMetadata({
     title: t(lang).archive.title,
-    description: DESCRIPTION[lang],
+    description: t(lang).archive.description,
     path: '/archive/',
     lang,
   });
@@ -40,7 +34,7 @@ export default function ArchivePage({ lang }: { lang: Lang }) {
           collectionPageNode({
             url,
             name: text.archive.title,
-            description: DESCRIPTION[lang],
+            description: text.archive.description,
             hasBreadcrumb: true,
             inLanguage: lang === 'en' ? undefined : LANG_TAG[lang],
           }),

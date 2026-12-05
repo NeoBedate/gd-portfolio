@@ -1,10 +1,12 @@
 /**
- * Home page content below the hero. Every number here is backed by the
- * Experience or Portfolio pages; keep them in step. The Spanish version
- * is in `es/home.ts`.
+ * The home page in English: the hero, the featured games, the numbers and
+ * What I bring. Every number here is backed by the Experience or Portfolio
+ * pages; keep them in step. What I'm open to is in `openToWork.ts`, the
+ * colleagues' quotes in `../testimonials.ts`. The Spanish version is
+ * `../es/home.ts`.
  */
 
-import profile from './profile.json';
+import profile from '@/data/profile.json';
 
 export interface FeaturedGame {
   /**
@@ -28,6 +30,38 @@ export interface Strength {
   title: string;
   body: string;
 }
+
+/**
+ * What search engines and link previews show for the home page. Pages
+ * without a description of their own use it too.
+ */
+export const description = `${profile.role_01}, ${profile.role_02} and ${profile.role_03}. ${profile.professionalYears} years in games and 3 console games for DreamWorks and Nickelodeon IPs, including TMNT: Mutants Unleashed.`;
+
+/** The buttons and headings on the page. */
+export const labels = {
+  hero: {
+    openToWork: 'Open to work',
+    currently: 'Currently',
+    seeWork: 'See my work',
+    pauseVideo: 'Pause the background video',
+    playVideo: 'Play the background video',
+  },
+  headings: {
+    selectedWork: 'Selected work',
+    allProjects: 'All projects',
+    byTheNumbers: 'By the numbers',
+    whatIBring: 'What I bring',
+    testimonials: 'What colleagues say',
+  },
+  /** Around each quote. The quotes themselves are in `../testimonials.ts`. */
+  testimonial: {
+    /** "Level Designer at AHEARTFULOFGAMES" */
+    at: 'at',
+    readFull: 'Read the full recommendation on LinkedIn',
+  },
+};
+
+export type HomeLabels = typeof labels;
 
 /**
  * The muted loop behind the hero: 13 s, two shots from each of the three

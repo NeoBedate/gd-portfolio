@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import courses from '../experience/courses';
+import { courses } from '../en/experience';
 
 describe('courses data', () => {
   it('exports an array of courses', () => {

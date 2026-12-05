@@ -1,12 +1,14 @@
 import React from 'react';
-import type { CompanyDetails } from '@/data/companies';
-import companyData from '@/data/companies';
+import {
+  type CompanyDetails,
+  companies as companyData,
+} from '@/content/en/experience';
+import type { ProjectDetails } from '@/content/en/projects';
+import projectData from '@/content/en/projects';
 import type { StudioJob } from '@/data/experience/work';
-import { t } from '@/data/i18n/ui';
-import { localizeCompany, localizeProject } from '@/data/localized';
-import type { ProjectDetails } from '@/data/projects';
-import projectData from '@/data/projects';
 import type { Lang } from '@/lib/i18n';
+import { localizeCompany, localizeProject } from '@/lib/localized';
+import { t } from '@/lib/ui';
 import { CREDITS_URL } from '@/lib/utils';
 import type { ProjectProps } from './Resume/Job';
 import CompanyExperience from './Resume/Job';

@@ -1,11 +1,12 @@
 /**
  * The CV PDFs: Level Design and Production, each in English and Spanish,
  * one A4 page each. Edit the text here, then run `npm run cv` to print the
- * PDFs into public/cv/. Dates must match companies.ts (a test checks them).
+ * PDFs into public/cv/. Dates must match the companies in
+ * `en/experience.ts` (a test checks them).
  *
- * Job titles and degree names stay in English in the Spanish CVs too.
- *
- * No imports: scripts/build-cv.mjs loads this file with plain Node.
+ * Both languages share this one file, unlike the pages: job titles and
+ * degree names stay in English in the Spanish CVs too, and it can have no
+ * imports, because scripts/build-cv.mjs loads it with plain Node.
  */
 
 /** Same values as `Lang` in src/lib/i18n.ts. */
@@ -30,7 +31,7 @@ export interface CvProject {
 }
 
 export interface CvJob {
-  /** Id in companies.ts, so the dates can be checked against the site. */
+  /** Id in en/experience.ts, so the dates can be checked against the site. */
   companyId: string;
   name: string;
   /** Path under public/. */

@@ -1,9 +1,9 @@
 import React from 'react';
 
-import type { Course as CourseType } from '@/data/experience/courses';
-import { t } from '@/data/i18n/ui';
-import { courseTitle } from '@/data/localized';
+import type { Course as CourseType } from '@/content/en/experience';
 import type { Lang } from '@/lib/i18n';
+import { courseTitle } from '@/lib/localized';
+import { t } from '@/lib/ui';
 
 import Course from './Courses/Course';
 import SectionHeading from './SectionHeading';

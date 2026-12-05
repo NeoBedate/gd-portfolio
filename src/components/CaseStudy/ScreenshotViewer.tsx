@@ -3,8 +3,8 @@
 import { useState } from 'react';
 
 import { NextIcon, PlayIcon, PreviousIcon } from '@/components/Icons';
-import { t } from '@/data/i18n/ui';
 import { useLang } from '@/hooks/useLang';
+import { t } from '@/lib/ui';
 
 import { LightboxLink } from './Lightbox';
 

@@ -4,7 +4,7 @@
  * projects appear in `projects.ts`.
  */
 
-import data, { type ProjectDetails } from '@/data/projects';
+import data, { type ProjectDetails } from '@/content/en/projects';
 
 export { caseStudyPath, legacyHash } from './caseStudyLinks';
 

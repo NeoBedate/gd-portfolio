@@ -1,11 +1,42 @@
 /**
- * Spanish version of `../home.ts`. Images, IP owners and publishers come
- * from the English file; only the text is here. Tests check that the
- * numbers and the number of facts match the English version.
+ * The home page in Spanish: the Spanish version of `../en/home.ts`.
+ * Images, IP owners and publishers come from the English file; only the
+ * text is here. Tests check that the numbers and the number of facts
+ * match the English version.
  */
 
-import type { CurrentItem, HeroTagline, Stat, Strength } from '../home';
-import profile from '../profile.json';
+import profile from '@/data/profile.json';
+
+import type {
+  CurrentItem,
+  HeroTagline,
+  HomeLabels,
+  Stat,
+  Strength,
+} from '../en/home';
+
+export const description = `${profile.role_01}, ${profile.role_02} y ${profile.role_03}. ${profile.professionalYears} años en la industria y 3 juegos de consola con licencias de DreamWorks y Nickelodeon, entre ellos TMNT: Mutants Unleashed.`;
+
+export const labels: HomeLabels = {
+  hero: {
+    openToWork: 'Disponible',
+    currently: 'Actualmente',
+    seeWork: 'Ver mi trabajo',
+    pauseVideo: 'Pausar el vídeo de fondo',
+    playVideo: 'Reproducir el vídeo de fondo',
+  },
+  headings: {
+    selectedWork: 'Trabajo destacado',
+    allProjects: 'Todos los proyectos',
+    byTheNumbers: 'En cifras',
+    whatIBring: 'Qué aporto',
+    testimonials: 'Lo que dicen mis compañeros',
+  },
+  testimonial: {
+    at: 'en',
+    readFull: 'Leer la recomendación completa en LinkedIn',
+  },
+};
 
 export const heroTagline: HeroTagline = {
   before: `Diseño espacios de acción para juegos de consola: traversal, arenas de combate y cámaras. ${profile.professionalYears} años en la industria, 3 juegos de consola lanzados con licencias de DreamWorks y Nickelodeon (publicados por Outright Games), y dirigí el equipo de diseño de niveles que entregó los 40 niveles de `,

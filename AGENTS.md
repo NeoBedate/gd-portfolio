@@ -26,7 +26,9 @@ npm test -- ComponentName                    # Test single component
 ```
 /app/                 → Pages, layouts, tailwind.css
 /src/components/      → React components by feature
-/src/data/            → Static data (resume, projects, stats)
+/src/content/en/      → Every word on the site in English, one file per page
+/src/content/es/      → The Spanish twin of each English file, same names
+/src/data/            → Non-text data (routes, analytics, links, tools)
 /src/hooks/           → Custom React hooks
 /public/images/       → Images and favicons
 ```
@@ -57,6 +59,7 @@ Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Biome ·
 - **Theming**: `data-theme` attribute on `<html>`, persisted to localStorage
 - **Static export**: `output: 'export'` for GitHub Pages—no server features
 - **Theme images**: Use `ThemePortrait` component for light/dark variants
+- **Text**: Never write visible text in a component. Put it in the page's file in `src/content/en/` and its Spanish twin in `src/content/es/`; `t(lang)` (`src/lib/ui.ts`) and `src/lib/localized.ts` read them
 
 ## Further Reading
 

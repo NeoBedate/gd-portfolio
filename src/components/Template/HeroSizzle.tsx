@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { PauseIcon, PlayIcon } from '@/components/Icons';
-import { t } from '@/data/i18n/ui';
 import type { Lang } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 interface HeroSizzleProps {
   src: string;

@@ -1,12 +1,11 @@
 import Link from 'next/link';
-
+import { heroSizzle } from '@/content/en/home';
 import { analyticsEvents } from '@/data/analytics';
 import contact from '@/data/contact';
-import { heroSizzle } from '@/data/home';
-import { t } from '@/data/i18n/ui';
-import { homeContent, openToWorkFor } from '@/data/localized';
 import profile from '@/data/profile.json';
 import { type Lang, localizePath } from '@/lib/i18n';
+import { homeContent, openToWorkFor } from '@/lib/localized';
+import { t } from '@/lib/ui';
 import { AUTHOR_HEADLINE } from '@/lib/utils';
 
 import CvButton from './CvButton';

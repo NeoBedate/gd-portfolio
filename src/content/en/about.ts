@@ -1,3 +1,22 @@
+/**
+ * The About page in English. The Spanish version is `../es/about.ts`.
+ *
+ * The story is Markdown: each `#` heading starts a section, and the
+ * section titles are matched to their layouts in
+ * `src/components/About/Sections.tsx`.
+ */
+
+import profile from '@/data/profile.json';
+import { AUTHOR_NAME } from '@/lib/utils';
+
+export const about = {
+  title: 'About Me',
+  /** What search engines and link previews show under the title. */
+  description: `Learn about ${AUTHOR_NAME}: ${profile.role_01}, ${profile.role_02} and ${profile.role_03} based in ${profile.currentCity}.`,
+};
+
+export type AboutText = typeof about;
+
 export const aboutMarkdown = `
 # Intro
 

@@ -1,8 +1,8 @@
 import React from 'react';
 
 import type { Degree as DegreeType } from '@/data/experience/degrees';
-import { t } from '@/data/i18n/ui';
 import type { Lang } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 import Degree from './Education/Degree';
 import SectionHeading from './SectionHeading';

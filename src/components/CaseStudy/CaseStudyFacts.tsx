@@ -4,10 +4,9 @@ import { faUnity } from '@fortawesome/free-brands-svg-icons/faUnity';
 import { faUnrealEngine } from '@fortawesome/free-brands-svg-icons/faUnrealEngine';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { ReactNode } from 'react';
-
-import { t } from '@/data/i18n/ui';
-import type { ProjectDetails } from '@/data/projects';
+import type { ProjectDetails } from '@/content/en/projects';
 import type { Lang } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 import { monthYear } from './monthYear';
 

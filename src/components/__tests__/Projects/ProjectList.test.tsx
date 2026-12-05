@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import data from '@/data/projects';
+import data from '@/content/en/projects';
 import { caseStudyPath, legacyHash } from '@/lib/caseStudyLinks';
 
 import ProjectList from '../../Projects/ProjectList';

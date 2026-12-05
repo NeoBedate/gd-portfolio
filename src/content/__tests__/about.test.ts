@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { aboutMarkdown } from '../about';
+import { aboutMarkdown } from '../en/about';
 
 describe('about data', () => {
   it('exports aboutMarkdown as a string', () => {

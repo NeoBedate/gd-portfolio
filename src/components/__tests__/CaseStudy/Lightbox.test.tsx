@@ -9,8 +9,8 @@ import {
   LightboxProvider,
 } from '@/components/CaseStudy/Lightbox';
 import CaseStudyPage from '@/components/Pages/CaseStudyPage';
-import { t } from '@/data/i18n/ui';
 import { getCaseStudy } from '@/lib/caseStudies';
+import { t } from '@/lib/ui';
 
 // jsdom has <dialog> but not its modal API; behave like a browser.
 beforeAll(() => {

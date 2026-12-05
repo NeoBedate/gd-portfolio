@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 
 import { isVideo, posterFor } from '@/components/Projects/ProjectMedia';
 
-import companies from '../companies';
-import projects from '../projects';
+import { companies } from '../en/experience';
+import projects from '../en/projects';
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 

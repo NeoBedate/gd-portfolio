@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import companies from '../companies';
+import { companies } from '@/content/en/experience';
+import projects from '@/content/en/projects';
 import work from '../experience/work';
-import projects from '../projects';
 
 describe('work data', () => {
   it('exports an array of positions', () => {

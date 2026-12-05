@@ -1,4 +1,4 @@
-import type { Course as CourseType } from '@/data/experience/courses';
+import type { Course as CourseType } from '@/content/en/experience';
 
 interface CourseProps {
   data: CourseType;

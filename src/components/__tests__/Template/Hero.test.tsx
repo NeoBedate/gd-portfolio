@@ -1,12 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-
+import { cvDownloads, cvDownloadsFor } from '@/content/cv';
+import { currently } from '@/content/en/home';
+import openToWork from '@/content/en/openToWork';
+import * as homeEs from '@/content/es/home';
+import openToWorkEs from '@/content/es/openToWork';
 import contact from '@/data/contact';
-import { cvDownloads, cvDownloadsFor } from '@/data/cv';
-import * as homeEs from '@/data/es/home';
-import openToWorkEs from '@/data/es/openToWork';
-import { currently } from '@/data/home';
-import openToWork from '@/data/openToWork';
 import profile from '@/data/profile.json';
 import { AUTHOR_HEADLINE } from '@/lib/utils';
 

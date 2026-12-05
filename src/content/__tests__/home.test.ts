@@ -3,8 +3,8 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { currently, featuredGames, stats, strengths } from '../home';
-import projects from '../projects';
+import { currently, featuredGames, stats, strengths } from '../en/home';
+import projects from '../en/projects';
 
 /** True only with the exact casing, as on the Linux host. */
 function publicFileExists(publicPath: string): boolean {

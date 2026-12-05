@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import skillGroups from '../experience/skills';
+import { skillGroups } from '../en/experience';
 
 describe('skills data', () => {
   it('has named groups, each with skills', () => {

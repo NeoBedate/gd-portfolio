@@ -27,7 +27,11 @@ npm run build    # static export to out/
 
 ## Where things live
 
-- `src/data/`: résumé, projects, companies, About page text
+- `src/content/en/`: every word on the site in English, one file per page (`home.ts`, `about.ts`, `experience.ts`, `portfolio.ts`, `archive.ts`, `contact.ts`), plus `site.ts` for the menu and footer and `projects.ts` for the games
+- `src/content/es/`: the Spanish version of each, with the same file names
+- `src/content/cv.ts`: both CVs, in English and Spanish (`npm run cv` prints the PDFs)
+- `src/content/testimonials.ts`: colleagues' quotes, as written
+- `src/data/`: everything that isn't text: routes, analytics, links, tools
 - `public/images/`: screenshots, GIFs and logos
 - `app/`: pages and styles
 

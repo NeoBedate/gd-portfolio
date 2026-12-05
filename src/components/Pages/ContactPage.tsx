@@ -7,20 +7,14 @@ import PageWrapper from '@/components/Template/PageWrapper';
 import TrackedLink from '@/components/Template/TrackedLink';
 import { analyticsEvents } from '@/data/analytics';
 import contact from '@/data/contact';
-import { t } from '@/data/i18n/ui';
-import profile from '@/data/profile.json';
 import type { Lang } from '@/lib/i18n';
 import { createPageMetadata } from '@/lib/metadata';
-
-const DESCRIPTION: Record<Lang, string> = {
-  en: `Contact ${profile.name} via email at ${profile.email}.`,
-  es: `Contacta con ${profile.name} por email en ${profile.email}.`,
-};
+import { t } from '@/lib/ui';
 
 export function contactMetadata(lang: Lang): Metadata {
   return createPageMetadata({
     title: t(lang).nav.contact,
-    description: DESCRIPTION[lang],
+    description: t(lang).contact.description,
     path: '/contact/',
     lang,
   });

@@ -1,7 +1,7 @@
+import { cvDownloadsFor } from '@/content/cv';
 import { analyticsEvents, type LinkPlacement } from '@/data/analytics';
-import { cvDownloadsFor } from '@/data/cv';
-import { t } from '@/data/i18n/ui';
 import type { Lang } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 import TrackedLink from './TrackedLink';
 

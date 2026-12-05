@@ -1,6 +1,6 @@
 import dayjs from 'dayjs';
 
-import type { ProjectDetails } from '@/data/projects';
+import type { ProjectDetails } from '@/content/en/projects';
 
 /** The year in a date string, or undefined when it is empty or invalid. */
 function yearOf(date?: string): string | undefined {

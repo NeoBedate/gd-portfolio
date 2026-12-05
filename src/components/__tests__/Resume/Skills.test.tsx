@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import skillGroups from '@/data/experience/skills';
+import { skillGroups } from '@/content/en/experience';
 
 import Skills from '../../Experience/Skills';
 

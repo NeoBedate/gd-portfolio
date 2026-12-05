@@ -1,7 +1,7 @@
 import Testimonial from '@/components/Testimonial/Testimonial';
-import { t } from '@/data/i18n/ui';
-import { homeTestimonials } from '@/data/testimonials';
+import { homeTestimonials } from '@/content/testimonials';
 import type { Lang } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 export default function Testimonials({ lang = 'en' }: { lang?: Lang }) {
   if (homeTestimonials.length === 0) return null;

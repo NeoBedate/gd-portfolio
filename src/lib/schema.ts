@@ -1,3 +1,4 @@
+import { description as SITE_DESCRIPTION } from '@/content/en/home';
 import contact from '@/data/contact';
 import degrees from '@/data/experience/degrees';
 import type { DevlogEntry } from '@/lib/devlog';
@@ -5,7 +6,6 @@ import {
   AUTHOR_NAME,
   AUTHOR_ROLE,
   CREDITS_URL,
-  SITE_DESCRIPTION,
   SITE_IMAGE_DIMENSIONS,
   SITE_IMAGE_PATH,
   SITE_URL,

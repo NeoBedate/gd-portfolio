@@ -1,10 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-
-import { t } from '@/data/i18n/ui';
 import { useLang } from '@/hooks/useLang';
 import { localizePath } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 import { MAIN_CONTENT_ID } from './mainContent';
 

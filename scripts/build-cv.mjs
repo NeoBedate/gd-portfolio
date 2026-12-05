@@ -1,5 +1,5 @@
 /**
- * Prints the CV PDFs in public/cv/ from src/data/cv.ts.
+ * Prints the CV PDFs in public/cv/ from src/content/cv.ts.
  *
  *   npm run cv                 # every PDF (Level Design and Production,
  *                              # in English and Spanish)
@@ -36,7 +36,7 @@ const EDGE =
 const ACCENT = '#1b2fbf';
 
 const { cvContact, cvLocales, cvName, cvTools, cvVariants, toolNames } =
-  await import(pathToFileURL(path.join(ROOT, 'src/data/cv.ts')).href);
+  await import(pathToFileURL(path.join(ROOT, 'src/content/cv.ts')).href);
 
 // ---------------------------------------------------------------------------
 // Icons
@@ -273,7 +273,7 @@ function assertFitsOnePage(htmlUrl, variant) {
   const dom = runBrowser(['--virtual-time-budget=3000', '--dump-dom', htmlUrl]);
   if (!dom.includes('data-fits="true"')) {
     console.error(
-      `✗ The ${variant.id} CV (${variant.lang}) runs past one page. Shorten the text in src/data/cv.ts.`,
+      `✗ The ${variant.id} CV (${variant.lang}) runs past one page. Shorten the text in src/content/cv.ts.`,
     );
     process.exit(1);
   }

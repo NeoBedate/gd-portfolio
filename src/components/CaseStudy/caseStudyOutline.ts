@@ -5,9 +5,9 @@
  * runs on the server and in tests.
  */
 
-import type { UiStrings } from '@/data/i18n/ui';
-import type { ProjectDetails } from '@/data/projects';
+import type { ProjectDetails } from '@/content/en/projects';
 import { createUniqueHeadingIds } from '@/lib/anchors';
+import type { UiStrings } from '@/lib/ui';
 
 export interface LightboxItem {
   src: string;

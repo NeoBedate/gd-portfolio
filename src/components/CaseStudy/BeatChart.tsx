@@ -1,10 +1,9 @@
 'use client';
 
 import { useId } from 'react';
-
-import { t } from '@/data/i18n/ui';
-import type { BeatChart as ChartData } from '@/data/projects';
+import type { BeatChart as ChartData } from '@/content/en/projects';
 import { useLang } from '@/hooks/useLang';
+import { t } from '@/lib/ui';
 
 const MAX_INTENSITY = 5;
 

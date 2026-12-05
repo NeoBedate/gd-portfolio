@@ -1,5 +1,5 @@
 /**
- * Spanish text for `../projects.ts`, by project id. Only the fields listed
+ * Spanish text for `../en/projects.ts`, by project id. Only the fields listed
  * in `ProjectTranslation` are translated; everything else (dates, media,
  * links, job titles, game names) comes from the English entry.
  *
@@ -23,7 +23,7 @@ import type {
   ProjectResponsibilities,
   ProjectVideo,
   TraversalMark,
-} from '../projects';
+} from '../en/projects';
 
 /** The text of one case-study section. */
 export type SectionTranslation = Partial<

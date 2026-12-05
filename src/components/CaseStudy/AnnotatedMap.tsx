@@ -1,9 +1,12 @@
 'use client';
 
 import ProjectMedia from '@/components/Projects/ProjectMedia';
-import { t } from '@/data/i18n/ui';
-import type { MapAnnotation, AnnotatedMap as MapData } from '@/data/projects';
+import type {
+  MapAnnotation,
+  AnnotatedMap as MapData,
+} from '@/content/en/projects';
 import { useLang } from '@/hooks/useLang';
+import { t } from '@/lib/ui';
 
 /** Where a mark's number goes: a route's start, an area's centre, or the point itself. */
 export function anchorOf(annotation: MapAnnotation): [number, number] {

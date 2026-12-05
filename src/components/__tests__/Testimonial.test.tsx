@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { homeTestimonials, tmntTestimonial } from '@/data/testimonials';
+import { homeTestimonials, tmntTestimonial } from '@/content/testimonials';
 
 import Testimonials from '../Home/Testimonials';
 import Testimonial from '../Testimonial/Testimonial';

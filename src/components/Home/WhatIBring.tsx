@@ -1,6 +1,6 @@
-import { t } from '@/data/i18n/ui';
-import { homeContent } from '@/data/localized';
 import type { Lang } from '@/lib/i18n';
+import { homeContent } from '@/lib/localized';
+import { t } from '@/lib/ui';
 
 export default function WhatIBring({ lang = 'en' }: { lang?: Lang }) {
   const { philosophy, strengths } = homeContent(lang);
