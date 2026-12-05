@@ -58,6 +58,9 @@ export default function PortfolioCard({
 
   return (
     <li className="game-card">
+      {/* Lazy, like Home's cards. An eager image gets a preload hint, and
+          Next prefetches Portfolio and the Archive from the header on every
+          page, so a phone downloaded both pages' card art unasked. */}
       {/* biome-ignore lint/performance/noImgElement: static export, no next/image runtime */}
       <img
         className="game-card-image"
@@ -65,6 +68,7 @@ export default function PortfolioCard({
         alt=""
         width={960}
         height={540}
+        loading="lazy"
         decoding="async"
       />
       <p className="game-card-meta">

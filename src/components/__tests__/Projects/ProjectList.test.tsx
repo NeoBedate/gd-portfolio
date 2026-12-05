@@ -74,6 +74,14 @@ describe('ProjectList', () => {
     });
   });
 
+  it('loads the card art lazily, so prefetching the page preloads none of it', () => {
+    render(<ProjectList projects={projects} />);
+
+    for (const image of document.querySelectorAll('.game-card-image')) {
+      expect(image).toHaveAttribute('loading', 'lazy');
+    }
+  });
+
   it('ends with a button to the Archive that says what is there', () => {
     render(<ProjectList projects={projects} />);
 
