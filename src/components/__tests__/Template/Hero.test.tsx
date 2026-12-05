@@ -28,6 +28,22 @@ describe('Hero', () => {
     expect(heading).toHaveTextContent(AUTHOR_HEADLINE);
   });
 
+  it('puts the portrait first, then the name with everything under it', () => {
+    render(<Hero />);
+
+    const grid = document.querySelector('.hero-grid') as HTMLElement;
+    const [portrait, primary] = grid.children;
+    expect(portrait).toHaveClass('hero-portrait');
+    expect(primary).toHaveClass('hero-primary');
+    // The name, the intro, Open to work and the buttons share one column.
+    expect([...primary.children].map((child) => child.className)).toEqual([
+      'hero-title',
+      'hero-tagline',
+      'hero-status',
+      'hero-cta',
+    ]);
+  });
+
   it('leads the headline with the target role', () => {
     expect(AUTHOR_HEADLINE).toBe(
       'Lead Level Designer · Game Designer · Producer',

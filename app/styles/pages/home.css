@@ -7,8 +7,9 @@
    HERO
    Full bleed: the sizzle loop of my levels runs edge to edge behind the
    name, under a dark veil. The hero reads the same in both themes, so it
-   takes the dark palette in light mode too (dark-mode.css). Type holds
-   the bottom left; the portrait stands beside it on wide screens.
+   takes the dark palette in light mode too (dark-mode.css). The portrait
+   comes first, at the left; the name runs beside it on one line, with
+   everything else under the name.
    The hero itself sits on the page's grid, right under the header (the
    home page drops its top padding, page.css); only the loop runs out to
    the window's edges.
@@ -26,20 +27,20 @@
   text-align: left;
 }
 
-.hero-grid,
-.hero-cta {
+.hero-grid {
   position: relative;
   z-index: 1;
 }
 
-/* The page's columns: the text takes 8 of 12 and the portrait the last 3
-   from 1024 px, 4 and 2 of 6 from 640 px. On phones the portrait, one
-   column wide, goes above the name. */
+/* The page's columns: the portrait takes the first 3 of 12 from 1024 px
+   and 2 of 6 from 640 px, the text the rest, top-aligned so the name sits
+   level with the portrait. On phones the portrait, one column wide, goes
+   above the name. */
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
   gap: 1.25rem var(--grid-gutter);
-  align-items: end;
+  align-items: start;
 }
 
 .hero-primary {
@@ -49,31 +50,33 @@
 
 @media (min-width: 640px) {
   .hero-primary {
-    grid-column: 1 / span 4;
+    grid-column: 3 / -1;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-primary {
-    grid-column: 1 / span 8;
+    grid-column: 4 / -1;
   }
 }
 
-/* Name */
+/* Name: on one line, as wide as the text's columns. The title is the
+   container, so the name scales with them: the full name runs about
+   12.5 ems wide at the display face (12.8 leaves a little slack), and stops at the display size. */
 .hero-title {
+  container-type: inline-size;
   margin: 0 0 1rem;
 }
 
 .hero-name {
   display: block;
-  max-width: 12ch;
   font-family: var(--font-display);
-  font-size: var(--text-display);
+  font-size: min(var(--text-display), 100cqi / 12.8);
   font-weight: var(--font-weight-black);
   letter-spacing: var(--tracking-display);
   line-height: var(--leading-display);
   color: var(--color-fg-bold);
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 /* Headline: the three roles, set as a label under the name. */
@@ -175,7 +178,7 @@
   color: var(--color-fg-bold);
 }
 
-/* CTA */
+/* CTA: the last thing in the text's columns. */
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
@@ -194,7 +197,6 @@
 .hero-portrait {
   position: relative;
   grid-column: 1 / span 1;
-  order: -1;
   padding: 0.4rem;
   border: var(--rule) solid var(--color-border-alt);
   background: var(--color-bg);
@@ -220,14 +222,13 @@
 
 @media (min-width: 640px) {
   .hero-portrait {
-    grid-column: 5 / span 2;
-    order: 0;
+    grid-column: 1 / span 2;
   }
 }
 
 @media (min-width: 1024px) {
   .hero-portrait {
-    grid-column: 10 / span 3;
+    grid-column: 1 / span 3;
   }
 }
 
@@ -303,14 +304,11 @@
    HERO: RESPONSIVE
    ======================================== */
 
-@media (min-width: 640px) and (max-width: 1023px) {
-  .hero-name {
-    max-width: 10ch;
-  }
-}
-
 /* Stacked: the portrait goes above the name, small enough that the name
-   and headline still make the first screen. */
+   and headline still make the first screen. One line would leave the name
+   too small here, so it takes two, the surnames together on the second:
+   sized so they just fit (8.2 ems), which leaves no room for the first
+   name too. */
 @media (max-width: 639px) {
   .hero {
     min-height: 0;
@@ -318,7 +316,9 @@
   }
 
   .hero-name {
-    max-width: none;
+    font-size: min(var(--text-display), 100cqi / 8.5);
+    white-space: normal;
+    text-wrap: balance;
   }
 
   .hero-tagline {
@@ -429,8 +429,11 @@
 
 /* What I bring — the design philosophy, then three columns. Upright:
    Bricolage has no italic, and a slanted copy of it reads as a glitch. */
+.home-section--strengths {
+  container-type: inline-size;
+}
+
 .home-philosophy {
-  max-width: 40ch;
   margin: 0 0 2rem;
   padding-left: 1rem;
   border-left: var(--rule-strong) solid var(--color-accent);
@@ -441,6 +444,16 @@
   line-height: var(--leading-snug);
   color: var(--color-fg-bold);
   text-wrap: balance;
+}
+
+/* From 1024 px, on one line across the section: sized to the Spanish
+   line, the longer one at about 48.3 ems (49 leaves a little slack),
+   less the rule and its padding. */
+@media (min-width: 1024px) {
+  .home-philosophy {
+    font-size: min(var(--text-xl), (100cqi - 1rem - var(--rule-strong)) / 49);
+    white-space: nowrap;
+  }
 }
 
 .home-strengths-list {
@@ -476,6 +489,23 @@
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   color: var(--color-fg);
+}
+
+/* Colleagues: each quote three columns wide, on the page's grid: four to
+   a row from 1024 px, two from 640 px, one on phones. */
+.home-testimonials {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: 2.5rem var(--grid-gutter);
+}
+
+.home-testimonials .testimonial {
+  grid-column: span 3;
+  max-width: none;
+}
+
+.home-testimonials .testimonial-quote p {
+  font-size: var(--text-base);
 }
 
 @media (max-width: 1023px) {
