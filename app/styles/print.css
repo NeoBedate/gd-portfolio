@@ -17,6 +17,16 @@
     --color-fg: #000;
     --color-fg-bold: #000;
     --color-fg-light: #333;
+    --color-fg-muted: rgba(0, 0, 0, 0.55);
+    /* Dark mode sets these apart from the colours above, so a page printed
+       from it came out in near-white text. */
+    --color-text: #000;
+    --color-text-dim: #333;
+    --color-control-border: #555;
+    --color-accent-fill: #000;
+    --color-on-accent: #fff;
+    --color-metric-no: #c4323a;
+    --color-metric-roots: #8a5a2b;
     --color-accent: #000;
     --color-accent-hover: #000;
     --color-signal: #000;
@@ -209,5 +219,88 @@
   img {
     max-width: 100% !important;
     filter: grayscale(1) !important;
+  }
+
+  /* ----------------------------------------
+     CASE STUDIES
+     A case study prints as a document in one column: the facts, the role
+     and the lists, then each section's text over its pictures, maps and
+     charts. The ways around the site and the media's controls stay on
+     screen. The pictures keep their colour: the maps' keys and captions
+     name colours ("red marks…").
+     ---------------------------------------- */
+
+  .case-study-nav,
+  .case-study-footer,
+  .case-study-walkthrough-jump,
+  .case-study-walkthrough-versions,
+  .game-detail-play-btn,
+  .case-study-walkthrough-poster .game-detail-play-btn-icon,
+  .media-controls,
+  .before-after-divider,
+  .before-after-range,
+  .lightbox {
+    display: none !important;
+  }
+
+  .case-study img,
+  .case-study video {
+    filter: none !important;
+  }
+
+  /* A video prints its poster, without the player's buttons over it. */
+  .case-study video::-webkit-media-controls {
+    display: none !important;
+  }
+
+  .case-study-title {
+    font-size: 22pt;
+  }
+
+  .case-study .game-detail-section-title {
+    font-size: 15pt;
+  }
+
+  /* A section's own picture stays within half a page. */
+  .case-study .game-detail-section-taskImage img {
+    width: auto;
+    max-height: 120mm;
+    margin-inline: auto;
+  }
+
+  /* The pairs of clips print side by side, each as its poster. */
+  .case-study .game-detail-section-gifs {
+    flex-direction: row;
+  }
+
+  .case-study .game-detail-section-gifs a {
+    width: calc((100% - var(--gallery-gap)) / 2);
+  }
+
+  /* The walkthrough can't play on paper: say where it is. */
+  .case-study-video-caption a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-family: var(--font-mono);
+    font-size: 8pt;
+  }
+
+  /* Keep each picture with its caption, and each card, chart and map
+     whole, wherever the page allows. */
+  .case-study figure,
+  .case-study-facts-group,
+  .case-study-card,
+  .case-study-map-row-maps > *,
+  .beat-chart,
+  .pipeline-chart,
+  .camera-diagram,
+  .metrics-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .case-study h2,
+  .case-study h3 {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 }
