@@ -12,17 +12,14 @@
    everything else under the name.
    The hero itself sits on the page's grid, right under the header (the
    home page drops its top padding, page.css); only the loop runs out to
-   the window's edges.
+   the window's edges. It's as tall as what it holds, plus a little of the
+   loop above the name.
    ======================================== */
 
 .hero {
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: clamp(36rem, 84svh, 52rem);
-  padding: 7rem 0 2.5rem;
+  padding: 3rem 0 2.5rem;
   color: var(--color-text);
   text-align: left;
 }
@@ -311,7 +308,6 @@
    name too. */
 @media (max-width: 639px) {
   .hero {
-    min-height: 0;
     padding: 2.5rem 0 2rem;
   }
 
