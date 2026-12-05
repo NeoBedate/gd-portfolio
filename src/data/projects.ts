@@ -1486,7 +1486,7 @@ const data: ProjectDetails[] = [
     summary:
       'I doubled as Game Designer and Producer while taking the production home and pushing through the COVID Pandemic. I handled localization, project tasks, external client meetings, UI tasks and, with another designer, level design.',
     highlights: [
-      'Built production workflows and led day to day operations within the team, managing milestones and reporting to internal and external stakeholders.',
+      'Built production workflows and led day-to-day operations within the team, managing milestones and reporting to internal and external stakeholders.',
       'Mentored artists and game designers alike, built trust with the Art & Code teams and helped to nurture a healthy culture within the company.',
       'Shared level design with another designer, and took ownership of the world map: developed the feature from concept to final implementation.',
       'Created several traversal puzzles, animals and collectibles, populating the world map.',
