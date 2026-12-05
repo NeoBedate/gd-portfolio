@@ -11,12 +11,12 @@ import {
 } from 'react';
 
 import { ChevronDownIcon } from '@/components/Icons';
-import { t } from '@/data/i18n/ui';
 import profile from '@/data/profile.json';
 import { type Route, routeHref, routeLabel } from '@/data/routes';
 import { useScrollLock } from '@/hooks/useScrollLock';
 import { LANG_TAG, langFromPath, localizePath, stripLang } from '@/lib/i18n';
 import { isActiveRoute } from '@/lib/routes';
+import { t } from '@/lib/ui';
 import { AUTHOR_NAME } from '@/lib/utils';
 
 import CvButton from './CvButton';

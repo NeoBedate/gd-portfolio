@@ -1,13 +1,12 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
-
+import { cvDownloadsFor } from '@/content/cv';
 import { analyticsEvents } from '@/data/analytics';
 import contacts from '@/data/contact';
-import { cvDownloadsFor } from '@/data/cv';
-import { t } from '@/data/i18n/ui';
 import { navRoutes, routeHref, routeLabel } from '@/data/routes';
 import { getAllDevlogEntries } from '@/lib/devlog';
 import { DATE_LOCALE, type Lang, localizePath } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 import { AUTHOR_NAME, AUTHOR_ROLE, SITE_UPDATED } from '@/lib/utils';
 
 import { MAIN_CONTENT_ID } from './mainContent';

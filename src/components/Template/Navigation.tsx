@@ -2,10 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { t } from '@/data/i18n/ui';
 import { navRoutes, routeHref, routeLabel } from '@/data/routes';
 import { LANG_TAG, langFromPath, stripLang } from '@/lib/i18n';
 import { isActiveRoute } from '@/lib/routes';
+import { t } from '@/lib/ui';
 
 import CvButton from './CvButton';
 import HomePlate from './HomePlate';

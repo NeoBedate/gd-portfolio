@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import type { CompanyDetails } from '@/data/companies';
-import type { ProjectDetails } from '@/data/projects';
+import type { CompanyDetails } from '@/content/en/experience';
+import type { ProjectDetails } from '@/content/en/projects';
 
 import Job, { shortMonthYear } from '../../Experience/Resume/Job';
 

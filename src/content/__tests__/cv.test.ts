@@ -2,9 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
-
-import companies from '../companies';
 import { cvDownloads, cvDownloadsFor, cvTools, cvVariants } from '../cv';
+import { companies } from '../en/experience';
 
 const PUBLIC_DIR = path.join(process.cwd(), 'public');
 
@@ -52,7 +51,7 @@ describe('CV data', () => {
       expect(cv.fileName).toMatch(
         new RegExp(`^Santiago-Rodriguez-Bedate_[A-Za-z-]+_CV${suffix}\\.pdf$`),
       );
-      // Run `npm run cv` after editing src/data/cv.ts.
+      // Run `npm run cv` after editing src/content/cv.ts.
       expect(publicFileExists(cv.href)).toBe(true);
     }
   });

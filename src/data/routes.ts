@@ -1,5 +1,5 @@
-import { t } from '@/data/i18n/ui';
 import { type Lang, localizePath } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 import { AUTHOR_NAME } from '@/lib/utils';
 
 type NavKey =

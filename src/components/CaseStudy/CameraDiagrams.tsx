@@ -1,4 +1,4 @@
-import type { CameraDiagrams as DiagramsData } from '@/data/projects';
+import type { CameraDiagrams as DiagramsData } from '@/content/en/projects';
 
 /*
  * Two schematic drawings, each on a 320 × 196 canvas: how a shot is framed

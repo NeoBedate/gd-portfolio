@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { cvDownloadsFor } from '@/data/cv';
+import { cvDownloadsFor } from '@/content/cv';
 
 import Navigation from '../../Template/Navigation';
 

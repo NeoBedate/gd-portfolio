@@ -7,7 +7,7 @@ import MetricsSheet, {
   stripsFor,
 } from '@/components/CaseStudy/MetricsSheet';
 import CaseStudyPage from '@/components/Pages/CaseStudyPage';
-import type { MetricsSheet as SheetData } from '@/data/projects';
+import type { MetricsSheet as SheetData } from '@/content/en/projects';
 
 const sheet: SheetData = {
   title: 'Level metrics',

@@ -1,8 +1,18 @@
 /**
- * Spanish version of `../about.ts`. The `# Intro` heading is structural
+ * Spanish version of `../en/about.ts`. The `# Intro` heading is structural
  * (it is never shown), so it stays in English. The section titles are
  * mapped to their layouts in `src/components/About/Sections.tsx`.
  */
+
+import profile from '@/data/profile.json';
+import { AUTHOR_NAME } from '@/lib/utils';
+
+import type { AboutText } from '../en/about';
+
+export const about: AboutText = {
+  title: 'Sobre mí',
+  description: `Conoce a ${AUTHOR_NAME}: ${profile.role_01}, ${profile.role_02} y ${profile.role_03} en Madrid, España.`,
+};
 
 export const aboutMarkdown = `
 # Intro

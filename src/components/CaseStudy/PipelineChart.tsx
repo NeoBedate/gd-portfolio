@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react';
 
-import type { PipelineChart as ChartData, PipelineTask } from '@/data/projects';
+import type {
+  PipelineChart as ChartData,
+  PipelineTask,
+} from '@/content/en/projects';
 
 /** Days between gridlines on the scale. */
 const TICK_DAYS = 5;

@@ -1,29 +1,30 @@
 /**
- * Page content in the language of the page. English is the source; the
- * Spanish files in `es/` hold only the text, and anything they leave out
- * falls back to English.
+ * Page content in the language of the page. English is the source
+ * (`src/content/en/`); the Spanish files (`src/content/es/`) hold only the
+ * text, and anything they leave out falls back to English.
  */
 
-import type { Lang } from '@/lib/i18n';
-
-import { aboutMarkdown as aboutEn } from './about';
-import type { CompanyDetails } from './companies';
-import { aboutMarkdown as aboutEs } from './es/about';
+import { aboutMarkdown as aboutEn } from '@/content/en/about';
+import type {
+  CompanyDetails,
+  Course,
+  SkillGroup,
+} from '@/content/en/experience';
+import * as homeEn from '@/content/en/home';
+import openToWorkEn, { type OpenToWork } from '@/content/en/openToWork';
+import type { ProjectDetails } from '@/content/en/projects';
+import { aboutMarkdown as aboutEs } from '@/content/es/about';
 import {
   companyDescriptions,
   courseTitles,
   skillGroupNames,
   skillNames,
   toolCategories,
-} from './es/experience';
-import * as homeEs from './es/home';
-import openToWorkEs from './es/openToWork';
-import projectsEs from './es/projects';
-import type { Course } from './experience/courses';
-import type { SkillGroup } from './experience/skills';
-import * as homeEn from './home';
-import openToWorkEn, { type OpenToWork } from './openToWork';
-import type { ProjectDetails } from './projects';
+} from '@/content/es/experience';
+import * as homeEs from '@/content/es/home';
+import openToWorkEs from '@/content/es/openToWork';
+import projectsEs from '@/content/es/projects';
+import type { Lang } from '@/lib/i18n';
 
 export function homeContent(lang: Lang) {
   const {

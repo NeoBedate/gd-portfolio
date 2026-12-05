@@ -1,6 +1,6 @@
-import { t } from '@/data/i18n/ui';
-import type { ProjectLink, Walkthrough } from '@/data/projects';
+import type { ProjectLink, Walkthrough } from '@/content/en/projects';
 import type { Lang } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 interface ProjectLinksProps {
   links: ProjectLink[];

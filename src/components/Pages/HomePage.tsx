@@ -7,16 +7,12 @@ import WhatIBring from '@/components/Home/WhatIBring';
 import { SchemaGraph } from '@/components/Schema';
 import Hero from '@/components/Template/Hero';
 import PageWrapper from '@/components/Template/PageWrapper';
+import { description as SITE_DESCRIPTION } from '@/content/en/home';
+import { description as SITE_DESCRIPTION_ES } from '@/content/es/home';
 import { LANG_TAG, type Lang, OG_LOCALE } from '@/lib/i18n';
 import { pageAlternates, sharedOpenGraph } from '@/lib/metadata';
 import { profilePageNode, SITE_URL } from '@/lib/schema';
-import {
-  AUTHOR_NAME,
-  AUTHOR_ROLE,
-  SITE_DESCRIPTION,
-  SITE_DESCRIPTION_ES,
-  SITE_NAME,
-} from '@/lib/utils';
+import { AUTHOR_NAME, AUTHOR_ROLE, SITE_NAME } from '@/lib/utils';
 
 export function homeMetadata(lang: Lang): Metadata {
   // The English homepage builds its openGraph in the root layout, so it only

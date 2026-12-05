@@ -3,23 +3,17 @@ import type { Metadata } from 'next';
 import ProjectList from '@/components/Projects/ProjectList';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
-import { t } from '@/data/i18n/ui';
-import { localizeProject } from '@/data/localized';
-import data from '@/data/projects';
+import data from '@/content/en/projects';
 import { LANG_TAG, type Lang, localizePath } from '@/lib/i18n';
+import { localizeProject } from '@/lib/localized';
 import { createPageMetadata } from '@/lib/metadata';
 import { breadcrumbNode, collectionPageNode, SITE_URL } from '@/lib/schema';
-
-/** Shown in search results and link previews, so it names the games. */
-const DESCRIPTION: Record<Lang, string> = {
-  en: "Level design and production on 3 console games: TMNT: Mutants Unleashed, DreamWorks Dragons: Legends of the Nine Realms and DreamWorks Spirit: Lucky's Big Adventure.",
-  es: "Diseño de niveles y producción en 3 juegos de consola: TMNT: Mutants Unleashed, DreamWorks Dragons: Legends of the Nine Realms y DreamWorks Spirit: Lucky's Big Adventure.",
-};
+import { t } from '@/lib/ui';
 
 export function portfolioMetadata(lang: Lang): Metadata {
   return createPageMetadata({
     title: t(lang).portfolio.title,
-    description: DESCRIPTION[lang],
+    description: t(lang).portfolio.description,
     path: '/portfolio/',
     lang,
   });
@@ -40,7 +34,7 @@ export default function PortfolioPage({ lang }: { lang: Lang }) {
           collectionPageNode({
             url,
             name: text.portfolio.title,
-            description: DESCRIPTION[lang],
+            description: text.portfolio.description,
             hasBreadcrumb: true,
             inLanguage: lang === 'en' ? undefined : LANG_TAG[lang],
           }),

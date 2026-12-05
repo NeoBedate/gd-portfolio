@@ -2,9 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
+
+import { categories } from '@/data/experience/tools';
 import { TRANSLATED_PATHS } from '@/lib/i18n';
-import { aboutMarkdown as aboutEn } from '../about';
-import companies from '../companies';
+import { localizeProject } from '@/lib/localized';
+
+import { aboutMarkdown as aboutEn } from '../en/about';
+import { companies, courses, skillGroups } from '../en/experience';
+import * as homeEn from '../en/home';
+import openToWorkEn from '../en/openToWork';
+import projects from '../en/projects';
 import { aboutMarkdown as aboutEs } from '../es/about';
 import {
   companyDescriptions,
@@ -16,13 +23,6 @@ import {
 import * as homeEs from '../es/home';
 import openToWorkEs from '../es/openToWork';
 import projectsEs from '../es/projects';
-import courses from '../experience/courses';
-import skillGroups from '../experience/skills';
-import { categories } from '../experience/tools';
-import * as homeEn from '../home';
-import { localizeProject } from '../localized';
-import openToWorkEn from '../openToWork';
-import projects from '../projects';
 
 /**
  * The Spanish files hold only text, keyed to the English data. These tests

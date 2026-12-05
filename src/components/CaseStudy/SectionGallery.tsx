@@ -9,9 +9,9 @@ import {
   PreviousIcon,
 } from '@/components/Icons';
 import ProjectMedia from '@/components/Projects/ProjectMedia';
-import { t } from '@/data/i18n/ui';
 import { useLang } from '@/hooks/useLang';
 import { isVideo } from '@/lib/media';
+import { t } from '@/lib/ui';
 
 import { LightboxLink } from './Lightbox';
 

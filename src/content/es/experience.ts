@@ -1,11 +1,36 @@
 /**
- * Spanish text for the Experience page: company descriptions, course
- * titles, tool categories and skills. Keyed by the ids and names the English data
- * uses, so the English files stay the single source for everything else
- * (dates, logos, links). Job titles and degree names stay in English.
+ * The Experience page in Spanish: the Spanish version of
+ * `../en/experience.ts`, in the same order. Only the words are here; the
+ * company descriptions, skills and courses are keyed by the ids and names
+ * the English file uses, so dates, logos and links are edited there. Job
+ * titles and degree names stay in English.
  */
 
-/** Company descriptions, by id in `../companies.ts`. */
+import profile from '@/data/profile.json';
+import { AUTHOR_NAME } from '@/lib/utils';
+
+import type { ExperienceText } from '../en/experience';
+
+export const experience: ExperienceText = {
+  title: 'Experiencia',
+  description: `Trayectoria completa de ${AUTHOR_NAME}: AHEARTFULOFGAMES, CEU San Pablo, U-TAD, Gamelearn, Unusual Wonder.`,
+  summary: [
+    'Diseño espacios de acción para juegos de consola: traversal, arenas de combate y cámaras.',
+    `En mis ${profile.professionalYears} años en la industria he lanzado 3 juegos de consola con licencias de DreamWorks y Nickelodeon (publicados por Outright Games), y dirigí el equipo de diseño de niveles que entregó los 40 niveles de TMNT: Mutants Unleashed. En AHEARTFULOFGAMES tuve un doble rol en diseño y producción, de los pipelines en Jira al día a día con clientes externos, mientras el estudio crecía de 6 a 31 personas.`,
+    'También he enseñado diseño de videojuegos en la universidad a más de 300 alumnos, y ahora hago consultoría de diseño de juego y de niveles en un juego de acción 3D sin anunciar (bajo NDA).',
+  ],
+  skills: 'Habilidades',
+  tools: 'Herramientas',
+  resume: 'Trayectoria',
+  education: 'Formación',
+  courses: 'Asignaturas',
+  coursesTitle: 'Asignaturas impartidas',
+  credits: 'Créditos completos en MobyGames',
+  present: 'Actualidad',
+  code: 'Código',
+};
+
+/** Company descriptions, by id in `../en/experience.ts`. */
 export const companyDescriptions: Record<string, string> = {
   '07_freelance':
     'Consultoría en un juego de acción 3D sin anunciar, bajo NDA.',
@@ -23,35 +48,14 @@ export const companyDescriptions: Record<string, string> = {
     'Una comunidad informal de aspirantes a desarrolladores que se juntaron para pasarlo bien y aprender a hacer juegos, en paralelo a los otros trabajos que tuve en esa época.',
 };
 
-/** Course titles, by course code in `../experience/courses.ts`. */
-export const courseTitles: Record<string, string> = {
-  DIVI_2_1_DVI: 'Mecánicas de Juego (I)',
-  DIVI_2_A_PII: 'Proyectos II',
-  DIVI_3_1_DNP: 'Diseño para Nuevas Plataformas',
-  DIPI_4_2_PA: 'IA para Game Designers',
-  DIVI_1_1_F2D3D: 'Diseño de Juegos 2D',
-  DIVI_3_B_PVI: 'Proyectos VI',
-  MA_GD_GM: 'Mecánicas de Juego',
-};
-
-/** Tool category labels, by the English category name. */
-export const toolCategories: Record<string, string> = {
-  Art: 'Arte',
-  'Game Engines': 'Motores de juego',
-  Languages: 'Lenguajes',
-  Productivity: 'Productividad',
-  'Project Management': 'Gestión de proyectos',
-  'Version Control': 'Control de versiones',
-};
-
-/** Skill group names, by the English name in `../experience/skills.ts`. */
+/** Skill group names, by the English name in `../en/experience.ts`. */
 export const skillGroupNames: Record<string, string> = {
   'Level Design': 'Diseño de niveles',
   Production: 'Producción',
   Leadership: 'Liderazgo',
 };
 
-/** Skills, by their English name in `../experience/skills.ts`. */
+/** Skills, by their English name in `../en/experience.ts`. */
 export const skillNames: Record<string, string> = {
   Traversal: 'Traversal',
   'Combat arenas': 'Arenas de combate',
@@ -73,4 +77,25 @@ export const skillNames: Record<string, string> = {
   Mentoring: 'Mentoría',
   Teaching: 'Docencia',
   Communication: 'Comunicación',
+};
+
+/** Course titles, by course code in `../en/experience.ts`. */
+export const courseTitles: Record<string, string> = {
+  DIVI_2_1_DVI: 'Mecánicas de Juego (I)',
+  DIVI_2_A_PII: 'Proyectos II',
+  DIVI_3_1_DNP: 'Diseño para Nuevas Plataformas',
+  DIPI_4_2_PA: 'IA para Game Designers',
+  DIVI_1_1_F2D3D: 'Diseño de Juegos 2D',
+  DIVI_3_B_PVI: 'Proyectos VI',
+  MA_GD_GM: 'Mecánicas de Juego',
+};
+
+/** Tool category labels, by the English category name. */
+export const toolCategories: Record<string, string> = {
+  Art: 'Arte',
+  'Game Engines': 'Motores de juego',
+  Languages: 'Lenguajes',
+  Productivity: 'Productividad',
+  'Project Management': 'Gestión de proyectos',
+  'Version Control': 'Control de versiones',
 };

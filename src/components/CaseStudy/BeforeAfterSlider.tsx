@@ -1,10 +1,9 @@
 'use client';
 
 import { type CSSProperties, useState } from 'react';
-
-import { t } from '@/data/i18n/ui';
-import type { Comparison } from '@/data/projects';
+import type { Comparison } from '@/content/en/projects';
 import { useLang } from '@/hooks/useLang';
+import { t } from '@/lib/ui';
 
 interface BeforeAfterSliderProps {
   comparison: Comparison;

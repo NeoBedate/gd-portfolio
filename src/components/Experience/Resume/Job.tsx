@@ -3,11 +3,11 @@ import Markdown from 'markdown-to-jsx';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import type { CompanyDetails } from '@/data/companies';
+import type { CompanyDetails } from '@/content/en/experience';
+import type { ProjectDetails } from '@/content/en/projects';
 import type { StudioJob } from '@/data/experience/work';
-import { t } from '@/data/i18n/ui';
-import type { ProjectDetails } from '@/data/projects';
 import { DATE_LOCALE, type Lang, localizePath } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 interface JobProps {
   id: StudioJob;

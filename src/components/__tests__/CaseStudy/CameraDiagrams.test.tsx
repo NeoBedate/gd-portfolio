@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import CameraDiagrams from '@/components/CaseStudy/CameraDiagrams';
 import CaseStudyPage from '@/components/Pages/CaseStudyPage';
-import type { CameraDiagrams as DiagramsData } from '@/data/projects';
+import type { CameraDiagrams as DiagramsData } from '@/content/en/projects';
 
 const diagrams: DiagramsData = {
   title: 'Camera setup',

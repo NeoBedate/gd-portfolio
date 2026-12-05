@@ -5,11 +5,11 @@ import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 import PortfolioCard from '@/components/Projects/PortfolioCard';
-import { t } from '@/data/i18n/ui';
-import type { ProjectDetails } from '@/data/projects';
+import type { ProjectDetails } from '@/content/en/projects';
 import { useLang } from '@/hooks/useLang';
 import { caseStudyPath, legacyHash } from '@/lib/caseStudyLinks';
 import { localizePath } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 export interface ProjectsListWrap {
   /** The selected projects, already in the page's language. */

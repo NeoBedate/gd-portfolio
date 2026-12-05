@@ -1,8 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
+import { cvDownloadsFor } from '@/content/cv';
 import { analyticsEvents } from '@/data/analytics';
-import { cvDownloadsFor } from '@/data/cv';
 import { LANGS } from '@/lib/i18n';
 
 import ContactIcons from '../../Contact/ContactIcons';

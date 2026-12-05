@@ -1,9 +1,8 @@
 import Link from 'next/link';
-
-import { t } from '@/data/i18n/ui';
-import { localizeProject } from '@/data/localized';
 import { type CaseStudyProject, caseStudyPath } from '@/lib/caseStudies';
 import { type Lang, localizePath } from '@/lib/i18n';
+import { localizeProject } from '@/lib/localized';
+import { t } from '@/lib/ui';
 
 interface CaseStudyNavProps {
   /** The case study the right-hand button leads to. */

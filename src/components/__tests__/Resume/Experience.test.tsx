@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import companies from '@/data/companies';
+import { companies } from '@/content/en/experience';
 import work from '@/data/experience/work';
 import profile from '@/data/profile.json';
 

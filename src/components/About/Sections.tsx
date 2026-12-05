@@ -80,7 +80,7 @@ const sectionVariants: Record<string, string> = {
   'Life inspirations': 'about-section--compact',
   'I get around': 'about-section--compact',
   'Websites from People I Admire': LINKS_VARIANT,
-  // The same sections in Spanish (src/data/es/about.ts).
+  // The same sections in Spanish (src/content/es/about.ts).
   'Mis batallitas': 'about-section--log',
   'Más allá de los videojuegos': 'about-section--compact',
   'Lo que me inspira': 'about-section--compact',

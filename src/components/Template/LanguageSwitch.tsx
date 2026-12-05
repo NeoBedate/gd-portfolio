@@ -2,9 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
-import { t } from '@/data/i18n/ui';
 import { LANG_TAG, LANGS, langFromPath, switchLangPath } from '@/lib/i18n';
+import { t } from '@/lib/ui';
 
 /**
  * EN ES as one switch: the lit block marks the page's language, and a click

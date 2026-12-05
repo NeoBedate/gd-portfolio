@@ -1,6 +1,6 @@
-/** Spanish version of `../openToWork.ts`. Job titles stay in English. */
+/** Spanish version of `../en/openToWork.ts`. Job titles stay in English. */
 
-import type { OpenToWork } from '../openToWork';
+import type { OpenToWork } from '../en/openToWork';
 
 const openToWork: OpenToWork = {
   roles: 'Puestos de Senior/Lead Level Design, Game Design y Producción',

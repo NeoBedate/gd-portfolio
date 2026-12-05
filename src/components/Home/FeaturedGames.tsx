@@ -1,10 +1,9 @@
 import Link from 'next/link';
-
-import { t } from '@/data/i18n/ui';
-import { homeContent, localizeProject } from '@/data/localized';
-import projects from '@/data/projects';
+import projects from '@/content/en/projects';
 import { caseStudyPath } from '@/lib/caseStudies';
 import { type Lang, localizePath } from '@/lib/i18n';
+import { homeContent, localizeProject } from '@/lib/localized';
+import { t } from '@/lib/ui';
 
 export default function FeaturedGames({ lang = 'en' }: { lang?: Lang }) {
   const text = t(lang).home;

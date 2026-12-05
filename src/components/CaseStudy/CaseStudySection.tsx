@@ -2,7 +2,7 @@ import ProjectMedia from '@/components/Projects/ProjectMedia';
 import type {
   AnnotatedMap as AnnotatedMapData,
   ProjectResponsibilities,
-} from '@/data/projects';
+} from '@/content/en/projects';
 
 import AnnotatedMap from './AnnotatedMap';
 import BeatChart from './BeatChart';

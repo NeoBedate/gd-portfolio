@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import AnnotatedMap, { anchorOf } from '@/components/CaseStudy/AnnotatedMap';
-import type { AnnotatedMap as MapData } from '@/data/projects';
+import type { AnnotatedMap as MapData } from '@/content/en/projects';
 
 const map: MapData = {
   image: '/map.webp',

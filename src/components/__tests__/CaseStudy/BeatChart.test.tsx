@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import BeatChart, { clock, ticksFor } from '@/components/CaseStudy/BeatChart';
-import type { BeatChart as ChartData } from '@/data/projects';
+import type { BeatChart as ChartData } from '@/content/en/projects';
 
 const chart: ChartData = {
   title: 'A mission, beat by beat',

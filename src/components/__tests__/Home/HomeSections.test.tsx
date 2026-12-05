@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { featuredGames, philosophy, stats, strengths } from '@/data/home';
-import projects from '@/data/projects';
+import { featuredGames, philosophy, stats, strengths } from '@/content/en/home';
+import projects from '@/content/en/projects';
 
 import FeaturedGames from '../../Home/FeaturedGames';
 import NumbersStrip from '../../Home/NumbersStrip';

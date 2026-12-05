@@ -6,15 +6,10 @@ import Analytics from '@/components/Template/Analytics';
 import Navigation from '@/components/Template/Navigation';
 import ScrollToTop from '@/components/Template/ScrollToTop';
 import SkipLink from '@/components/Template/SkipLink';
+import { description as SITE_DESCRIPTION } from '@/content/en/home';
 import { getAllDevlogEntries } from '@/lib/devlog';
 import { sharedOpenGraph } from '@/lib/metadata';
-import {
-  AUTHOR_NAME,
-  AUTHOR_ROLE,
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_URL,
-} from '@/lib/utils';
+import { AUTHOR_NAME, AUTHOR_ROLE, SITE_NAME, SITE_URL } from '@/lib/utils';
 import { bricolage, jetbrainsMono } from './fonts';
 import './tailwind.css';
 

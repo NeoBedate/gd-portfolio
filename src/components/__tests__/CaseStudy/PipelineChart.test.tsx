@@ -6,7 +6,9 @@ import PipelineChart, {
   scaleTicks,
 } from '@/components/CaseStudy/PipelineChart';
 import CaseStudyPage from '@/components/Pages/CaseStudyPage';
-import projects, { type PipelineChart as ChartData } from '@/data/projects';
+import projects, {
+  type PipelineChart as ChartData,
+} from '@/content/en/projects';
 
 const chart: ChartData = {
   title: 'One level',

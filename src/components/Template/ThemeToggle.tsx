@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { MoonIcon, SunIcon } from '@/components/Icons';
-import { t } from '@/data/i18n/ui';
 import { useLang } from '@/hooks/useLang';
+import { t } from '@/lib/ui';
 
 export default function ThemeToggle() {
   const text = t(useLang()).theme;

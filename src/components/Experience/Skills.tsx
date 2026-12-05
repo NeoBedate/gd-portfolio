@@ -1,7 +1,7 @@
-import type { SkillGroup } from '@/data/experience/skills';
-import { t } from '@/data/i18n/ui';
-import { localizeSkillGroups } from '@/data/localized';
+import type { SkillGroup } from '@/content/en/experience';
 import type { Lang } from '@/lib/i18n';
+import { localizeSkillGroups } from '@/lib/localized';
+import { t } from '@/lib/ui';
 
 import SectionHeading from './SectionHeading';
 

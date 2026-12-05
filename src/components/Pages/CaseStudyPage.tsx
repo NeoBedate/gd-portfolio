@@ -18,9 +18,7 @@ import ScreenshotViewer from '@/components/CaseStudy/ScreenshotViewer';
 import { SchemaGraph } from '@/components/Schema';
 import PageWrapper from '@/components/Template/PageWrapper';
 import SectionNav from '@/components/Template/SectionNav';
-import { t } from '@/data/i18n/ui';
-import { localizeProject } from '@/data/localized';
-import type { ProjectDetails } from '@/data/projects';
+import type { ProjectDetails } from '@/content/en/projects';
 import {
   caseStudyPath,
   getCaseStudies,
@@ -28,8 +26,10 @@ import {
   nextCaseStudy,
 } from '@/lib/caseStudies';
 import { LANG_TAG, type Lang, localizePath } from '@/lib/i18n';
+import { localizeProject } from '@/lib/localized';
 import { createPageMetadata, type ShareImage } from '@/lib/metadata';
 import { breadcrumbNode, SITE_URL, webPageNode } from '@/lib/schema';
+import { t } from '@/lib/ui';
 import { AUTHOR_NAME } from '@/lib/utils';
 
 /**

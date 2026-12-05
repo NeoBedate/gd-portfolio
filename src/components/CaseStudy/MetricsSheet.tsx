@@ -1,8 +1,11 @@
 'use client';
 
-import { t } from '@/data/i18n/ui';
-import type { MetricsSheet as SheetData, TraversalMark } from '@/data/projects';
+import type {
+  MetricsSheet as SheetData,
+  TraversalMark,
+} from '@/content/en/projects';
 import { useLang } from '@/hooks/useLang';
+import { t } from '@/lib/ui';
 
 /*
  * The drawing is measured in tiles: platforms 2 tiles wide, with room above

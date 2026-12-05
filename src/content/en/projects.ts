@@ -1,3 +1,9 @@
+/**
+ * Every game on Portfolio and the Archive, in English: the cards, the
+ * case studies and the facts. The Spanish text is `../es/projects.ts`,
+ * by project id; dates, media and links are edited only here.
+ */
+
 export type ProjectLinkKind =
   | 'steam'
   | 'itch'

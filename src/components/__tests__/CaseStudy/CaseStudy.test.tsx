@@ -14,7 +14,7 @@ import CaseStudyPage, {
   caseStudyMetadata,
   caseStudyStaticParams,
 } from '@/components/Pages/CaseStudyPage';
-import type { ProjectDetails, Walkthrough } from '@/data/projects';
+import type { ProjectDetails, Walkthrough } from '@/content/en/projects';
 import { getCaseStudies, nextCaseStudy } from '@/lib/caseStudies';
 
 const TMNT = 'tmnt-mutants-unleashed';

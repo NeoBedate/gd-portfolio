@@ -1,7 +1,7 @@
 'use client';
 
-import { t } from '@/data/i18n/ui';
 import { useLang } from '@/hooks/useLang';
+import { t } from '@/lib/ui';
 
 import { MAIN_CONTENT_ID } from './mainContent';
 

@@ -12,7 +12,7 @@ import {
   vi,
 } from 'vitest';
 
-import { heroSizzle } from '@/data/home';
+import { heroSizzle } from '@/content/en/home';
 
 import Hero from '../../Template/Hero';
 import HeroSizzle from '../../Template/HeroSizzle';

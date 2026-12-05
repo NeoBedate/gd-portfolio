@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import ArchivePage from '@/components/Pages/ArchivePage';
-import data from '@/data/projects';
+import data from '@/content/en/projects';
 
 const other = data.filter((p) => p.other);
 const learning = data.filter((p) => p.learning);

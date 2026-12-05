@@ -1,6 +1,7 @@
 /**
  * What I'm looking for. Shown in the home hero (short form) and on the
- * Contact page (full form), so both always say the same thing.
+ * Contact page (full form), so both always say the same thing. The
+ * Spanish version is `../es/openToWork.ts`.
  */
 
 export interface OpenToWorkDetail {

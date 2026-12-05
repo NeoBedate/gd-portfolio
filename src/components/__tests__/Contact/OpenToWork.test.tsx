@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import openToWork from '@/data/openToWork';
+import openToWork from '@/content/en/openToWork';
 
 import OpenToWork from '../../Contact/OpenToWork';
 
