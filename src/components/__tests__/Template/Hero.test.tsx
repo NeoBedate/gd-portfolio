@@ -28,6 +28,22 @@ describe('Hero', () => {
     expect(heading).toHaveTextContent(AUTHOR_HEADLINE);
   });
 
+  it('puts the portrait first, then the name with everything under it', () => {
+    render(<Hero />);
+
+    const grid = document.querySelector('.hero-grid') as HTMLElement;
+    const [portrait, primary] = grid.children;
+    expect(portrait).toHaveClass('hero-portrait');
+    expect(primary).toHaveClass('hero-primary');
+    // The name, the intro, Open to work and the buttons share one column.
+    expect([...primary.children].map((child) => child.className)).toEqual([
+      'hero-title',
+      'hero-tagline',
+      'hero-status',
+      'hero-cta',
+    ]);
+  });
+
   it('leads the headline with the target role', () => {
     expect(AUTHOR_HEADLINE).toBe(
       'Lead Level Designer · Game Designer · Producer',
@@ -52,24 +68,24 @@ describe('Hero', () => {
     }
   });
 
-  it('leads with the portfolio, then the CV, then LinkedIn', () => {
+  it('leads with the portfolio, then LinkedIn, then the CV', () => {
     render(<Hero />);
 
     const links = document.querySelectorAll('.hero-cta a');
     expect(links).toHaveLength(3);
 
-    const [portfolio, cv, linkedIn] = links;
+    const [portfolio, linkedIn, cv] = links;
     expect(portfolio).toHaveAttribute('href', '/portfolio');
     expect(portfolio).toHaveClass('button-primary');
-
-    expect(cv).toHaveAttribute('href', cvDownloads[0].href);
-    expect(cv).toHaveAttribute('download');
-    expect(cv).toHaveTextContent(/download cv/i);
 
     const linkedInUrl = contact.find((c) => c.label === 'LinkedIn')?.link;
     expect(linkedIn).toHaveAttribute('href', linkedInUrl);
     expect(linkedIn).toHaveAttribute('target', '_blank');
     expect(linkedIn).toHaveAttribute('rel', 'noopener noreferrer');
+
+    expect(cv).toHaveAttribute('href', cvDownloads[0].href);
+    expect(cv).toHaveAttribute('download');
+    expect(cv).toHaveTextContent(/download cv/i);
   });
 
   it('in Spanish, shows the Spanish text and offers the Spanish CV', () => {
@@ -81,7 +97,7 @@ describe('Hero', () => {
       expect(screen.getByText(item.text)).toBeInTheDocument();
     }
 
-    const [portfolio, cv] = document.querySelectorAll('.hero-cta a');
+    const [portfolio, , cv] = document.querySelectorAll('.hero-cta a');
     expect(portfolio).toHaveAttribute('href', '/es/portfolio');
     expect(cv).toHaveAttribute('href', cvDownloadsFor('es')[0].href);
     expect(cv).toHaveTextContent('Descargar CV (PDF)');

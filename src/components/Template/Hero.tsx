@@ -23,7 +23,13 @@ export default function Hero({ lang = 'en' }: { lang?: Lang }) {
 
   return (
     <section className="hero">
+      {/* The portrait first, then the name and everything under it beside
+          it (home.css). */}
       <div className="hero-grid">
+        <div className="hero-portrait">
+          <ThemePortrait width={256} height={256} priority />
+        </div>
+
         <div className="hero-primary">
           <h1 className="hero-title">
             <span className="hero-name">{profile.name}</span>
@@ -63,40 +69,36 @@ export default function Hero({ lang = 'en' }: { lang?: Lang }) {
               ))}
             </p>
           </div>
-        </div>
 
-        <div className="hero-portrait">
-          <ThemePortrait width={256} height={256} priority />
+          <div className="hero-cta">
+            <Link
+              href={localizePath('/portfolio', lang)}
+              className="button button-primary"
+            >
+              {text.hero.seeWork} <span aria-hidden="true">→</span>
+            </Link>
+            {linkedIn ? (
+              <TrackedLink
+                href={linkedIn.link}
+                className="button button-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+                event={analyticsEvents.linkedIn}
+                eventData={{ from: 'hero' }}
+              >
+                LinkedIn<span className="sr-only"> {text.opensInNewTab}</span>
+              </TrackedLink>
+            ) : null}
+            <CvButton
+              lang={lang}
+              from="hero"
+              className="button button-secondary"
+              tooltipAlign="start"
+            >
+              {text.cv.download}
+            </CvButton>
+          </div>
         </div>
-      </div>
-
-      <div className="hero-cta">
-        <Link
-          href={localizePath('/portfolio', lang)}
-          className="button button-primary"
-        >
-          {text.hero.seeWork} <span aria-hidden="true">→</span>
-        </Link>
-        <CvButton
-          lang={lang}
-          from="hero"
-          className="button button-secondary"
-          tooltipAlign="start"
-        >
-          {text.cv.download}
-        </CvButton>
-        {linkedIn ? (
-          <TrackedLink
-            href={linkedIn.link}
-            className="button button-secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-            event={analyticsEvents.linkedIn}
-            eventData={{ from: 'hero' }}
-          >
-            LinkedIn<span className="sr-only"> {text.opensInNewTab}</span>
-          </TrackedLink>
-        ) : null}
       </div>
 
       {/* Last in the markup so its pause button comes after the CTAs when
