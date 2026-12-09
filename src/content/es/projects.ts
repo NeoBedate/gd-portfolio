@@ -94,8 +94,7 @@ const projects: Record<string, ProjectTranslation> = {
   '13_freelanceNda': {
     name: 'Juego de acción 3D sin anunciar (bajo NDA)',
     highlights: [
-      'Diseño de métricas de traversal, diagramas de flujo de niveles y reglas de blockout para un juego de acción 3D sin anunciar.',
-      'Consultoría de diseño de niveles: creación e implantación de flujos de trabajo para un equipo de 3 level designers.',
+      'Consultoría de Diseño: creación e implantación de flujos de trabajo, al tiempo que diseño métricas de movimiento, diagramas de flujo de niveles y reglas de blockout para un juego de acción 3D sin anunciar.',
     ],
   },
   '12_tmnt': {
@@ -103,7 +102,7 @@ const projects: Record<string, ProjectTranslation> = {
     overview:
       'Un plataformas de acción en el que el jugador controla a las cuatro tortugas ninja y lucha por Nueva York para destapar una conspiración en torno a los "Mewbies" y el caos que están sembrando en la ciudad.',
     summary:
-      'Como Lead, mi tarea era crear espacios de juego centrados en la acción para un juego de más de 10 horas. Por la naturaleza del gameplay, los espacios debían estar diseñados con precisión para varias habilidades de traversal y de combate, así que guie a mi equipo con pautas, procesos, plazos y expectativas claros. Además, ayudé al equipo de Producción a crear nuestro proyecto de Jira y los procesos de toda la producción, un paso clave en un proyecto de 18 meses para 31 personas.',
+      'Como Lead, mi tarea era proporcionar las herramientas para crear espacios de juego centrados en la acción para un juego de más de 10 horas. Por la naturaleza del gameplay, los espacios debían estar diseñados con precisión para varias habilidades de traversal y de combate, así que guié a mi equipo con pautas, procesos, plazos y expectativas claros. Además, ayudé al equipo de Producción a crear nuestro proyecto de Jira y los procesos de toda la producción, un paso clave en el que hasta ese momento iba a ser nuestro proyecto más grande: 18 meses y 31 personas.',
     highlights: [
       'Dirigí un equipo de 4 level designers y el escalado de los flujos de producción para crear 40 niveles.',
       'Diseñé el 30 % de los niveles del juego y supervisé directamente el resto.',
@@ -171,7 +170,7 @@ const projects: Record<string, ProjectTranslation> = {
       {
         task: 'Soluciones de traversal y combate',
         taskExecution: [
-          'Probamos y entregamos niveles como prueba de concepto, sobre todo de <b>traversal y combate</b>. Eso nos llevó a pensar en los niveles principalmente como entidades aisladas, en lugar de conectarlos, y a dejar rastro de esa interconexión solo en los portales.',
+          'Probamos y entregamos niveles como prueba de concepto, sobre todo de traversal y combate. Eso nos llevó a pensar en los niveles principalmente como entidades aisladas, en lugar de conectarlos, y a dejar rastro de esa interconexión solo en los portales.',
           'Nos repartimos los niveles para maximizar la producción y llegar cuanto antes a los 40 niveles. Después, cada uno se ocupó de funcionalidades presentes en todos los niveles: así todos conocían el alcance completo del juego, pero cada uno podía apoyarse en sus puntos fuertes: cámaras, blockouts, creación de arenas, set pieces, etc.',
           'Al mismo tiempo, me encargué personalmente de rehacer algunos niveles desde cero (algunos estaban muy lejos de la calidad esperada tras las primeras pasadas) y empecé a comunicarme a diario con QA: documentando el layout de los niveles; los resultados esperados de las habilidades de traversal y combate y de los props interactivos; y los errores críticos en el flujo del juego.',
           'Tras año y medio, este enfoque mixto de responsabilidades dentro del departamento hizo de nuestro equipo un grupo muy flexible, centrado en unir al estudio tanto en funcionalidades como en contenido, y un pilar de fiabilidad dentro de nuestra estructura corporativa. Entregamos mucho más, y mucho mejor, de lo esperado durante la producción y la postproducción.',
@@ -257,11 +256,12 @@ const projects: Record<string, ProjectTranslation> = {
       {
         task: 'Cámaras',
         taskExecution: [
-          'Optamos por un <b>enfoque híbrido</b> para las cámaras, haciéndolas más cinematográficas sin perder la solidez que pide una acción de ritmo rápido. Podía haber hasta 15 entidades en pantalla compitiendo por la atención del jugador, así que las cámaras tenían un pivote que anclaba el centro de la pantalla mientras ajustábamos a mano los ángulos de cámara, los bordes suaves para el paneo y los niveles de zoom.',
-          'Cada área tenía tantos triggers de cámara como hicieran falta para que el traversal fuera divertido e interesante a la vista, con el rig que mejor le fuera: confiners de Cinemachine, que mantienen la cámara dentro de unos límites, o dolly shots, un carro que sigue un spline. Eso sí, los portales necesitaban un cuidado extra: cada uno tenía dos triggers de cámara, uno para cuando el jugador entra y otro para cuando sale, para que la cámara pudiera guiarlo en los dos sentidos (y sí, probamos cada ruta en ambas direcciones).',
-          'Las arenas, en cambio, no tienen paredes visibles: <b>el borde de la cámara es la pared</b>. Las cámaras de arena toman el relevo de las del área, con una dirección de mirada fija que roza justo los límites de la arena. Teniendo esto en cuenta, una cámara nunca debía sugerir un camino que no existe, así que las superficies por las que el jugador no puede andar se cerraban con colliders y se les daba otro aspecto. Si una cámara mostraba geometría cortada, se añadían más mallas fuera de los límites.',
-          'En espacios pequeños esto resultó todo un reto, ya que mantener la cámara cerca para evitar líos fuera de los límites era primordial. Lo resolvimos jugando con la apertura de las lentes, moviendo menos la cámara y dándonos cierto margen con planos negros que cubrían los espacios vacíos.',
-          'Por último, las cámaras siempre se pensaron con la acción hacia delante en mente. Trazar líneas invisibles que guiaran al jugador hacia el siguiente lugar era de suma importancia, ya que priorizábamos una <b>orientación natural guiada por la cámara</b> frente a la ayuda extradiegética.',
+          'En comparación con anteriores proyectos, en TMNT optamos por un enfoque híbrido para las cámaras, haciéndolas más cinematográficas sin perder la solidez que pide una acción de ritmo rápido. El diseño otorgaba la posibilidad de hasta 15 entidades en pantalla compitiendo por la atención del jugador, así que las cámaras tenían un pivote que anclaba el centro de la pantalla mientras ajustábamos a mano los ángulos de cámara, los bordes suaves y duros para el paneo, y los niveles de zoom.',
+          'Cada área tenía tantos triggers de cámara como hicieran falta para que el traversal fuera divertido e interesante a la vista, con el rig que mejor le fuera: confiners de Cinemachine, que mantienen la cámara dentro de unos límites, o dolly shots, un carro que sigue un spline.',
+          'Sim embargo, los portales eran harina de otro costal y necesitaban más atención: cada uno tenía dos triggers de cámara, uno para cuando el jugador entra y otro para cuando sale, para conseguir un efecto dramático en el plano.',
+          'Las arenas, en cambio, no tienen paredes visibles: el borde de la cámara es la pared. Las cámaras de arena toman el relevo de las del área, con un tiro de cámara que coloca los límites para la batalla. Teniendo esto en cuenta nuestra intención siempre fue que las cámaras nunca debían sugerir un camino que no existe, al tiempo que separábamos las superficies por las que el jugador no puede andar con colliders.',
+          'En espacios pequeños esto resultó todo un reto, ya que mantener la cámara cerca para evitar líos fuera de los límites del mapa era primordial. Lo resolvimos jugando con la apertura de las lentes, moviendo menos la cámara y dándonos cierto margen con planos negros que cubrían los espacios vacíos.',
+          'Por último, cuando hicimos el cambio a misiones que transcurrían por varios niveles, decidimos que las cámaras siempre apuntasen hacia adelante. Trazar esas líneas invisibles que guiaran al jugador hacia el siguiente lugar era de suma importancia, ya que priorizábamos una orientación natural guiada por la cámara frente a la ayuda extradiegética.',
         ],
         taskImageAlt:
           'Leo corre por un vagón de metro y sube a su techo para pelear, mientras la cámara recorre la pantalla.',
@@ -311,10 +311,10 @@ const projects: Record<string, ProjectTranslation> = {
       {
         task: 'Pautas de diseño de niveles',
         taskExecution: [
-          'Nuestro objetivo principal era <b>agilizar el diseño de niveles</b> y poder producir al menos el doble o el triple de los niveles necesarios, para ofrecer a Dirección Creativa una selección de ideas, así que trabajamos a 3 niveles de profundidad.',
-          '<b>A alto nivel</b>, partimos de un objetivo («de 40 a 50 niveles en total, además de set pieces y jefes: la mayoría interconectados para las misiones»), así que creamos un <b>mapa de los distritos</b> (que acabó siendo el mapa del juego) y buscamos lugares interesantes en cada uno. También estudiamos entornos comunes (azoteas, calles, alcantarillas y túneles de metro) para ayudar a los calendarios de producción de arte y gameplay.',
-          '<b>A nivel intermedio</b>, seguimos un enfoque de 3 pasadas pensado para iterar rápido: bioma y foco de gameplay; colocación de cámaras y arenas; y correcciones de arte y colisiones. En la práctica, solían servir para probar la geometría y la cámara: según el feedback de producción de Outright Games, metimos en el calendario tantas pasadas como nos pidieron, perfeccionando primero la geometría y la cámara de las rutas. Estas pasadas, de las que la segunda era la más crucial pero también la que más tiempo llevaba, nos ayudaron a encontrar un tema para cada nivel sin perder la cohesión entre los espacios jugables.',
-          '<b>A bajo nivel</b>, nos centramos primero en resolver los bloques de acción (retos de traversal, diseño de arenas y momentos narrativos), dejando espacio a la integración del arte por la identidad visual única de la franquicia. Los blockouts se sustituían por assets finales, y las superficies por texturas, con una herramienta de reemplazo.',
+          'Nuestro objetivo principal era agilizar el diseño de niveles y poder producir al menos el doble o el triple de los niveles necesarios, para ofrecer a Dirección Creativa una selección de ideas, así que trabajamos a 3 niveles de profundidad.',
+          '<i>A alto nivel</i>, partimos de un objetivo («de 40 a 50 niveles en total, además de set pieces y jefes: la mayoría interconectados para las misiones»), así que creamos un mapa de los distritos (que acabó siendo el mapa del juego) y buscamos lugares interesantes en cada uno. También estudiamos entornos comunes (azoteas, calles, alcantarillas y túneles de metro) para ayudar a los calendarios de producción de arte y gameplay.',
+          '<i>A nivel intermedio</i>, seguimos un enfoque de 3 pasadas pensado para iterar rápido: bioma y foco de gameplay; colocación de cámaras y arenas; y correcciones de arte y colisiones. En la práctica, solían servir para probar la geometría y la cámara: según el feedback de producción de Outright Games, metimos en el calendario tantas pasadas como nos pidieron, perfeccionando primero la geometría y la cámara de las rutas. Estas pasadas, de las que la segunda era la más crucial pero también la que más tiempo llevaba, nos ayudaron a encontrar un tema para cada nivel sin perder la cohesión entre los espacios jugables.',
+          '<i>A bajo nivel</i>, nos centramos primero en resolver los bloques de acción (retos de traversal, diseño de arenas y momentos narrativos), dejando espacio a la integración del arte por la identidad visual única de la franquicia. Los blockouts se sustituían por assets finales, y las superficies por texturas, con una herramienta de reemplazo.',
         ],
         taskImageAlt:
           "Mapa ilustrado de los distritos de Nueva York: Uptown, Midtown, Hell's Kitchen, Downtown, el Bronx, Queens, Brooklyn y Staten Island.",
@@ -353,10 +353,10 @@ const projects: Record<string, ProjectTranslation> = {
       {
         task: 'Pipeline de producción',
         taskExecution: [
-          'Con un objetivo de 40 a 50 niveles, 18 meses y un equipo de diseño de niveles de 4 personas, necesitábamos un pipeline que todo el mundo pudiera seguir y que producción pudiera controlar. Lo pusimos por escrito en <b>17 pasos</b>, del blockout básico a los vídeos para clientes, cada uno con su estimación de tiempo y su departamento: Diseño de Niveles, Dirección Creativa o Arte de Entornos. No todas las tareas tenía que hacerlas la misma persona, pero para tener un proceso de validación riguroso, seguirlo paso a paso era de suma importancia.',
-          'Nuestro proceso de diseño seguía tres grandes bloques de iteración: <b>Crear, Refinar y Pulir</b>. En Jira se convirtieron en seis tareas por nivel (Create Blockout, Refine Blockout, Refine Dressing, 1st Art Pass, Polish Blockout y 2nd Art Pass), que suman 20 días laborables por nivel sobre el papel. En la práctica, el trabajo de diseño de niveles solía llevarnos entre 2 y 3 semanas, según el feedback del cliente.',
-          'Cada fase de blockout se cerraba con una muestra en vídeo y una Creative Review. El primer vídeo tenía que cubrir cada ruta de un portal a otro, <b>en los dos sentidos</b>; el segundo eran dos, uno con las arenas desactivadas para ver el blockout refinado y otro para las arenas; y el tercero enseñaba el nivel entero. Solo cuando un nivel estaba aprobado del todo grabábamos los vídeos finales para clientes internos y externos. Por el camino, una única hoja de estado seguía cada nivel y cada hangout por todas las fases, de Create Blockout a Final Approval.',
-          'En nuestro post-mortem de diseño de niveles, los vídeos de review resultaron muy útiles y nuestra documentación siguió vigente durante bastante tiempo. Sin embargo, no respetamos nuestras propias métricas, y eso nos mordió a menudo; los niveles tuvieron muy poca iteración, dados los tiempos de desarrollo; la documentación se quedó obsoleta hacia el final; y desarrollamos las herramientas a mitad de desarrollo. Por último, <b>QA tiene que entrar antes</b>.',
+          'Con un objetivo inicial de 40 a 50 niveles y 18 meses de producción, necesitábamos un pipeline que mi equipo de 4 personas pudiera seguir y que Producción pudiera controlar. Lo pusimos por escrito en 17 pasos, del blockout básico a los vídeos para clientes, cada uno con su estimación de tiempo y su departamento: Level Design, Environmental Art y el Director Creativo. No todas las tareas tenía que hacerlas la misma persona, pero para tener un proceso de validación riguroso, seguirlo paso a paso era de suma importancia.',
+          'Nuestro proceso de diseño seguía tres grandes bloques de iteración: Crear, Refinar y Pulir. En Jira se convirtieron en seis tareas por nivel (Create Blockout, Refine Blockout, Refine Dressing, 1st Art Pass, Polish Blockout y 2nd Art Pass), que suman 20 días laborables por nivel sobre el papel. En la práctica, el trabajo de diseño de niveles solía llevarnos entre 2 y 3 semanas, según el feedback del cliente.',
+          'Cada fase de blockout se cerraba con una muestra en vídeo y una Creative Review. El primer vídeo tenía que cubrir cada ruta de un portal a otro, en los dos sentidos; el segundo eran dos, uno con las arenas desactivadas para ver el blockout refinado y otro para las arenas; y el tercero enseñaba el nivel entero. Solo cuando un nivel estaba aprobado del todo grabábamos los vídeos finales para clientes internos y externos. Este enfoque exahustivo permitía a Narrativa seleccionar los caminos más interesantes para cada nivel. Por el camino, una única hoja de estado seguía cada nivel y cada hangout por todas las fases, de Create Blockout a Final Approval.',
+          'Como último punto, me gustaría comentar qué fue bien y qué fue mal: Cuando llevamos a cabo nuestro post-mortem de Diseño de Niveles, dejamos constancia como puntos positivos de que los vídeos de review resultaron muy útiles y de que nuestra documentación siguió vigente durante bastante tiempo. Por otro lado, nos percatamos de que no respetamos nuestras propias métricas cuando teníamos tareas muy inmediatas entre manos, y eso nos golpeó a menudo según avanzamos en la producción; los niveles tuvieron muy poca iteración dados los tiempos de desarrollo, así que tuvimos que cargar con esa realidad y continuar; hacia el final tuvimos que arreglar cantidades ingentes de bugs, lo cual delata la necesidad de que QA entre en un desarrollo mucho antes. Por último, cabe destacar que desarrollamos las herramientas de review durante desarrollo a pesar de estar presupuestadas al inicio de la producción, lo que cuenta como otro error.',
         ],
         alts: [],
         captions: [],
@@ -375,27 +375,27 @@ const projects: Record<string, ProjectTranslation> = {
               name: 'Create Blockout',
               duration: '3 días',
               steps:
-                'Blockout básico, offsets y colocación de cámaras, ajustes de multijugador, 1.ª muestra en vídeo.',
+                'Blockout básico, colocación de cámaras y sus offsets, setting de multijugador. 1.ª muestra en vídeo.',
               review: '1.ª Creative Review',
             },
             {
               name: 'Refine Blockout',
               duration: '3,5 días',
               steps:
-                'Refinado del blockout, bloqueos de portales y multibloqueos, arenas, patrullas enemigas, navmesh, 2.ª muestra en vídeo.',
+                'Refinado del blockout, bloqueos de portales y multibloqueos de caminos, arenas, patrullas enemigas, navmesh. 2.ª muestra en vídeo.',
               review: '2.ª Creative Review',
             },
             {
               name: 'Refine Dressing',
               duration: '2,5 días',
               steps:
-                'Refinado del dressing y deformaciones, 3.ª muestra en vídeo.',
+                'Refinado del dressing y deformaciones, pase de cámaras con arte ambiental con gameplay integrado. 3.ª muestra en vídeo.',
               review: '3.ª Creative Review',
             },
             {
               name: '1st Art Pass',
               duration: '3 días',
-              steps: 'El nivel pasa a arte para vestirlo.',
+              steps: 'El nivel pasa a arte para vestirlo con arte ambiental sin gameplay.',
             },
             {
               name: 'Polish Blockout',
@@ -509,13 +509,13 @@ const projects: Record<string, ProjectTranslation> = {
     overview:
       'Un plataformas 3D con vista (casi) isométrica en el que controlamos a Thunder y exploramos reinos muy distintos mientras reunimos nuevos aliados y luchamos contra dragones poderosos.',
     summary:
-      'Centré mi carrera en la empresa en el diseño de niveles: asumí esas responsabilidades y fui mentor de un level designer junior, sin dejar algunas tareas de producción del proyecto. Además, me encargué de la localización y coordiné con la producción externa para llevar el juego a más de 20 idiomas.',
+      "Cuando comenzamos 'Dragons' centré mis responsabilidades dentro de la empresa en el diseño de niveles, junto a mentorizar un level designer junior, sin dejar las tareas de producción del proyecto. Además, me encargué de la localización y coordiné con la producción externa para llevar el juego a más de 20 idiomas y lanzarlo en tiempo.",
     highlights: [
       'Diseñé el 60 % de los niveles del juego e integré su contenido jugable, como arenas, puzles y cámaras.',
-      'Usé un sistema modular para el diseño de niveles y para mantener una producción ágil, creando niveles de 10 minutos en menos de 2 semanas.',
-      'Construí y mantuve las arenas de combate: colocación de enemigos, trampas y cámaras.',
+      'Usé un sistema modular para el diseño de niveles y para mantener una producción ágil, creando niveles de 10 minutos de gameplay en menos de 2 semanas.',
+      'Construí y mantuve las arenas de combate mientras colocaba enemigos, trampas y cámaras en ellas.',
       'Apoyé la creación de las mecánicas principales y de los flujos de desarrollo para integrarlas en los niveles.',
-      'Me encargué de la localización, como enlace entre nuestros proveedores externos y el cliente externo, y de su implementación en el juego.',
+      'Me encargué de la producción y de la localización en particular, actuando como enlace entre nuestros proveedores y el cliente, y de su implementación en el juego.',
     ],
     videos: [
       {
@@ -526,31 +526,31 @@ const projects: Record<string, ProjectTranslation> = {
     ],
     team: 'Unas 13 personas, más colaboradores externos',
     ownership: [
-      '15 de los 25 niveles, con sus arenas, puzles y cámaras.',
+      '15 de los 25 niveles, con sus arenas, puzles y cámaras; además de la supervisión del resto.',
       'La mentoría de un level designer junior.',
       'La localización a más de 20 idiomas: su implementación en el motor y el contacto con la empresa de localización que contrató nuestra editora, para que las traducciones llegaran a tiempo al estudio.',
     ],
     context: [
       'Un plataformas de acción 3D para niños con licencia de DreamWorks, publicado por Outright Games.',
-      'Una producción de 12 meses para unas 13 personas, más un par de colaboradores externos.',
+      'Una producción de 12 meses con 13 personas, más un par de colaboradores externos.',
       '25 niveles: 5 reinos con 5 niveles cada uno (3 niveles principales, 1 set piece y 1 combate contra un jefe).',
       'Cámaras isométricas colocadas a mano, para una acción de ritmo rápido con varios dragones en pantalla.',
-      'Se abren nuevos caminos en niveles anteriores a medida que el jugador reúne cuatro dragones, así que los niveles tenían que permitir volver atrás.',
+      '4 dragones que reunir según avanza el jugador, los cualés abren nuevos caminos en niveles anteriores, reforzando la rejugabilidad y la exploración.',
     ],
     problems: [
       {
         problem:
-          '25 niveles en 12 meses, con habilidades de traversal que fallaban con facilidad ante una geometría imprecisa.',
+          '25 niveles en 12 meses, con habilidades de traversal que fallaban con facilidad ante geometría modelada ad hoc.',
         decision:
           'Construimos los niveles con un kit modular que compró el estudio, siguiendo unas reglas de diseño de niveles que escribimos en equipo.',
         outcome:
-          'Las secciones de traversal y combate se cerraban mucho más rápido, con niveles de 10 minutos terminados en menos de 2 semanas. Pero aprender a usar el kit y sortear sus bugs nos tuvo persiguiendo el calendario.',
+          'Las secciones de traversal y combate se cerraban mucho más rápido, con niveles de 10 minutos terminados en menos de 2 semanas. Pero aprender a usar el kit y sortear sus bugs añadió tensión a la producción.',
       },
       {
         problem:
           'Los puzles tenían que entenderse con claridad para niños, desde una cámara isométrica fija.',
         decision:
-          'Inclinamos ligeramente la cámara para encuadrar llaves y cerraduras.',
+          'Inclinamos ligeramente la cámara para encuadrar llaves y cerraduras, señalando al jugador que algo requería de su atención.',
         outcome:
           'Los puzles eran más fáciles de entender para los niños, pero no podíamos esconder las soluciones ni usar layouts complejos para animar a explorar.',
       },
@@ -566,10 +566,10 @@ const projects: Record<string, ProjectTranslation> = {
     results: [
       'Lanzado el 23 de septiembre de 2022 en PC, PlayStation 4 y 5, Xbox One, Xbox Series X|S y Nintendo Switch.',
       '25 niveles en 5 reinos, 15 de ellos míos.',
-      'Localizado a más de 20 idiomas.',
+      'Producción exitosa, con flujos de trabajo claros y localizado a más de 20 idiomas.',
     ],
     lessons: [
-      'Dejar tiempo para aprender una herramienta nueva. El kit modular fue una buena idea, pero en un proyecto de 12 meses no pudimos aprender a usarlo del todo ni arreglar los bugs que lo plagaban, y perseguimos nuestro propio calendario durante casi todo el proyecto.',
+      'Dejar tiempo para aprender una herramienta nueva. El kit modular fue una buena idea, pero en un proyecto de 12 meses no pudimos aprender a usarlo del todo ni arreglar los bugs que lo plagaban, y fuimos a matacaballo durante casi todo el proyecto.',
     ],
     imageAlts: [
       'Logo de DreamWorks Dragons: Legends of the Nine Realms.',
@@ -605,9 +605,10 @@ const projects: Record<string, ProjectTranslation> = {
       {
         task: 'Pautas de diseño de niveles y modularización',
         taskExecution: [
-          'El mundo de Dragons se divide en 5 reinos con 5 niveles cada uno, 25 niveles en total. En detalle, cada reino tiene: 3 niveles principales (exploración, combate y narrativa); 1 set piece con mecánicas especiales; y 1 combate contra un jefe.',
-          'Una distribución que reforzaba el aspecto de aventura del juego, con niveles más sencillos al principio que animaban a explorar. A medida que el jugador avanza en la historia, descubriendo nuevas mecánicas y enemigos y completando su propio escuadrón de dragones, se pueden desbloquear nuevos caminos en niveles anteriores. Para conseguir todos los cristales, el jugador tiene que volver atrás y usar los cuatro dragones.',
-          'Junto a una amplia variedad de interactuables (cristales explosivos, ráfagas de viento, pozos de lava, pinchos, muros de hielo...), introdujimos un plugin para crear niveles de forma modular. Esto nos dio flexibilidad para crear geometrías precisas sin preocuparnos demasiado de que las habilidades de traversal fallaran: con un conjunto de módulos de geometría, nos adaptamos a unas reglas de diseño de niveles preestablecidas y cerramos las secciones de traversal y combate mucho más rápido.',
+          'El mundo de Dragons se divide en 5 reinos con 5 niveles cada uno, 25 niveles en total. En detalle, cada reino tiene: 3 niveles principales (con el foco en exploración, combate y narrativa); 1 set piece con mecánicas especiales; y 1 combate contra un jefe.',
+          'Esta distribución reforzaba el aspecto de aventura del juego, con niveles más sencillos al principio que animaban a explorar. A medida que el jugador avanza a través de la narrativa concreta de cada reino e incorpora nuevos dragones al grupo, factorizamos la habilidades principales de cada dragón en esa exploración y progreso de los niveles, de uno en uno.',
+          'Dicho progreso en la historia, descubriendo nuevas mecánicas y enemigos y completando su propio escuadrón de dragones, desbloquea nuevos caminos en niveles anteriores. Como cada nivel (a excepción de los set-pieces y los jefes) tiene 3 cristales, para conseguir todos los cristales el jugador tiene que volver atrás y combinar las habilidades específicas de los cuatro dragones.',
+          'Centrándonos en la producción en sí, y junto a la introducción una amplia variedad de interactuables para expandir la jugabilidad (cristales explosivos, ráfagas de viento, pozos de lava, pinchos, muros de hielo...), introdujimos un plugin para crear niveles de forma modular. Esto nos dio flexibilidad para crear geometrías precisas sin preocuparnos demasiado de que las habilidades de movimiento fallasen: con un conjunto de módulos de geometría fijos, nos adaptamos a unas reglas de diseño de niveles preestablecidas y cerramos las secciones de traversal y combate mucho más rápido y eficientemente.',
           'Esta modularización nos dio tiempo para repensar los entornos junto con Arte. Por diégesis, todos los reinos son subterráneos, así que trabajamos en varias capas de visualización ajustadas al FOV de la cámara, con detalles que sugerían que estábamos en cavernas grandes y complejas. Ajustarlo a la necesidad de un gameplay claro fue difícil, pero satisfactorio.',
         ],
         alts: [

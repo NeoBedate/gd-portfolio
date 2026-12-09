@@ -304,8 +304,7 @@ const data: ProjectDetails[] = [
     overview: '',
     position: 'Game & Level Design Consultant',
     highlights: [
-      'Designing traversal metrics, level flowcharts and blockout rules for an unannounced 3D action game.',
-      'Level design consulting: creating and setting up workflows for a team of 3 level designers.',
+      'Creating and setting up design workflows, as well as traversal metrics, level flowcharts and blockout rules for an unannounced 3D action game.',
     ],
   },
   {
@@ -404,7 +403,7 @@ const data: ProjectDetails[] = [
       'An action platformer where the player takes control of the four ninja turtles, battling through New York in order to uncover a conspiracy involving the "Mewbies" and the chaos they are spreading through the city.',
     position: 'Lead Level Designer',
     summary:
-      'As a Lead, I was tasked with providing action-focused game spaces for a 10+ hour game. Given the nature of the gameplay, spaces needed to be tightly designed for several traversal feats and combat abilities, so I nurtured my team with clear guidelines, processes, deadlines and expectations. Additionally, I helped the Production team to create our Jira project and processes for the whole production, a key step in an 18-month project for 31 people.',
+      'As a Lead, I was tasked with providing tools for level designers to implement action-focused game spaces for a 10+ hour game. Given the nature of the gameplay, spaces needed to be tightly designed for several traversal feats and combat abilities, so I nurtured my team with clear guidelines, processes, deadlines and expectations. Additionally, I helped the Production team to create our Jira project and processes for the whole production, a key step in on what was going to be our biggest project yet: 18-month project and 31 people.',
     highlights: [
       'Led a team of 4 level designers and a scale-up in production workflows to produce 40 levels.',
       "Authored 30% of the game's levels and directly supervised the rest.",
@@ -433,7 +432,7 @@ const data: ProjectDetails[] = [
       {
         task: 'Traversal and combat solutions',
         taskExecution: [
-          'We tested and delivered levels as proof of concept for <b>traversal and combat</b> mainly. That led us to think of levels as solitary entities mostly, instead of connecting them, leaving traces of that interconnection only at the portals.',
+          'We tested and delivered levels as proof of concept for traversal and combat mainly. That led us to think of levels as solitary entities mostly, instead of connecting them, leaving traces of that interconnection only at the portals.',
           'We divided levels among ourselves, to maximize output and hit the number of 40 levels as soon as possible. Next, everyone took care of features present on every level: that way everyone knows the whole scope of the game but also each can rely on their strengths: camera work, blockouts, arena creation, set pieces, etc...',
           'At the same time, I personally took care of some level renovations from the ground up (some levels were far off from the quality expected after initial passes) and started communicating every day with QA: documenting level layouts; expected results on traversal and combat abilities and interactive props; and critical errors on the game flow.',
           'After a year and a half, this mixed approach of responsibilities within the department made our team very flexible, focused on bringing the studio together both on features and content, and a powerhouse of reliability within our corporate structure. We delivered way more, and way better, than expected during production and post-production.',
@@ -567,11 +566,12 @@ const data: ProjectDetails[] = [
       {
         task: 'Camera work',
         taskExecution: [
-          'We took a <b>hybrid approach</b> to cameras, making them more cinematic while providing a sense of sturdiness needed for quick-paced action. Up to 15 entities could be on screen competing for player attention, so cameras had a pivot that anchored the center of the screen while we handcrafted camera angles, soft edges for panning and zoom levels.',
-          'Each area had as many camera triggers as needed to make traversal both fun and interesting to look at, using whichever rig suited it best: Cinemachine confiners, which keep the camera within some bounds, or dolly shots, a cart that follows a spline. Portals needed some extra care, though: each one had two camera triggers, one for when the player comes in and one for when they leave, so the camera could guide them both ways (and yes, we tested every route in both directions).',
-          "Arenas, on the other hand, have no visible walls: <b>the camera border is the wall</b>. Arena cameras take over from the ones of the area, with a fixed look direction that just touches the limits of the arena. With this in mind, a camera should never suggest a path that isn't there, so surfaces the player can't walk on were cut off with colliders and given a different look. If a camera showed cut geometry, more out-of-bounds meshes went in.",
+          'Comparing with previous projects, on TMNT we took a hybrid approach to cameras, making them more cinematic while providing a sense of sturdiness needed for quick-paced action. Up to 15 entities could be on screen competing for player attention, so cameras had a pivot that anchored the center of the screen while we handcrafted camera angles, soft and hard edges for panning and zoom levels.',
+          'Each area had as many camera triggers as needed to make traversal both fun and interesting to look at, using whichever rig suited it best: Cinemachine confiners, which keep the camera within some bounds, or dolly shots, a cart that follows a spline.',
+          'Portals were a different beast and needed some extra care: each one had two camera triggers, one for when the player comes in and one for when they leave, so the camera could provide some dramatic flair.',
+          "Arenas, on the other hand, have no visible walls: the camera border is the wall. Arena cameras take over from the ones of the area, with a fixed look direction that creates those barriers for the battle. With this in mind our creative intention was that cameras should never suggest a path that isn't there, and to cut surfaces the player can't walk on with colliders.",
           'On small spaces this proved to be a challenge, as the need to keep the camera close to avoid out-of-bounds shenanigans was paramount. We resolved this by playing with the aperture of the lenses, less camera movement and having some latitude on black planes that cover empty spaces.',
-          'Lastly, cameras were always thought with forward action in mind. Painting invisible lines that guide the player towards the next place was of utmost importance, as we prioritized a <b>natural pathfinding by camera</b> rather than extradiegetic help.',
+          'Lastly, when we made the switch to quests that ran through several levels, we decided that cameras will always point to forward action. Painting those invisible lines that guide the player towards the next place was of utmost importance, as we prioritized a natural pathfinding by camera rather than extradiegetic help.',
         ],
         pageSize: 1,
         taskImage: '/images/projects/12_tmnt/sub-start.mp4',
@@ -638,10 +638,10 @@ const data: ProjectDetails[] = [
       {
         task: 'Level Guidelines',
         taskExecution: [
-          'Our main focus was to <b>streamline level design</b> and be able to produce at least x2 to x3 levels more than needed to provide Creative Direction a selection of ideas, so we worked at 3 levels of depth.',
-          '<b>At high level</b>, we were given a target ("40 to 50 levels total, plus set-pieces and bosses: most of them interconnected for quests"), so we created a <b>map of the boroughs</b> (which eventually became the game\'s map) and searched for interesting places on each of them. We also looked at common environments (rooftops, streets, sewers and subway tunnels) to help art and gameplay production schedules.',
-          "<b>At mid level</b>, we took a 3-pass approach designed to quickly iterate: biome and gameplay focus; camera and arena placing; and art & collision corrections. In practice, they were usually about testing geometry and camera: depending on Outright Games' production feedback, we fitted as many passes into the timeline as they asked for, perfecting the routes' geometry and camera first. These passes, with the second being the most crucial but time consuming, helped us find a theme for each level while keeping overall cohesion between playable spaces.",
-          '<b>At low level</b>, we focused on resolving action-blocks at first (traversal challenges, arenas design and narrative beats), giving space for art integration due to the unique visual identity of the franchise. Blockouts were switched for finished assets and surfaces for textures via replacing tool.',
+          'Our main focus was to streamline level design and be able to produce at least x2 to x3 levels more than needed to provide Creative Direction a selection of ideas, so we worked at 3 levels of depth.',
+          '<i>At high level</i>, we were given a target ("40 to 50 levels total, plus set-pieces and bosses: most of them interconnected for quests"), so we created a map of the boroughs (which eventually became the game\'s map) and searched for interesting places on each of them. We also looked at common environments (rooftops, streets, sewers and subway tunnels) to help art and gameplay production schedules.',
+          "<i>At mid level</i>, we took a 3-pass approach designed to quickly iterate: biome and gameplay focus; camera and arena placing; and art & collision corrections. In practice, they were usually about testing geometry and camera: depending on Outright Games' production feedback, we fitted as many passes into the timeline as they asked for, perfecting the routes' geometry and camera first. These passes, with the second being the most crucial but time consuming, helped us find a theme for each level while keeping overall cohesion between playable spaces.",
+          '<i>At low level</i>, we focused on resolving action-blocks at first (traversal challenges, arenas design and narrative beats), giving space for art integration due to the unique visual identity of the franchise. Blockouts were switched for finished assets and surfaces for textures via replacing tool.',
         ],
         pageSize: 1,
         taskImage: '/images/projects/12_tmnt/map-hud-04.webp',
@@ -705,10 +705,10 @@ const data: ProjectDetails[] = [
       {
         task: 'Production pipeline',
         taskExecution: [
-          'With a target of 40 to 50 levels, 18 months and a level design team of 4, we needed a pipeline that everyone could follow and production could track. We wrote it down as <b>17 steps</b>, from the basic blockout to the videos for clients, each with its own time estimate and department: Level Design, Creative Direction or Environment art. Not all tasks needed to be done by the same person, but in order to have a rigorous validation process, following it step by step was of utmost importance.',
-          'Our design process followed three big blocks of iteration: <b>Create, Refine and Polish</b>. In Jira, these became six tasks per level (Create Blockout, Refine Blockout, Refine Dressing, 1st Art Pass, Polish Blockout and 2nd Art Pass), which add up to 20 working days per level on paper. In practice, the level design work usually took us between 2-3 weeks, depending on client feedback.',
-          'Every blockout stage closed with a video sample and a Creative Review. The first video had to cover every route from one portal to another, <b>in both directions</b>; the second came in two, one with the arenas deactivated to look at the refined blockout and one for the arenas; and the third showed the whole level. Only once a level was completely approved did we record the final videos for internal and external clients. Along the way, a single status sheet tracked every level and hangout through each stage, from Create Blockout to Final Approval.',
-          "In our level design post-mortem, the review videos proved very useful and our documentation stayed valid for quite a long time. However, we didn't respect our own metrics, and that bit us often; levels had very little iteration, given the development times; the documentation went out of date towards the end; and we built our tools halfway through development. Lastly, <b>QA has to come in earlier</b>.",
+          'With an initial target of 40 to 50 levels and 18 months of production, we needed a pipeline that my team of 4 could follow and Production could track. We wrote it down as 17 steps, from the basic blockout to the videos for clients, each with its own time estimate and department: Level Design, Environmental Art and the Creative Director. Not all tasks needed to be done by the same person, but in order to have a rigorous validation process, following it step by step was of utmost importance.',
+          'Our design process followed three big blocks of iteration: Create, Refine and Polish. In Jira, these became six tasks per level (Create Blockout, Refine Blockout, Refine Dressing, 1st Art Pass, Polish Blockout and 2nd Art Pass), which add up to 20 working days per level on paper. In practice, the level design work usually took us between 2-3 weeks, depending on client feedback.',
+          'Every blockout stage closed with a video sample and a Creative Review. The first video had to cover every route from one portal to another, in both directions; the second came in two, one with the arenas deactivated to look at the refined blockout and one for the arenas; and the third showed the whole level. Only once a level was completely approved did we record the final videos for internal and external clients. This thorough approach allowed Narrative Design to select the most interesting path of each level. Along the way, a single status sheet tracked every level and hangout through each stage, from Create Blockout to Final Approval.',
+          "As a last point, I'd like to go trough what went right and what went wrong: When we carried out our level design post-mortem, we realized as positive inputs that the review videos proved very useful and our documentation stayed valid for quite a long time. On the other hand, we realized that we didn't respect our own metrics when we had to carry on very time sensitive tasks, and that bit us often down the line; levels had very little iteration given the development times, so we had to bite that bullet and keep going; towards the end we had to go switch into bug fixing mode, which derives from the reality that QA should've come into the development earlier. Lastly, should be noted that we built our tools halfway through development even though they were planned for the pre production, which counts as another mistake.",
         ],
         pageSize: 1,
         gifs: [],
@@ -731,7 +731,7 @@ const data: ProjectDetails[] = [
               duration: '3 days',
               owner: 'design',
               steps:
-                'Basic blockout, camera offsets and placement, multiplayer setting, 1st video sample.',
+                'Basic blockout, camera offsets and placement, multiplayer setting. 1st video sample.',
               review: '1st Creative Review',
             },
             {
@@ -740,7 +740,7 @@ const data: ProjectDetails[] = [
               duration: '3.5 days',
               owner: 'design',
               steps:
-                'Blockout refinement, portal blockers and multiblockers, arenas, enemy patrols, navmesh, 2nd video sample.',
+                'Blockout refinement, portal blockers and multiblockers for paths, arenas, enemy patrols, navmesh. 2nd video sample.',
               review: '2nd Creative Review',
             },
             {
@@ -748,7 +748,7 @@ const data: ProjectDetails[] = [
               days: 2.5,
               duration: '2.5 days',
               owner: 'design',
-              steps: 'Dressing refinement and deformations, 3rd video sample.',
+              steps: 'Dressing refinement and deformations, camera pass adding environmental art with integrated gameplay. 3rd video sample.',
               review: '3rd Creative Review',
             },
             {
@@ -756,7 +756,7 @@ const data: ProjectDetails[] = [
               days: 3,
               duration: '3 days',
               owner: 'art',
-              steps: 'The level is sent to art to be dressed.',
+              steps: 'The level is sent to art to be dressed with environmental art without gameplay.',
             },
             {
               name: 'Polish Blockout',
@@ -1139,21 +1139,21 @@ const data: ProjectDetails[] = [
     ],
     team: 'About 13 people, plus contractors',
     ownership: [
-      '15 of the 25 levels, with their arenas, puzzles and cameras.',
+      '15 of the 25 levels, with their arenas, puzzles and cameras; plus supervision of the rest.',
       'Mentoring a junior level designer.',
       'Localization into 20+ languages: implementing it in the engine, and keeping in touch with the localization company hired by our publisher, so translations reached the studio on time.',
     ],
     context: [
       'A 3D action platformer for kids on a DreamWorks license, published by Outright Games.',
-      'A 12-month production for about 13 people, plus a couple of contractors.',
+      'A 12-month production with 13 people, plus a couple of contractors.',
       '25 levels: 5 realms with 5 levels each (3 core levels, 1 set piece and 1 boss fight).',
       'Hand-placed isometric cameras, for quick-paced action with several dragons on screen.',
-      'New paths open on earlier levels as the player gathers four dragons, so levels had to support backtracking.',
+      'There are 4 dragons for the player to collect as they progress; these open up new paths in earlier levels, enhancing the gameplay and backtracking.',
     ],
     problems: [
       {
         problem:
-          '25 levels in 12 months, with traversal abilities that bugged out easily on imprecise geometry.',
+          '25 levels in 12 months, with traversal abilities that bugged out easily on ad hoc geometry.',
         decision:
           'We built levels with a modular kit the studio bought, following level design rules we wrote as a team.',
         outcome:
@@ -1163,7 +1163,7 @@ const data: ProjectDetails[] = [
         problem:
           'Puzzles had to read clearly for kids, from a fixed isometric camera.',
         decision:
-          'We tilted the camera slightly to put keys and locks in frame.',
+          "We tilted the camera slightly to put keys and locks in frame every time, to signal that something needed the player's attention",
         outcome:
           "Puzzles were easier for kids to understand, but we couldn't hide solutions or use complex layouts to encourage exploration.",
       },
@@ -1179,7 +1179,7 @@ const data: ProjectDetails[] = [
     results: [
       'Shipped on 23 September 2022 on PC, PlayStation 4 and 5, Xbox One, Xbox Series X|S and Nintendo Switch.',
       '25 levels across 5 realms, 15 of them mine.',
-      'Localized into 20+ languages.',
+      'Succesful production, with clear pipelines and localized into 20+ languages.',
     ],
     lessons: [
       "Leave time to learn a new tool. The modular kit was a good idea, but in a 12-month project we couldn't learn it fully or fix the bugs that plagued it, and we chased our own schedule for most of the project.",
@@ -1198,13 +1198,13 @@ const data: ProjectDetails[] = [
       'A 3D platformer with isometric(ish) view where we take control of Thunder and explore vastly different realms while collecting new allies and fighting powerful dragons.',
     position: 'Senior Level Designer & Production',
     summary:
-      'Focused my professional path within the company on level design, assuming those responsibilities along with mentoring a junior level designer, while still carrying some aspects of project production. Furthermore, I took charge of localization efforts and coordinated with external Production to bring the game to 20+ languages.',
+      "When we started 'Dragons' I focused my professional responsibilities within the company on level design, along with mentoring a junior level designer, while still carrying some aspects of project production. Furthermore, I took charge of localization efforts and coordinated with external Production to bring the game to 20+ languages and ship it on time.",
     highlights: [
       "Authored 60% of the game's levels and integrated their gameplay content, such as arenas, puzzles and cameras.",
       'Used a modular system to tackle level design and maintain an agile production system, creating 10 minute levels in less than 2 weeks.',
-      'Built and maintained battle arenas: enemy placing, trap placing and camera placing.',
+      'Built and maintained battle arenas while placing enemies, interactions and cameras within them.',
       'Supported the creation of core mechanics and development workflows for its integration within levels.',
-      'Took charge of localization efforts, working as nexus between our outsourcers and the external client, as well as taking care of its game implementation.',
+      'Took charge of production and localization efforts in particular, working as nexus between our outsourcers and the client, as well as taking care of its game implementation.',
     ],
     images: [
       '/images/projects/11_dragons/dragons-logo-1.webp',
@@ -1270,9 +1270,10 @@ const data: ProjectDetails[] = [
       {
         task: 'Level Guidelines & modularization',
         taskExecution: [
-          'The world of Dragons is divided into 5 realms with 5 levels each, making a total of 25 levels. On detail, each realm has: 3 core levels (exploration, combat & narrative); 1 set piece with special mechanics; and 1 boss fight.',
-          'A distribution that enhanced the adventure aspect of the game, with leaner levels at the beginning encouraging exploration. As the player progresses through the story discovering new mechanics, enemies and completing its own squad of dragons, new paths become unlockable on previous levels. To get all crystals, the player has to backtrack and use the four dragons.',
-          'Along with a wide array of interactables (explosive crystals, gusts of wind, lava pits, spikes, ice walls...) we introduced a plugin to create levels modularly. This gave us the flexibility to create precise geometries without worrying much about traversal abilities getting bugged: with an array of geometry modules, we adapted to pre-established rules of level design, and closed traversal and combat sections much quicker.',
+          'The world of Dragons is divided into 5 realms with 5 levels each, making a total of 25 levels. On detail, each realm has: 3 core levels (with focus on exploration, combat & narrative); 1 set piece with special mechanics; and 1 boss fight.',
+          'This distribution enhanced the adventure aspect of the game, with leaner levels at the beginning encouraging exploration. As the player progresses through the narrative of each realm and incorporates new dragons to the party, we factor in the core abilities of each dragon in the exploration and narrative progress of each level, one at a time.',
+          'Said story progression, while discovering new mechanics, enemies and completing its own squad of dragons, unlocks new paths become unlockable on previous levels. As each level (but set-pieces and bosses) has 3 crystals, in order to get all crystals the player has to backtrack and combine the specific abilities of the four dragons.',
+          'Now looking at the production itself, and along with the introduction of a wide array of interactables to expand gameplay (explosive crystals, gusts of wind, lava pits, spikes, ice walls...) we introduced a plugin to create levels modularly. This gave us the flexibility to create precise geometries without worrying much about traversal abilities getting bugged: with an array of fixed geometry modules, we adapted to pre-established rules of level design, and closed traversal and combat sections much quicker and efficiently.',
           'This modularization gave us time to rethink environments along with art. Every realm is underground by diegesis so we worked on several layers of visualization to match the camera FOV, with details suggesting that we were in big, complex caverns. Adjusting that to the need of clear gameplay was tricky but satisfactory.',
         ],
         pageSize: 0,

@@ -12,7 +12,7 @@ export const archive = {
   /** The page's intro, one paragraph each, in the tone of Portfolio's. */
   intro: [
     'Training courses, fantasy football and a kingdom without a crown: the projects that came before the console games.',
-    "Here you'll find my first steps as a professional, from churning out puzzle levels to designing serious games, along with the indie games we made at Pelta Games to learn the craft. In short, where it all began.",
+    "Here you'll find my first steps as a professional, from churning out puzzle levels to designing serious games, along with the indie (failed) games we tried to make at Pelta Games to learn the craft. In short, where it all began.",
   ],
   otherProjects: 'Other Projects',
   learningProjects: 'Learning Projects',

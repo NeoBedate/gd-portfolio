@@ -15,12 +15,12 @@ export const portfolio = {
   /** The page's intro, one paragraph each: a light note of what's ahead. */
   intro: [
     'Ninja turtles, dragons and an adventurous horse: three console games and their case studies.',
-    "Between them you'll find blockouts, level maps, production pipelines and various elements of level design. In short, an honest look at my roles in professional productions and what I'd do differently next time.",
+    "Between them you'll find blockouts, level maps, production pipelines and various elements of level design. In short, an honest look at my roles in professional productions and what I learnt from my mistakes as I grew on the craft.",
   ],
   selectedProjects: 'Selected Projects',
   /** The button to the Archive at the foot of the page, and its tooltip. */
   archiveLink: 'See the Archive',
-  archiveNote: 'Past professional projects and indie development',
+  archiveNote: 'Previous professional projects and indie development',
 
   // The case studies, from here down.
   responsibilities: 'Responsibilities',
