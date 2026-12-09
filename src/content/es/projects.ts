@@ -395,7 +395,8 @@ const projects: Record<string, ProjectTranslation> = {
             {
               name: '1st Art Pass',
               duration: '3 días',
-              steps: 'El nivel pasa a arte para vestirlo con arte ambiental sin gameplay.',
+              steps:
+                'El nivel pasa a arte para vestirlo con arte ambiental sin gameplay.',
             },
             {
               name: 'Polish Blockout',

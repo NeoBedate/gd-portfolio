@@ -72,7 +72,9 @@ describe('The TMNT camera section', () => {
     const section = screen
       .getByRole('heading', { level: 2, name: 'Camera work' })
       .closest('section') as HTMLElement;
-    expect(within(section).getByText('hybrid approach')).toBeInTheDocument();
+    expect(
+      within(section).getByText(/we took a hybrid approach to cameras/),
+    ).toBeInTheDocument();
     expect(
       within(section).getByRole('heading', {
         level: 3,
@@ -86,7 +88,9 @@ describe('The TMNT camera section', () => {
     const es = screen
       .getByRole('heading', { level: 2, name: 'Cámaras' })
       .closest('section') as HTMLElement;
-    expect(within(es).getByText('enfoque híbrido')).toBeInTheDocument();
+    expect(
+      within(es).getByText(/optamos por un enfoque híbrido/),
+    ).toBeInTheDocument();
     expect(within(es).getByText('Esquema, no a escala.')).toBeInTheDocument();
   });
 });

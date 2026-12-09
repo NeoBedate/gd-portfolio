@@ -748,7 +748,8 @@ const data: ProjectDetails[] = [
               days: 2.5,
               duration: '2.5 days',
               owner: 'design',
-              steps: 'Dressing refinement and deformations, camera pass adding environmental art with integrated gameplay. 3rd video sample.',
+              steps:
+                'Dressing refinement and deformations, camera pass adding environmental art with integrated gameplay. 3rd video sample.',
               review: '3rd Creative Review',
             },
             {
@@ -756,7 +757,8 @@ const data: ProjectDetails[] = [
               days: 3,
               duration: '3 days',
               owner: 'art',
-              steps: 'The level is sent to art to be dressed with environmental art without gameplay.',
+              steps:
+                'The level is sent to art to be dressed with environmental art without gameplay.',
             },
             {
               name: 'Polish Blockout',

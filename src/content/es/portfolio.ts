@@ -12,7 +12,7 @@ export const portfolio: PortfolioText = {
     "Diseño de niveles y producción en 3 juegos de consola: TMNT: Mutants Unleashed, DreamWorks Dragons: Legends of the Nine Realms y DreamWorks Spirit: Lucky's Big Adventure.",
   intro: [
     'Tortugas ninja, dragones y un caballo aventurero: tres juegos de consola y sus correspondientes casos de estudio.',
-    'Entre los tres encontrarás blockouts, mapas de niveles, pipelines de producción y varios elementos del diseño de niveles. En definitiva, una mirada honesta de mis roles en producciones profesionales y lo que aprendí de mis errores mientras aprendía la artesanía que es hacer videojuegos.',
+    'Entre los tres encontrarás blockouts, mapas de niveles, pipelines de producción y varios elementos del diseño de niveles. En definitiva, una mirada honesta de mis roles en producciones profesionales y lo que aprendí de mis errores mientras me formaba en el oficio de hacer videojuegos.',
   ],
   selectedProjects: 'Proyectos destacados',
   archiveLink: 'Ver el Archivo',
