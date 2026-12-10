@@ -105,7 +105,9 @@ describe('The TMNT production pipeline', () => {
     const section = screen
       .getByRole('heading', { level: 2, name: 'Production pipeline' })
       .closest('section') as HTMLElement;
-    expect(within(section).getByText('17 steps')).toBeInTheDocument();
+    expect(
+      within(section).getByText(/We wrote it down as 17 steps/),
+    ).toBeInTheDocument();
     expect(
       within(section).getByRole('heading', {
         level: 3,
@@ -121,7 +123,9 @@ describe('The TMNT production pipeline', () => {
     const es = screen
       .getByRole('heading', { level: 2, name: 'Pipeline de producción' })
       .closest('section') as HTMLElement;
-    expect(within(es).getByText('17 pasos')).toBeInTheDocument();
+    expect(
+      within(es).getByText(/Lo pusimos por escrito en 17 pasos/),
+    ).toBeInTheDocument();
     expect(
       within(es).getByText('3,5 días · Diseño de Niveles'),
     ).toBeInTheDocument();

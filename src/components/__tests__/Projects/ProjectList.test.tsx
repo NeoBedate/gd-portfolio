@@ -50,7 +50,7 @@ describe('ProjectList', () => {
     );
     expect(paragraphs).toHaveLength(2);
     expect(paragraphs[0]).toMatch(/^Ninja turtles, dragons/);
-    expect(paragraphs[1]).toMatch(/what I'd do differently next time\.$/);
+    expect(paragraphs[1]).toMatch(/as I grew in the craft\.$/);
   });
 
   it('heads each card with its game, under its dimensions, genre and year', () => {
@@ -88,7 +88,7 @@ describe('ProjectList', () => {
     const link = screen.getByRole('link', { name: /see the archive/i });
     expect(link).toHaveAttribute('href', '/archive');
     expect(link).toHaveAccessibleDescription(
-      'Past professional projects and indie development',
+      'Previous professional projects and indie development',
     );
   });
 });
