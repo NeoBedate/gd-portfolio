@@ -1,15 +1,15 @@
 /* ========================================
    DEVLOG
-   Weekly updates on projects in progress. Lists reuse the Writing rows
+   Updates on projects in progress. Lists reuse the Writing rows
    (writing.css) and updates reuse the post layout and prose; this file
-   only adds what a dated weekly diary needs on top.
+   only adds what a dated diary needs on top.
    ======================================== */
 
 .devlog-header {
   margin-bottom: var(--spacing-10);
 }
 
-/* Project / week trail above an update's title, set like a file path. */
+/* Project / update trail above an update's title, set like a file path. */
 .devlog-kicker {
   display: flex;
   flex-wrap: wrap;
@@ -75,7 +75,7 @@
   border-top: var(--rule) solid var(--color-fg-bold);
 }
 
-.devlog-week {
+.devlog-number {
   color: var(--color-fg-bold);
 }
 

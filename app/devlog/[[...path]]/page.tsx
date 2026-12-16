@@ -45,7 +45,7 @@ export async function generateMetadata({
 
   if (view.kind === 'project') {
     return createPageMetadata({
-      title: `${view.project.name}: weekly updates`,
+      title: `${view.project.name}: devlog`,
       description: view.project.description,
       path: devlogProjectPath(view.project.id),
     });

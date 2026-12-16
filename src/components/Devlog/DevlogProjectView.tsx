@@ -30,7 +30,7 @@ export default function DevlogProjectView({
         nodes={[
           collectionPageNode({
             url,
-            name: `${project.name}: weekly updates`,
+            name: `${project.name}: devlog`,
             description: project.description,
             hasBreadcrumb: true,
           }),

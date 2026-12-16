@@ -13,7 +13,7 @@ import {
 import DevlogList from './DevlogList';
 
 export const DEVLOG_INTRO =
-  'Weekly updates on projects in progress: what changed, the design decision behind it, and what comes next.';
+  'Updates twice a month on projects in progress: what changed, the design decision behind it, and what comes next.';
 
 interface DevlogIndexViewProps {
   groups: { project: DevlogProject; entries: DevlogEntry[] }[];

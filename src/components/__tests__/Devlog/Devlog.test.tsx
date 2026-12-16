@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import DevlogBody from '@/components/Devlog/DevlogBody';
 import DevlogEntryView from '@/components/Devlog/DevlogEntryView';
 import DevlogIndexView from '@/components/Devlog/DevlogIndexView';
-import DevlogList, { weekLabel } from '@/components/Devlog/DevlogList';
+import DevlogList, { updateLabel } from '@/components/Devlog/DevlogList';
 import type { DevlogProject } from '@/data/devlog';
 import type { DevlogEntry } from '@/lib/devlog';
 
@@ -19,44 +19,47 @@ function expectHref(element: HTMLElement, path: string) {
 const project: DevlogProject = {
   id: 'ue5-level',
   name: 'UE5 personal level',
-  description: 'Weekly updates.',
+  description: 'Updates.',
 };
 
-function makeEntry(week: number, overrides: Partial<DevlogEntry> = {}) {
+function makeEntry(number: number, overrides: Partial<DevlogEntry> = {}) {
   return {
     project: 'ue5-level',
-    slug: `week-${String(week).padStart(2, '0')}`,
-    week,
-    title: `Week ${week} title`,
-    date: `2027-01-${String(1 + week * 7).padStart(2, '0')}`,
-    summary: `Summary of week ${week}.`,
+    slug: `${String(number).padStart(3, '0')}-title`,
+    number,
+    title: `Update ${number} title`,
+    date: `2027-01-${String(1 + number * 7).padStart(2, '0')}`,
+    summary: `Summary of update ${number}.`,
     draft: false,
     content: '## What changed\n\nThe route got shorter.',
     ...overrides,
   } satisfies DevlogEntry;
 }
 
-describe('weekLabel', () => {
-  it('calls week 0 the kickoff and pads the rest', () => {
-    expect(weekLabel(0)).toBe('Kickoff');
-    expect(weekLabel(3)).toBe('Week 03');
-    expect(weekLabel(12)).toBe('Week 12');
+describe('updateLabel', () => {
+  it('calls the first update the kickoff and pads the rest', () => {
+    expect(updateLabel(1)).toBe('Kickoff');
+    expect(updateLabel(3)).toBe('Update 003');
+    expect(updateLabel(12)).toBe('Update 012');
   });
 });
 
 describe('DevlogList', () => {
-  it('links each update to its page, with its week and date', () => {
+  it('links each update to its page, with its number and date', () => {
     render(<DevlogList entries={[makeEntry(2), makeEntry(1)]} />);
 
     const items = screen.getAllByRole('listitem');
     expect(items).toHaveLength(2);
 
     const first = within(items[0]).getByRole('link');
-    expectHref(first, '/devlog/ue5-level/week-02/');
-    expect(first).toHaveTextContent('Week 02');
+    expectHref(first, '/devlog/ue5-level/002-title/');
+    expect(first).toHaveTextContent('Update 002');
     expect(first).toHaveTextContent('January 15, 2027');
     expect(
-      within(items[0]).getByRole('heading', { level: 2, name: 'Week 2 title' }),
+      within(items[0]).getByRole('heading', {
+        level: 2,
+        name: 'Update 2 title',
+      }),
     ).toBeInTheDocument();
   });
 
@@ -122,7 +125,7 @@ describe('DevlogBody', () => {
 });
 
 describe('DevlogEntryView', () => {
-  it('shows the update with its project, week, date and hours', () => {
+  it('shows the update with its project, number, date and hours', () => {
     render(
       <DevlogEntryView
         project={project}
@@ -133,11 +136,11 @@ describe('DevlogEntryView', () => {
     );
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Week 1 title' }),
+      screen.getByRole('heading', { level: 1, name: 'Update 1 title' }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Week 01')).toBeInTheDocument();
+    expect(screen.getByText('Kickoff')).toBeInTheDocument();
     expect(screen.getByText('January 8, 2027')).toBeInTheDocument();
-    expect(screen.getByText('12 hours this week')).toBeInTheDocument();
+    expect(screen.getByText('12 hours of work')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { level: 2, name: 'What changed' }),
     ).toBeInTheDocument();
@@ -158,9 +161,9 @@ describe('DevlogEntryView', () => {
 
     const pager = screen.getByRole('navigation', { name: 'Other updates' });
     const [previous, next] = within(pager).getAllByRole('link');
-    expectHref(previous, '/devlog/ue5-level/week-01/');
+    expectHref(previous, '/devlog/ue5-level/001-title/');
     expect(previous).toHaveAttribute('rel', 'prev');
-    expectHref(next, '/devlog/ue5-level/week-03/');
+    expectHref(next, '/devlog/ue5-level/003-title/');
     expect(next).toHaveAttribute('rel', 'next');
   });
 
@@ -205,7 +208,7 @@ describe('DevlogIndexView', () => {
       '/devlog/ue5-level/',
     );
     expect(
-      screen.getByRole('heading', { level: 3, name: 'Week 1 title' }),
+      screen.getByRole('heading', { level: 3, name: 'Update 1 title' }),
     ).toBeInTheDocument();
   });
 });

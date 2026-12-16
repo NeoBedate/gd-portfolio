@@ -179,7 +179,7 @@ export function webPageNode(options: PageNodeOptions): SchemaNode {
 }
 
 /**
- * A weekly devlog update. `url` is the update's absolute URL; the WebPage
+ * A devlog update. `url` is the update's absolute URL; the WebPage
  * node for the same URL must also be emitted, since this points at it.
  */
 export function devlogPostingNode(
