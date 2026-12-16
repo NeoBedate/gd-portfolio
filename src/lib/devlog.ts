@@ -4,9 +4,10 @@ import path from 'node:path';
 import matter from 'gray-matter';
 
 /**
- * Weekly development updates for a project that is still being built.
+ * Development updates for a project that is still being built.
  *
- * Each update is a Markdown file at `content/devlog/<project>/<slug>.md`.
+ * Each update is a Markdown file at `content/devlog/<project>/<slug>.md`,
+ * named with its number and a short title, like `001-the-vision.md`.
  * The folder name is the project's id, so an update can't be filed under
  * the wrong project by a typo in its frontmatter. Files whose name starts
  * with `_` (the template) are never read.
@@ -19,16 +20,20 @@ import matter from 'gray-matter';
 export interface DevlogEntry {
   /** Folder name under `content/devlog/`, e.g. `ue5-level`. */
   project: string;
-  /** File name without `.md`, e.g. `week-01`. Used in the URL. */
+  /** File name without `.md`, e.g. `001-the-vision`. Used in the URL. */
   slug: string;
-  /** Week number. 0 is the kickoff post (the plan, before any building). */
-  week: number;
+  /**
+   * Place in the project's run of updates, read from the file name and
+   * counted one by one whatever the time between them. 1 is the kickoff
+   * post (the plan, before any building).
+   */
+  number: number;
   title: string;
   /** Publication date, `YYYY-MM-DD`. */
   date: string;
   /** One or two sentences, shown in lists and in link previews. */
   summary: string;
-  /** Hours spent that week, when logged. */
+  /** Hours spent since the previous update, when logged. */
   hours?: number;
   draft: boolean;
   /** The Markdown body. */
@@ -45,6 +50,8 @@ interface DevlogOptions {
 export const DEVLOG_ROOT = path.join(process.cwd(), 'content/devlog');
 
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** An update's file name: its three-digit number, then a short title. */
+const UPDATE_NAME = /^(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
@@ -73,8 +80,11 @@ export function parseDevlogEntry(
   if (!KEBAB.test(project)) {
     fail('the project folder name must be lowercase-kebab-case');
   }
-  if (!KEBAB.test(slug)) {
-    fail('the file name must be lowercase-kebab-case');
+  const number = Number(UPDATE_NAME.exec(slug)?.[1] ?? 0);
+  if (number === 0) {
+    fail(
+      'the file name must be a three-digit number from 001 and a short title in lowercase-kebab-case, like 001-the-vision.md',
+    );
   }
 
   const { data, content } = matter(source);
@@ -101,11 +111,6 @@ export function parseDevlogEntry(
   }
   const date = rawDate as string;
 
-  const week: unknown = data.week;
-  if (typeof week !== 'number' || !Number.isInteger(week) || week < 0) {
-    fail('`week` must be a whole number, 0 or more');
-  }
-
   const hours: unknown = data.hours;
   if (hours !== undefined && (typeof hours !== 'number' || hours < 0)) {
     fail('`hours` must be a number, 0 or more, when given');
@@ -119,7 +124,7 @@ export function parseDevlogEntry(
   return {
     project,
     slug,
-    week: week as number,
+    number,
     title: text('title'),
     date,
     summary: text('summary'),
@@ -147,13 +152,13 @@ export function getDevlogProjects(options: DevlogOptions = {}): string[] {
 }
 
 /**
- * Newest first: by date, then by week for two updates on the same day, then
+ * Newest first: by date, then by number for two updates on the same day, then
  * by project and slug so the order never depends on the file system's.
  */
 function newestFirst(a: DevlogEntry, b: DevlogEntry): number {
   return (
     b.date.localeCompare(a.date) ||
-    b.week - a.week ||
+    b.number - a.number ||
     a.project.localeCompare(b.project) ||
     a.slug.localeCompare(b.slug)
   );
@@ -228,7 +233,7 @@ export function devlogProjectPath(project: string) {
   return `${DEVLOG_PATH}${project}/` as const;
 }
 
-/** Site path of an update, e.g. `/devlog/ue5-level/week-01/`. */
+/** Site path of an update, e.g. `/devlog/ue5-level/001-the-plan/`. */
 export function devlogEntryPath(entry: Pick<DevlogEntry, 'project' | 'slug'>) {
   return `${devlogProjectPath(entry.project)}${entry.slug}/` as const;
 }

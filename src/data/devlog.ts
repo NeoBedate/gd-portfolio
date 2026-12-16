@@ -1,5 +1,5 @@
 /**
- * Projects that publish weekly updates. Each `id` matches a folder under
+ * Projects that publish devlog updates. Each `id` matches a folder under
  * `content/devlog/`; a test fails if a folder has no entry here.
  *
  * Nothing shows on the site until the project's first update is published
@@ -23,9 +23,15 @@ const devlogProjects: DevlogProject[] = [
     // same value as the project's `slug` in projects.ts, so the updates at
     // /devlog/<id>/ and the case study at /portfolio/<slug>/ match.
     id: 'ue5-level',
-    name: 'UE5 personal level',
+    name: 'UE5 - Lantern Point',
     description:
-      'Weekly updates on a personal level built in Unreal Engine 5: what changed, the design decision behind it, and what comes next.',
+      'Updates on a personal level built in Unreal Engine 5 (Lantern Point): what changed, the design decision behind it, and what comes next.',
+  },
+  {
+    id: 'the-solar-century',
+    name: 'The Solar Century',
+    description:
+      'Updates on a personal project of mine, inspired by a childhood game (Millennium 2.2): the vision, the development and future plans.',
   },
 ];
 

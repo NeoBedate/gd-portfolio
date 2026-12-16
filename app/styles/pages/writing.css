@@ -401,7 +401,7 @@
   margin: 1.5rem 0;
 }
 
-/* Tables: weekly numbers in the devlog, comparisons in articles. Wide ones
+/* Tables: the numbers in the devlog, comparisons in articles. Wide ones
    scroll inside their own box rather than widening the page on a phone. */
 .prose table {
   display: block;

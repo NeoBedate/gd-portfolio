@@ -21,6 +21,8 @@ describe('devlog route', () => {
   it('has nothing at unknown or over-deep paths', () => {
     expect(resolveDevlogView(['not-a-project'])).toBeNull();
     expect(resolveDevlogView(['ue5-level', 'not-an-update'])).toBeNull();
-    expect(resolveDevlogView(['ue5-level', 'week-01', 'extra'])).toBeNull();
+    expect(
+      resolveDevlogView(['ue5-level', '001-the-plan', 'extra']),
+    ).toBeNull();
   });
 });

@@ -18,7 +18,7 @@ import {
 import { formatDate } from '@/lib/utils';
 
 import DevlogBody from './DevlogBody';
-import { weekLabel } from './DevlogList';
+import { updateLabel } from './DevlogList';
 
 interface DevlogEntryViewProps {
   project: DevlogProject;
@@ -27,7 +27,7 @@ interface DevlogEntryViewProps {
   next: DevlogEntry | null;
 }
 
-/** One weekly update: header, Markdown body, then links either side. */
+/** One update: header, Markdown body, then links either side. */
 export default function DevlogEntryView({
   project,
   entry,
@@ -61,7 +61,7 @@ export default function DevlogEntryView({
           <p className="devlog-kicker">
             <Link href={projectPath}>{project.name}</Link>
             <span aria-hidden="true">/</span>
-            <span>{weekLabel(entry.week)}</span>
+            <span>{updateLabel(entry.number)}</span>
             {entry.draft && <span className="devlog-draft">Draft</span>}
           </p>
           <h1 className="post-title">{entry.title}</h1>
@@ -70,7 +70,7 @@ export default function DevlogEntryView({
             <time dateTime={entry.date}>{formatDate(entry.date)}</time>
             {entry.hours !== undefined && (
               <span>
-                {entry.hours} {entry.hours === 1 ? 'hour' : 'hours'} this week
+                {entry.hours} {entry.hours === 1 ? 'hour' : 'hours'} of work
               </span>
             )}
           </p>
@@ -87,7 +87,7 @@ export default function DevlogEntryView({
                 rel="prev"
               >
                 <span className="devlog-pager-label">
-                  ← {weekLabel(previous.week)}
+                  ← {updateLabel(previous.number)}
                 </span>
                 <span className="devlog-pager-title">{previous.title}</span>
               </Link>
@@ -99,7 +99,7 @@ export default function DevlogEntryView({
                 rel="next"
               >
                 <span className="devlog-pager-label">
-                  {weekLabel(next.week)} →
+                  {updateLabel(next.number)} →
                 </span>
                 <span className="devlog-pager-title">{next.title}</span>
               </Link>

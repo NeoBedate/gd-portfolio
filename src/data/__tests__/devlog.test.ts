@@ -64,7 +64,7 @@ describe('devlog template', () => {
       path.join(DEVLOG_ROOT, '_template.md'),
       'utf8',
     );
-    const parsed = parseDevlogEntry('ue5-level', 'week-03', source);
+    const parsed = parseDevlogEntry('ue5-level', '003-first-jumps', source);
     expect(parsed.draft).toBe(true);
   });
 });
@@ -91,13 +91,13 @@ describe.skipIf(entries.length === 0)('devlog updates', () => {
     }
   });
 
-  it('never reuse a week number within a project', () => {
+  it('never reuse an update number within a project', () => {
     for (const project of folders) {
-      const weeks = entries
+      const numbers = entries
         .filter((entry) => entry.project === project)
-        .map((entry) => entry.week);
-      expect(new Set(weeks).size, `${project} repeats a week`).toBe(
-        weeks.length,
+        .map((entry) => entry.number);
+      expect(new Set(numbers).size, `${project} repeats a number`).toBe(
+        numbers.length,
       );
     }
   });

@@ -4,9 +4,9 @@ import { getDevlogProject } from '@/data/devlog';
 import { type DevlogEntry, devlogEntryPath } from '@/lib/devlog';
 import { formatDate } from '@/lib/utils';
 
-/** "Kickoff" for week 0, then "Week 01", "Week 02"… so the gutter lines up. */
-export function weekLabel(week: number): string {
-  return week === 0 ? 'Kickoff' : `Week ${String(week).padStart(2, '0')}`;
+/** "Kickoff" for the first update, then "Update 002", "Update 003"… */
+export function updateLabel(number: number): string {
+  return number === 1 ? 'Kickoff' : `Update ${String(number).padStart(3, '0')}`;
 }
 
 interface DevlogListProps {
@@ -18,7 +18,7 @@ interface DevlogListProps {
 }
 
 /**
- * Updates as dated rows, newest first: the week and date in the gutter, the
+ * Updates as dated rows, newest first: the number and date in the gutter, the
  * title and summary beside them. Shares the Writing list's styles, since
  * both are dated entries. A case-study page can render this with a
  * project's updates.
@@ -36,8 +36,8 @@ export default function DevlogList({
         <li key={`${entry.project}/${entry.slug}`}>
           <Link href={devlogEntryPath(entry)} className="writing-item">
             <span className="writing-meta">
-              <span className="writing-date devlog-week">
-                {weekLabel(entry.week)}
+              <span className="writing-date devlog-number">
+                {updateLabel(entry.number)}
                 {entry.draft && <span className="devlog-draft">Draft</span>}
               </span>
               <time className="writing-source" dateTime={entry.date}>
