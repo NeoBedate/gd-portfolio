@@ -8,7 +8,7 @@ Built on [mldangelo/personal-site](https://github.com/mldangelo/personal-site), 
 
 ## Running it locally
 
-Requires Node.js 20 or later.
+Requires Node.js 22 or later.
 
 ```bash
 npm install
