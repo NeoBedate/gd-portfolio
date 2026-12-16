@@ -5,7 +5,7 @@ import DevlogBody from '@/components/Devlog/DevlogBody';
 import DevlogEntryView from '@/components/Devlog/DevlogEntryView';
 import DevlogIndexView from '@/components/Devlog/DevlogIndexView';
 import DevlogList, { updateLabel } from '@/components/Devlog/DevlogList';
-import type { DevlogProject } from '@/data/devlog';
+import { type DevlogProject, getDevlogProject } from '@/data/devlog';
 import type { DevlogEntry } from '@/lib/devlog';
 
 /**
@@ -16,9 +16,13 @@ function expectHref(element: HTMLElement, path: string) {
   expect(element.getAttribute('href')?.replace(/\/?$/, '/')).toBe(path);
 }
 
+/** DevlogList looks names up in the real data, so take this one from there. */
+const PROJECT_NAME =
+  getDevlogProject('ue5-level')?.name ?? 'no entry for ue5-level';
+
 const project: DevlogProject = {
   id: 'ue5-level',
-  name: 'UE5 personal level',
+  name: PROJECT_NAME,
   description: 'Updates.',
 };
 
@@ -70,10 +74,10 @@ describe('DevlogList', () => {
 
   it('names the project only when asked', () => {
     const { rerender } = render(<DevlogList entries={[makeEntry(1)]} />);
-    expect(screen.queryByText('UE5 personal level')).not.toBeInTheDocument();
+    expect(screen.queryByText(PROJECT_NAME)).not.toBeInTheDocument();
 
     rerender(<DevlogList entries={[makeEntry(1)]} showProject />);
-    expect(screen.getByText('UE5 personal level')).toBeInTheDocument();
+    expect(screen.getByText(PROJECT_NAME)).toBeInTheDocument();
   });
 });
 
@@ -204,7 +208,7 @@ describe('DevlogIndexView', () => {
   it('groups updates under their project', () => {
     render(<DevlogIndexView groups={[{ project, entries: [makeEntry(1)] }]} />);
     expectHref(
-      screen.getByRole('link', { name: 'UE5 personal level' }),
+      screen.getByRole('link', { name: PROJECT_NAME }),
       '/devlog/ue5-level/',
     );
     expect(
