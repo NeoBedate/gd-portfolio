@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
   },
   trailingSlash: true,
 
+  // Keep `next dev` from adding its own notes to AGENTS.md
+  agentRules: false,
+
   // Turbopack configuration (used in development)
   turbopack: {
     resolveExtensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
@@ -21,6 +24,8 @@ const nextConfig: NextConfig = {
 
   // Experimental features
   experimental: {
+    // The other half of `agentRules`: upgrade reminders in AGENTS.md
+    agentUpgrade: false,
     optimizePackageImports: [
       '@fortawesome/react-fontawesome',
       '@fortawesome/fontawesome-svg-core',
