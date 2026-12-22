@@ -51,7 +51,7 @@
 }
 
 .lang-switch .lang-switch-key--current {
-  color: var(--color-on-accent);
+  color: var(--color-on-highlight);
 }
 
 .lang-switch-knob {
@@ -61,7 +61,7 @@
   left: 3px;
   width: calc(50% - 3px);
   border-radius: 1px;
-  background: var(--color-accent-fill);
+  background: var(--color-highlight);
   transition: translate var(--duration-normal) var(--ease-out);
 }
 

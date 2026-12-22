@@ -42,7 +42,6 @@ export const site = {
       'The CV is in English. To get it in Spanish, change the language in the menu',
     /** The same, under the CV button in the phone menu, above Language. */
     menuNote: 'In English. Change the language below',
-    linksLabel: 'CV in English (PDF):',
   },
   footer: {
     source: 'Source',

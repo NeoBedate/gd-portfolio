@@ -68,7 +68,7 @@
    take a line of its own. */
 .projects-section-title::before,
 .home-section-title::before,
-.about-section-heading-link > span:first-child::before,
+.about-section-heading-text::before,
 .experience-heading-text::before,
 .game-detail-section-title::before {
   content: '';

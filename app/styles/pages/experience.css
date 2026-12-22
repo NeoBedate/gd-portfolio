@@ -163,7 +163,7 @@
 
 .resume-present {
   font-weight: var(--font-weight-medium);
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
 }
 
 .resume-description,
@@ -222,7 +222,7 @@
 }
 
 .resume-points li::marker {
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
 }
 
 /* ========================================

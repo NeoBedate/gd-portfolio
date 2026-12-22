@@ -1,8 +1,9 @@
 /* ========================================
-   COLOR TOKENS: "Blockout" (Phase 5 redesign)
-   Greybox grey and white surfaces, like a level in
-   blockout; magenta is the one accent, the same hue
-   in both themes. Dark values: dark-mode.css.
+   COLOR TOKENS: "Blockout", warm palette
+   Cream paper and warm brown ink, like a level in
+   blockout. Two accents with separate jobs: mint for
+   what you can click, lilac for what stands out but
+   can't be clicked. Dark values: dark-mode.css.
    ======================================== */
 
 @theme {
@@ -11,67 +12,83 @@
      --color-bg     = raised surface (cards, header)
      --color-bg-alt = page background
      =================== */
-  --color-bg: #ffffff;
-  --color-bg-alt: #ececea;
-  --color-fg: #1f2125;
-  --color-fg-bold: #0e0f11;
-  --color-fg-light: #50535a;
+  --color-bg: #fffcf7;
+  --color-bg-alt: #f7f1e8;
+  --color-fg: #2b2521;
+  --color-fg-bold: #2b2521;
+  --color-fg-light: #574d45;
   /* Body text. Dark mode lifts it a step above --color-fg. */
   --color-text: var(--color-fg);
   --color-text-dim: var(--color-fg-light);
 
   /* ===================
-     ACCENT: magenta
-     Links, the current page, routes and anything you can click.
-     #a3159b is 5.7:1 on the page and 6.7:1 on white.
+     ACCENT: mint, the action colour
+     Links, buttons, hover and focus: anything you can click.
+     Mint itself disappears on cream, so here lines and text take a deep
+     green of the same hue: 5.4:1 on the page, 6:1 on a surface.
      =================== */
-  --color-accent: #a3159b;
-  --color-accent-hover: #85107e;
+  --color-accent: #187046;
+  --color-accent-hover: #0e4a2d;
 
-  /* Filled controls need their own pair. A link accent is tuned for contrast
-     against the page; reusing it as a button background can fail once the
-     accent lightens for dark mode, where the fill takes dark text instead. */
-  --color-accent-fill: #a3159b;
-  --color-accent-fill-hover: #8a1283;
-  --color-on-accent: #ffffff;
+  /* Filled controls are the real mint in both themes, with ink on it. Mint
+     is 1.4:1 on cream, so here an ink border draws their edge. */
+  --color-accent-fill: #99ddb3;
+  --color-accent-fill-hover: #7fcf9f;
+  --color-accent-fill-border: var(--color-fg-bold);
+  --color-on-accent: #2b2521;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 12%, transparent);
-  --color-accent-underline: color-mix(in srgb, var(--color-accent) 32%, transparent);
-  --color-accent-underline-strong: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  /* Underlines at full strength: thinned out, the green reads as grey. */
+  --color-accent-underline: var(--color-accent);
+  --color-accent-underline-strong: var(--color-accent);
   /* Frames and arrows around the case-study media. */
   --color-accent-border: color-mix(in srgb, var(--color-accent) 35%, transparent);
   /* The fill of the chevron, play and close icons. */
   --color-accent-dim: color-mix(in srgb, var(--color-accent) 16%, transparent);
 
   /* ===================
+     HIGHLIGHT: lilac
+     Whatever stands out but can't be clicked: job titles, labels, bullets,
+     drawings, and "you are here" (the current page, section or language).
+     5.7:1 on the page, 6.3:1 on a surface.
+     =================== */
+  --color-highlight: #7c4a96;
+  --color-on-highlight: #fffcf7;
+  /* Lilac as text. Its labels are small, so they take a stronger step than
+     the shapes: 7:1 or more on the page and on a surface, in both themes. */
+  --color-highlight-text: #65337d;
+  /* Tinted areas in the drawings. */
+  --color-highlight-dim: color-mix(in srgb, var(--color-highlight) 18%, transparent);
+
+  /* ===================
      SIGNAL
      Live values and status: open to work, the current role, the
-     marker on a timeline. Blockout keeps one hue, so the signal is
-     the accent, named apart so it can diverge later.
+     marker on a timeline. The same lilac, named apart so it can
+     diverge later.
      --color-signal      text-safe on the page (AA)
      --color-signal-mark graphic use only (dots, ticks, rules), 3:1+
      =================== */
-  --color-signal: var(--color-accent);
-  --color-signal-mark: #c026b8;
+  --color-signal: var(--color-highlight);
+  --color-signal-mark: var(--color-highlight);
 
   /* ===================
      BORDER COLORS
      Hairlines do the structural work, tinted with the ink.
      =================== */
-  --color-border: rgba(22, 23, 26, 0.14);
-  --color-border-bg: rgba(22, 23, 26, 0.08);
+  --color-border: rgba(43, 37, 33, 0.14);
+  --color-border-bg: rgba(43, 37, 33, 0.08);
 
   /* Structural hairlines sit near 1.5:1, which is fine for dividing
      content but not for the only visible edge of a control. Interactive
-     boundaries use this instead: 3.5:1 on the page, 4.2:1 on white. */
-  --color-control-border: #7a7c82;
-  --color-border-alt: rgba(22, 23, 26, 0.24);
+     boundaries use this instead: 3.7:1 on the page, 4.1:1 on a surface. */
+  --color-control-border: #857a6e;
+  --color-border-alt: rgba(43, 37, 33, 0.24);
 
   /* ===================
      SURFACE TOKENS
      =================== */
-  --color-surface-subtle: rgba(22, 23, 26, 0.035);
-  --color-surface-hover: rgba(22, 23, 26, 0.06);
-  --color-fg-muted: rgba(22, 23, 26, 0.55);
+  --color-surface-subtle: rgba(43, 37, 33, 0.04);
+  --color-surface-hover: rgba(43, 37, 33, 0.07);
+  --color-fg-muted: rgba(43, 37, 33, 0.55);
 
   /* ===================
      SEMANTIC COLORS
@@ -80,7 +97,7 @@
 
   /* The plan grid: a level drawn from above. 24px cells, faint enough
      that text reads straight over it. */
-  --grid-line: rgba(22, 23, 26, 0.06);
+  --grid-line: rgba(43, 37, 33, 0.05);
   --grid-cell: 24px;
 
   /* ===================
@@ -109,14 +126,14 @@
   /* The home hero's veil over the sizzle loop: heaviest behind the type.
      The hero takes the dark palette in both themes (dark-mode.css). At
      --veil-mid even the muted text holds 4.5:1 over a pure white frame. */
-  --color-media-veil: rgba(14, 15, 18, 0.94);
-  --color-media-veil-mid: rgba(14, 15, 18, 0.84);
-  --color-media-veil-soft: rgba(14, 15, 18, 0.4);
+  --color-media-veil: rgba(28, 25, 23, 0.94);
+  --color-media-veil-mid: rgba(28, 25, 23, 0.86);
+  --color-media-veil-soft: rgba(28, 25, 23, 0.55);
 
   /* ===================
      METRICS DRAWING
      Side views of a level's traversal rules, drawn on the page: ground in
-     the ink, jumps in the accent, and two colours of their own for a
+     the ink, jumps in the highlight, and two colours of their own for a
      banned gap and the roots that bridge a wide one. Both hold 3:1 or
      more against the page in either theme.
      =================== */

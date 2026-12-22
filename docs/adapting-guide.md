@@ -28,7 +28,7 @@ I recommend keeping the project running as you go (with `npm run dev`) to help c
 4. Modify the files in `src/content/en/` next, one per page, and their Spanish versions in `src/content/es/` (or remove Spanish).
 5. Modify the files in the `src/data/` directory.
 6. You've finished modifying >95% of the pages. Search through the rest of the files for references to `Michael` or `Angelo` and change values to your name.
-7. Change or remove the favicon in `public/favicon.ico` and images in `public/images/favicon/`. [This](https://realfavicongenerator.net/) website may be helpful.
+7. Change the initials in `scripts/icon-letters.html` and the tile's color in `scripts/build-icons.mjs`, then run `npm run icons` to redraw the favicon and the home-screen icons.
 8. (Optional) Customize the theme colors in `app/tailwind.css`. The site uses CSS custom properties (variables) for theming, which you can modify to match your brand.
 
 ### Deploy

@@ -5,6 +5,7 @@ import { featuredGames, philosophy, stats, strengths } from '@/content/en/home';
 import projects from '@/content/en/projects';
 
 import FeaturedGames from '../../Home/FeaturedGames';
+import GetInTouch from '../../Home/GetInTouch';
 import NumbersStrip from '../../Home/NumbersStrip';
 import WhatIBring from '../../Home/WhatIBring';
 
@@ -93,4 +94,20 @@ describe('WhatIBring', () => {
       expect(screen.getByText(strength.body)).toBeInTheDocument();
     }
   });
+});
+
+describe('GetInTouch', () => {
+  it.each([
+    ['en', 'Get in touch', '/contact'],
+    ['es', 'Hablemos', '/es/contact'],
+  ] as const)(
+    'ends the page with a way to reach me in %s',
+    (lang, label, href) => {
+      render(<GetInTouch lang={lang} />);
+
+      expect(
+        screen.getByRole('link', { name: new RegExp(label) }),
+      ).toHaveAttribute('href', href);
+    },
+  );
 });

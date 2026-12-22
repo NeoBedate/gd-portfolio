@@ -1,6 +1,6 @@
 /* ========================================
    CONTENT PAGE STYLES
-   About, Contact, Stats, and Not Found pages
+   Stats and Not Found pages
    ======================================== */
 
 /* Ink, not amber: hovering an entry is not a live value, and spending the
@@ -8,136 +8,6 @@
 
 /* Empty for entries that carry no marker; the column still holds so the
    spine stays straight down the list. */
-
-/* Contact starts at the top left of the grid, like every other page. */
-.contact-header {
-  margin-bottom: var(--spacing-10);
-}
-
-.contact-header .page-title {
-  margin-bottom: 0;
-}
-
-.contact-content {
-  max-width: 100%;
-}
-
-/* Email CTA block */
-.contact-email-block {
-  margin-bottom: var(--spacing-10);
-}
-
-.contact-email-container {
-  display: block;
-  margin-bottom: 0.75rem;
-}
-
-/* The address is the page's one instruction, so it is set as a
-   readout in mono rather than dressed up as a tinted button. */
-.contact-email-link {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  max-width: 100%;
-  padding: 0.875rem 0;
-  font-family: var(--font-mono);
-  font-size: clamp(var(--text-xl), 4vw, var(--text-3xl));
-  font-weight: var(--font-weight-medium);
-  letter-spacing: var(--tracking-tight);
-  line-height: var(--leading-tight);
-  color: var(--color-fg-bold);
-  background: transparent;
-  background-image: none;
-  border-radius: 0;
-  border-bottom: var(--rule-strong) solid var(--color-accent);
-  text-decoration: none;
-  /* A long address can overflow a 320px viewport, so it has to be allowed
-     to break, mid-token if necessary. */
-  overflow-wrap: anywhere;
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
-}
-
-.contact-email-link:hover {
-  background: transparent;
-  color: var(--color-accent);
-  border-bottom-color: var(--color-accent-hover);
-}
-
-/* Flex items default to min-width:auto and refuse to shrink below their
-   content, so the address has to opt in to the wrapping allowed above. */
-.contact-email-domain {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  color: var(--color-fg-bold);
-}
-
-.contact-hint {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: var(--tracking-wide);
-  color: var(--color-fg-light);
-  margin: 0;
-}
-
-/* Divider */
-.contact-divider {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-  color: var(--color-fg-light);
-  font-size: var(--text-sm);
-  max-width: 280px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.contact-divider::before,
-.contact-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--color-border);
-}
-
-/* Social icons - inline style */
-.contact-content > .icons {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 0;
-}
-
-.contact-content > .icons li {
-  padding: 0;
-}
-
-.contact-content > .icons li a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  color: var(--color-fg-light);
-  background: transparent;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.contact-content > .icons li a:hover {
-  background: var(--color-accent-light);
-  color: var(--color-accent);
-}
-
-@media (max-width: 639px) {
-  .contact-email-link {
-    padding: 0.625rem 0;
-  }
-}
 
 /* ========================================
    STATS PAGE
@@ -203,7 +73,7 @@
 
 /* The live reading — the same rule as the hero: amber means it moves. */
 .stat-live {
-  color: var(--color-signal);
+  color: var(--color-highlight-text);
 }
 
 .stats-source-note {
@@ -270,10 +140,6 @@
 }
 
 @media (max-width: 639px) {
-  .contact-email-link {
-    font-size: var(--text-lg);
-  }
-
   .stat-table-value {
     font-size: var(--text-md);
     white-space: normal;

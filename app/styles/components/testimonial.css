@@ -13,7 +13,7 @@
 .testimonial .testimonial-quote {
   margin: 0;
   padding: 0 0 0 1rem;
-  border-left: var(--rule-strong) solid var(--color-accent);
+  border-left: var(--rule-strong) solid var(--color-highlight);
   font-style: normal;
 }
 
@@ -28,12 +28,12 @@
 /* Curly quotes around the words, in the colour of the rule. */
 .testimonial-quote p::before {
   content: '“';
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
 }
 
 .testimonial-quote p::after {
   content: '”';
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
 }
 
 .testimonial-credit {
@@ -61,12 +61,12 @@
   margin-top: 0.35rem;
   font-size: var(--text-sm);
   background-image: linear-gradient(
-    transparent calc(100% - 1.5px),
-    var(--color-accent-underline) 1.5px
+    transparent calc(100% - 2px),
+    var(--color-accent-underline) 2px
   );
   background-size: 100% 100%;
 }
 
 .testimonial-source:hover {
-  background-image: linear-gradient(transparent calc(100% - 1.5px), var(--color-accent) 1.5px);
+  background-image: linear-gradient(transparent calc(100% - 2px), var(--color-accent) 2px);
 }

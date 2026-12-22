@@ -11,7 +11,9 @@
      goes to black on white regardless of the active theme. */
   :root,
   [data-theme='dark'],
-  [data-theme='light'] {
+  [data-theme='light'],
+  /* The hero sets its own dark palette on screen. */
+  .hero {
     --color-bg: #fff;
     --color-bg-alt: #fff;
     --color-fg: #000;
@@ -24,11 +26,15 @@
     --color-text-dim: #333;
     --color-control-border: #555;
     --color-accent-fill: #000;
+    --color-accent-fill-border: #000;
     --color-on-accent: #fff;
     --color-metric-no: #c4323a;
     --color-metric-roots: #8a5a2b;
     --color-accent: #000;
     --color-accent-hover: #000;
+    --color-highlight: #000;
+    --color-on-highlight: #fff;
+    --color-highlight-text: #000;
     --color-signal: #000;
     --color-signal-mark: #000;
     --color-border: rgba(0, 0, 0, 0.28);
@@ -54,6 +60,13 @@
     padding-top: 0;
   }
 
+  /* Browsers drop background colours on paper, so a solid tag would leave
+     its light text on white. */
+  .hero-open-badge {
+    color: #000;
+    background: none;
+  }
+
   /* Screen chrome has no meaning on paper. */
   body::before,
   .site-header,
@@ -63,8 +76,12 @@
   .section-nav,
   .resume-credits,
   .hero-bg,
-  .writing-rss-link,
-  .about-section-heading-hash {
+  .hero-sizzle,
+  .hero-sizzle-toggle,
+  .home-section-all,
+  .home-closing .button,
+  .contact-door-actions,
+  .writing-rss-link {
     display: none !important;
   }
 

@@ -85,7 +85,7 @@
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-wide);
   line-height: var(--leading-snug);
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
   text-wrap: balance;
 }
 
@@ -126,13 +126,14 @@
   gap: 0.45rem;
   margin-right: 0.35rem;
   padding: 0.15rem 0.5rem;
-  border: var(--rule) solid currentColor;
+  border: var(--rule) solid var(--color-signal);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-label);
   vertical-align: 0.15em;
-  color: var(--color-signal);
+  color: var(--color-on-highlight);
+  background: var(--color-signal);
 }
 
 .hero-open-badge::before {
@@ -140,10 +141,11 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: var(--radius-full);
-  background: var(--color-signal-mark);
+  background: currentColor;
 }
 
-.hero-open-facts {
+.hero-open-facts,
+.home-closing-facts {
   display: flex;
   flex-wrap: wrap;
   margin: 0.5rem 0 0;
@@ -155,7 +157,13 @@
   color: var(--color-fg-light);
 }
 
-.hero-open-facts li + li::before {
+.hero-open-facts li,
+.home-closing-facts li {
+  padding: 0;
+}
+
+.hero-open-facts li + li::before,
+.home-closing-facts li + li::before {
   content: '·';
   margin: 0 0.5rem;
 }
@@ -265,7 +273,7 @@
       var(--color-media-veil-mid) 55%,
       var(--color-media-veil-soft) 100%
     ),
-    linear-gradient(to right, var(--color-media-veil-soft), transparent 75%);
+    linear-gradient(to right, var(--color-media-veil-soft) 65%, transparent);
 }
 
 /* Pause / play: on the grid's right edge, level with the CTAs. */
@@ -360,7 +368,7 @@
 
 .home-section-header {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
   margin-bottom: 2rem;
@@ -378,13 +386,9 @@
   color: var(--color-fg-bold);
 }
 
+/* The same button as the header's CV and the resume's credits (.nav-cv). */
 .home-section-all {
   flex: none;
-  font-family: var(--font-mono);
-  font-size: var(--text-ui);
-  letter-spacing: var(--tracking-label);
-  text-decoration: none;
-  background-image: none;
 }
 
 /* Selected work: three game cards (components/game-card.css). */
@@ -438,7 +442,7 @@
 .home-philosophy {
   margin: 0 0 2rem;
   padding-left: 1rem;
-  border-left: var(--rule-strong) solid var(--color-accent);
+  border-left: var(--rule-strong) solid var(--color-highlight);
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--font-weight-medium);
@@ -522,7 +526,21 @@
   }
 
   .home-section-header {
+    gap: 0.5rem;
     margin-bottom: 1.5rem;
+  }
+
+  /* Shrunk like the resume's credits (experience.css), and without the
+     arrow, to clear the title in Spanish. */
+  .home-section-all {
+    height: 1.75rem;
+    padding: 0 0.45rem;
+    font-size: 10px;
+    letter-spacing: -0.03em;
+  }
+
+  .home-section-all > span {
+    display: none;
   }
 
   .home-section-title {
@@ -555,5 +573,28 @@
 
   .home-stat-value {
     font-size: var(--text-xl);
+  }
+}
+
+/* The end of the page: what I'm looking for beside the page's second lit
+   button, so the last thing before the footer is a way to reach me. */
+.home-closing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+}
+
+.home-closing-roles {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--color-fg-bold);
+}
+
+@media (max-width: 639px) {
+  .home-closing .button {
+    width: 100%;
   }
 }

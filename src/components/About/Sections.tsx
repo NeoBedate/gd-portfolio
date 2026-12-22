@@ -146,8 +146,10 @@ function getSectionClassName(title: string) {
   return variant ? `about-section ${variant}` : 'about-section';
 }
 
-function isLogSection(title: string) {
-  return sectionVariants[title] === LOG_VARIANT;
+/** The wide column: the log, with the websites under it. */
+function isInLogColumn(title: string) {
+  const variant = sectionVariants[title];
+  return variant === LOG_VARIANT || variant === LINKS_VARIANT;
 }
 
 function markdownOptionsFor(title: string) {
@@ -161,19 +163,11 @@ function AboutSectionView({ section }: { section: AboutSection }) {
   return (
     <section className={getSectionClassName(section.title)}>
       <h2>
-        {/* The id is on the link, not the heading: the link's top is the
-            text's, however many lines the title takes (a two-line title
-            rises above its heading box on wide screens). */}
-        <a
-          id={section.id}
-          href={`#${section.id}`}
-          className="about-section-heading-link"
-        >
-          <span>{section.title}</span>
-          <span className="about-section-heading-hash" aria-hidden="true">
-            #
-          </span>
-        </a>
+        {/* The id is on the text, not the heading: a two-line title rises
+            above its heading box on wide screens. */}
+        <span id={section.id} className="about-section-heading-text">
+          {section.title}
+        </span>
       </h2>
       <Markdown options={markdownOptionsFor(section.title)}>
         {section.body}
@@ -187,10 +181,11 @@ export default function AboutContent({
   navLabel = 'On this page',
 }: AboutContentProps) {
   const { intro, sections } = splitAboutMarkdown(markdown);
-  // The log takes most of the width and the other sections stack beside
-  // it; on narrower screens they follow it, in the same order.
-  const log = sections.filter((section) => isLogSection(section.title));
-  const others = sections.filter((section) => !isLogSection(section.title));
+  // The log and the websites under it take most of the width, and the other
+  // sections stack beside them; on narrower screens they follow, in the
+  // same order.
+  const log = sections.filter((section) => isInLogColumn(section.title));
+  const others = sections.filter((section) => !isInLogColumn(section.title));
   const ordered = [...log, ...others];
 
   return (

@@ -15,6 +15,7 @@
     "build": "next build && node scripts/set-html-lang.mjs",
     "cv": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-cv.mjs",
     "og": "node scripts/build-og.mjs",
+    "icons": "node scripts/build-icons.mjs",
     "start": "next start",
     "lint": "biome check .",
     "type-check": "tsc --noEmit",

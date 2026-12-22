@@ -4,25 +4,15 @@ import { describe, expect, it } from 'vitest';
 import AboutPage from '@/components/Pages/AboutPage';
 import type { Lang } from '@/lib/i18n';
 
-const LAYOUT: Record<Lang, { log: string; aside: string[]; menu: string }> = {
+const LAYOUT: Record<Lang, { log: string[]; aside: string[]; menu: string }> = {
   en: {
-    log: 'Historical shenanigans',
-    aside: [
-      'Non-gaming stuff',
-      'Life inspirations',
-      'I get around',
-      'Websites from People I Admire',
-    ],
+    log: ['Historical shenanigans', 'Websites from People I Admire'],
+    aside: ['Non-gaming stuff', 'Life inspirations', 'I get around'],
     menu: 'On this page',
   },
   es: {
-    log: 'Mis batallitas',
-    aside: [
-      'Más allá de los videojuegos',
-      'Lo que me inspira',
-      'Por el mundo',
-      'Webs de gente que admiro',
-    ],
+    log: ['Mis batallitas', 'Webs de gente que admiro'],
+    aside: ['Más allá de los videojuegos', 'Lo que me inspira', 'Por el mundo'],
     menu: 'En esta página',
   },
 };
@@ -33,19 +23,15 @@ const titles = (root: Element) =>
 describe.each(['en', 'es'] as const)('the About page in %s', (lang) => {
   const { log, aside, menu } = LAYOUT[lang];
 
-  it('sets the log apart and stacks the other sections beside it', () => {
+  it('sets the log and the websites apart and stacks the other sections beside them', () => {
     const { container } = render(<AboutPage lang={lang} />);
 
     const logColumn = container.querySelector('.about-log');
     const asideColumn = container.querySelector('.about-aside');
     expect(logColumn).not.toBeNull();
     expect(asideColumn).not.toBeNull();
-    // The heading-link "#" is hidden from the accessible name but not
-    // from textContent.
-    expect(titles(logColumn as Element)).toEqual([`${log}#`]);
-    expect(titles(asideColumn as Element)).toEqual(
-      aside.map((title) => `${title}#`),
-    );
+    expect(titles(logColumn as Element)).toEqual(log);
+    expect(titles(asideColumn as Element)).toEqual(aside);
   });
 
   it('lists the sections in the menu in the order the page shows them', () => {
@@ -54,7 +40,7 @@ describe.each(['en', 'es'] as const)('the About page in %s', (lang) => {
     const links = within(
       screen.getByRole('navigation', { name: menu }),
     ).getAllByRole('link');
-    expect(links.map((link) => link.textContent)).toEqual([log, ...aside]);
+    expect(links.map((link) => link.textContent)).toEqual([...log, ...aside]);
   });
 
   it('shows each admired website its full address, on hover and to screen readers', () => {

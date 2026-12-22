@@ -99,7 +99,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-ui);
   line-height: var(--leading-snug);
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
 }
 
 /* The body: Home's facts, Portfolio's overview. */
@@ -136,7 +136,7 @@
   left: 0;
   width: 0.35rem;
   height: 0.35rem;
-  background: var(--color-accent);
+  background: var(--color-highlight);
 }
 
 @media (max-width: 639px) {
