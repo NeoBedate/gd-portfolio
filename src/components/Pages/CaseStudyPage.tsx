@@ -43,7 +43,7 @@ export function caseStudyStaticParams(): Array<{ slug: string }> {
   return getCaseStudies().map(({ slug }) => ({ slug }));
 }
 
-/** "Game · Role", e.g. for the page title. */
+/** "Game · Role": the page's name in its structured data. */
 function caseStudyTitle(project: ProjectDetails): string {
   return `${project.name.trim()} · ${project.position}`;
 }
@@ -80,7 +80,8 @@ export function caseStudyMetadata(slug: string, lang: Lang): Metadata {
   const project = localizeProject(found, lang);
 
   return createPageMetadata({
-    title: caseStudyTitle(project),
+    // The role is in the description and the share image, not here.
+    title: project.searchName ?? project.name.trim(),
     description: caseStudyDescription(project, lang),
     path: caseStudyPath(slug),
     lang,
