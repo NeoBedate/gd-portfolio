@@ -88,17 +88,14 @@ describe('parseDevlogEntry', () => {
     ).toThrow(/project folder/);
   });
 
-  it.each([
-    '001 - The Plan',
-    '001',
-    '1-the-plan',
-    '000-the-plan',
-    'the-plan',
-  ])('rejects the file name "%s"', (slug) => {
-    expect(() => parseDevlogEntry('ue5-level', slug, entry(base))).toThrow(
-      /file name must be a three-digit number/,
-    );
-  });
+  it.each(['001 - The Plan', '001', '1-the-plan', '000-the-plan', 'the-plan'])(
+    'rejects the file name "%s"',
+    (slug) => {
+      expect(() => parseDevlogEntry('ue5-level', slug, entry(base))).toThrow(
+        /file name must be a three-digit number/,
+      );
+    },
+  );
 });
 
 describe('reading content/devlog', () => {
