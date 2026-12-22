@@ -38,7 +38,6 @@ export const site: SiteText = {
     tooltip:
       'El CV está en español. Para tenerlo en inglés, cambia el idioma en el menú',
     menuNote: 'En español. Cambia el idioma abajo',
-    linksLabel: 'CV en español (PDF):',
   },
   footer: {
     source: 'Código fuente',

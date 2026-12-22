@@ -17,7 +17,7 @@ export default function FeaturedGames({ lang = 'en' }: { lang?: Lang }) {
         </h2>
         <Link
           href={localizePath('/portfolio', lang)}
-          className="home-section-all"
+          className="nav-cv home-section-all"
         >
           {text.allProjects} <span aria-hidden="true">→</span>
         </Link>

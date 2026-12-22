@@ -87,9 +87,9 @@
 }
 
 .section-nav-link[aria-current] {
-  border-color: var(--color-accent-fill);
-  background-color: var(--color-accent-fill);
-  color: var(--color-on-accent);
+  border-color: var(--color-highlight);
+  background-color: var(--color-highlight);
+  color: var(--color-on-highlight);
 }
 
 .section-nav-link:focus-visible {

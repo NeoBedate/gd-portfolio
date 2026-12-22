@@ -197,8 +197,8 @@ export const cvLocales: Record<CvLang, CvLocale> = {
 };
 
 const AVAILABILITY: Record<CvLang, string> = {
-  en: 'Based in Madrid, open to remote or hybrid work and to relocating within the EU, from January 2027.',
-  es: 'Vivo en Madrid y estoy abierto a trabajo en remoto o híbrido y a trasladarme dentro de la UE, a partir de enero de 2027.',
+  en: 'Based in Madrid, open to remote or hybrid work and to relocating within the EU, from the end of January 2027.',
+  es: 'Vivo en Madrid y estoy abierto a trabajo en remoto o híbrido y a trasladarme dentro de la UE, a partir de finales de enero de 2027.',
 };
 
 const TMNT = 'Teenage Mutant Ninja Turtles: Mutants Unleashed';

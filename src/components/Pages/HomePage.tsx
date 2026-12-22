@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import FeaturedGames from '@/components/Home/FeaturedGames';
+import GetInTouch from '@/components/Home/GetInTouch';
 import NumbersStrip from '@/components/Home/NumbersStrip';
 import Testimonials from '@/components/Home/Testimonials';
 import WhatIBring from '@/components/Home/WhatIBring';
@@ -60,6 +61,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
       <NumbersStrip lang={lang} />
       <WhatIBring lang={lang} />
       <Testimonials lang={lang} />
+      <GetInTouch lang={lang} />
     </PageWrapper>
   );
 }

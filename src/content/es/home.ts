@@ -31,6 +31,8 @@ export const labels: HomeLabels = {
     byTheNumbers: 'En cifras',
     whatIBring: 'Qué aporto',
     testimonials: 'Lo que dicen mis compañeros',
+    openToWork: 'Qué busco',
+    getInTouch: 'Hablemos',
   },
   testimonial: {
     at: 'en',

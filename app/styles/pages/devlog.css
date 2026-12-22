@@ -42,7 +42,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   letter-spacing: var(--tracking-wide);
-  color: var(--color-signal);
+  color: var(--color-highlight-text);
   border: var(--rule) solid var(--color-signal);
   border-radius: var(--radius-xs);
 }

@@ -8,7 +8,7 @@ const openToWork: OpenToWork = {
     'Madrid',
     'En remoto o híbrido',
     'Traslado, idealmente dentro de la UE',
-    'Desde enero de 2027',
+    'Desde finales de enero de 2027',
   ],
   details: [
     {
@@ -27,7 +27,7 @@ const openToWork: OpenToWork = {
     },
     {
       label: 'Disponibilidad',
-      value: 'Desde enero de 2027; antes, a convenir',
+      value: 'Desde finales de enero de 2027; antes, a convenir',
     },
   ],
 };

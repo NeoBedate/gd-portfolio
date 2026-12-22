@@ -24,7 +24,7 @@ const openToWork: OpenToWork = {
     'Madrid',
     'Remote or hybrid',
     'Relocation, ideally within the EU',
-    'From January 2027',
+    'From the end of January 2027',
   ],
   details: [
     {
@@ -40,7 +40,10 @@ const openToWork: OpenToWork = {
       label: 'Languages',
       value: 'Spanish (native), English (professional working proficiency)',
     },
-    { label: 'Available', value: 'From January 2027, earlier by agreement' },
+    {
+      label: 'Available',
+      value: 'From the end of January 2027, earlier by agreement',
+    },
   ],
 };
 

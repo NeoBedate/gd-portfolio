@@ -239,10 +239,11 @@
 }
 
 .nav-link.active {
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
 }
 
 .nav-link.active::after {
+  background: var(--color-highlight);
   transform: scaleX(1);
 }
 
@@ -502,10 +503,13 @@
 }
 
 .site-menu-home:hover,
-.site-menu-link:hover,
+.site-menu-link:hover {
+  color: var(--color-accent);
+}
+
 .site-menu-home.active,
 .site-menu-link.active {
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
 }
 
 /* The current page keeps the bar's underline. */
@@ -516,7 +520,7 @@
   bottom: 0.3rem;
   left: 0;
   height: var(--rule-strong);
-  background: var(--color-accent);
+  background: var(--color-highlight);
 }
 
 .site-menu-home:focus-visible,

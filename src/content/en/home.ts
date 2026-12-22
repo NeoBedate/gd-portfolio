@@ -52,6 +52,8 @@ export const labels = {
     byTheNumbers: 'By the numbers',
     whatIBring: 'What I bring',
     testimonials: 'What colleagues say',
+    openToWork: 'Open to work',
+    getInTouch: 'Get in touch',
   },
   /** Around each quote. The quotes themselves are in `../testimonials.ts`. */
   testimonial: {

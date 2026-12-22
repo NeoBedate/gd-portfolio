@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
-import EmailLink from '@/components/Contact/EmailLink';
-import OpenToWork from '@/components/Contact/OpenToWork';
-import CvLinks from '@/components/Template/CvLinks';
+import Door from '@/components/Contact/Door';
+import CvButton from '@/components/Template/CvButton';
 import PageWrapper from '@/components/Template/PageWrapper';
 import TrackedLink from '@/components/Template/TrackedLink';
 import { analyticsEvents } from '@/data/analytics';
 import contact from '@/data/contact';
-import type { Lang } from '@/lib/i18n';
+import profile from '@/data/profile.json';
+import { type Lang, localizePath } from '@/lib/i18n';
+import { homeContent, openToWorkFor } from '@/lib/localized';
 import { createPageMetadata } from '@/lib/metadata';
 import { t } from '@/lib/ui';
 
@@ -24,40 +26,82 @@ const linkedIn = contact.find((item) => item.label === 'LinkedIn');
 
 export default function ContactPage({ lang }: { lang: Lang }) {
   const text = t(lang);
+  const { fullTime, freelance, direct } = text.contact;
+  const { currently } = homeContent(lang);
 
   return (
     <PageWrapper mainClassName="page-main--contact" lang={lang}>
-      {/* From 1024 px the title and the ways to reach me take the left six
-          columns, Open to work the right six (contact.css). */}
       <section className="contact-page">
-        <div className="contact-content">
-          <header className="contact-header">
-            <h1 className="page-title">{text.contact.title}</h1>
-          </header>
+        <header className="contact-header">
+          <h1 className="page-title">{text.contact.title}</h1>
+          <p className="contact-intro">{text.contact.intro}</p>
+        </header>
 
-          <div className="contact-email-block">
-            <EmailLink />
-            <p className="contact-hint">{text.contact.responseTime}</p>
-            {linkedIn ? (
-              <p className="contact-alt">
-                {text.contact.findMeOn}{' '}
-                <TrackedLink
-                  href={linkedIn.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  event={analyticsEvents.linkedIn}
-                  eventData={{ from: 'contact' }}
-                >
-                  LinkedIn
-                  <span className="sr-only"> {text.opensInNewTab}</span>
-                </TrackedLink>
-              </p>
-            ) : null}
-            <CvLinks className="contact-alt" from="contact" lang={lang} />
-          </div>
+        {/* Side by side from 1024 px, stacked below (contact.css). */}
+        <div className="contact-doors">
+          <Door
+            door="full-time"
+            text={fullTime}
+            details={openToWorkFor(lang).details}
+          >
+            <CvButton
+              lang={lang}
+              from="contact"
+              className="button button-secondary"
+              tooltipAlign="start"
+            >
+              {text.cv.download}
+            </CvButton>
+          </Door>
+
+          <Door
+            door="freelance"
+            text={freelance}
+            details={[
+              ...freelance.services,
+              {
+                label: freelance.rightNow,
+                value: currently.map((item) => item.text).join(' · '),
+              },
+              freelance.available,
+            ]}
+          >
+            <Link
+              href={localizePath('/portfolio', lang)}
+              className="button button-secondary"
+            >
+              {text.hero.seeWork}
+            </Link>
+          </Door>
         </div>
 
-        <OpenToWork lang={lang} />
+        <p className="contact-direct">
+          {direct.writeTo}{' '}
+          <TrackedLink
+            href={`mailto:${profile.email}`}
+            event={analyticsEvents.email}
+            eventData={{ from: 'contact' }}
+          >
+            {profile.email}
+          </TrackedLink>
+          {linkedIn ? (
+            <>
+              {' '}
+              {direct.findMeOn}{' '}
+              <TrackedLink
+                href={linkedIn.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                event={analyticsEvents.linkedIn}
+                eventData={{ from: 'contact' }}
+              >
+                LinkedIn
+                <span className="sr-only"> {text.opensInNewTab}</span>
+              </TrackedLink>
+            </>
+          ) : null}
+          . {direct.responseTime}
+        </p>
       </section>
     </PageWrapper>
   );

@@ -38,9 +38,9 @@
   line-height: 1.6;
 }
 
-/* The sections on the page's columns. From 1024 px the log takes nine and
-   the other sections stack in the last three; below, they follow the log
-   at full width, in the menu's order. */
+/* The sections on the page's columns. From 1024 px the log and the
+   websites under it take nine and the other sections stack in the last
+   three; below, they follow at full width, in the menu's order. */
 .about-body {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
@@ -69,42 +69,11 @@
   text-wrap: balance;
 }
 
-/* The link carries the section's id. The root's scroll-padding clears the
+/* The text carries the section's id. The root's scroll-padding clears the
    header and the menu (reset.css), and this sets the title's text a
    spacing-4 under them. */
-.about-content .about-section-heading-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
+.about-section-heading-text {
   scroll-margin-top: var(--spacing-4);
-  color: inherit;
-  text-decoration: none;
-}
-
-.about-content .about-section-heading-link:hover,
-.about-content .about-section-heading-link:focus-visible {
-  color: var(--color-fg-bold);
-  text-decoration: none;
-}
-
-.about-section-heading-link:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 4px;
-  border-radius: var(--radius-xs);
-}
-
-.about-section-heading-hash {
-  opacity: 0;
-  color: var(--color-fg-muted);
-  transform: translateY(-1px);
-  transition:
-    opacity var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.about-section:hover .about-section-heading-hash,
-.about-content .about-section-heading-link:focus-visible .about-section-heading-hash {
-  opacity: 1;
 }
 
 .about-content ul {
@@ -120,7 +89,7 @@
 }
 
 .about-content li::marker {
-  color: var(--color-accent);
+  color: var(--color-highlight-text);
 }
 
 .about-content a {
@@ -185,7 +154,7 @@
   box-sizing: border-box;
   width: 7px;
   height: 7px;
-  border: var(--rule) solid var(--color-accent);
+  border: var(--rule) solid var(--color-highlight);
   background: var(--color-bg-alt);
 }
 
@@ -278,15 +247,8 @@
     grid-column: 10 / span 3;
   }
 
-  .about-aside .about-section + .about-section {
+  .about-section + .about-section {
     margin-top: var(--spacing-12);
-  }
-
-  /* In the last columns, against the page's edge, the address opens
-     leftwards from the column's end. */
-  .site-link-tooltip {
-    left: auto;
-    right: 0;
   }
 
   /* A title that takes two lines rises into the space above it, so its

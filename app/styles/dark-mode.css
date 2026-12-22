@@ -3,54 +3,62 @@
    Supports both system preference and manual toggle
    ======================================== */
 
-/* Blockout at night: the editor viewport. Graphite page, lifted
-   surfaces, and the same magenta, lifted for contrast. */
+/* Blockout at night: a warm brown-black page, lifted surfaces, cream
+   text, and the same mint and lilac at full strength. */
 [data-theme='dark'],
 /* The home hero sits on dark footage in both themes, so it borrows the
    whole dark palette in light mode too. */
 .hero {
   /* Core colors */
-  --color-bg: #222327;
-  --color-bg-alt: #18191c;
-  --color-fg: #d9dbe0;
-  --color-fg-bold: #f3f4f6;
-  --color-fg-light: #a3a7b0;
+  --color-bg: #2a2521;
+  --color-bg-alt: #1c1917;
+  --color-fg: #f1e8d9;
+  --color-fg-bold: #f1e8d9;
+  --color-fg-light: #bcb0a4;
 
-  --color-text: #e8e9ec;
-  --color-text-dim: #9a9da5;
+  --color-text: #f1e8d9;
+  --color-text-dim: #bcb0a4;
 
   /* Overlay colors for dark mode */
   --color-overlay-darker: rgba(0, 0, 0, 0.6);
 
-  /* Accent: #f08af0 is 8:1 on the page and 7.2:1 on a surface. It is too
-     light to sit behind white text, so filled controls take dark ink (8.2:1). */
-  --color-accent: #f08af0;
-  --color-accent-hover: #f6aaf6;
-  --color-accent-fill: #f08af0;
-  --color-accent-fill-hover: #f6aaf6;
-  --color-on-accent: #16171a;
+  /* Accent: mint, 11:1 on the page. It is as bright as the cream text, so
+     links inside a paragraph need their underline to stand out. Filled
+     controls take dark ink. */
+  --color-accent: #99ddb3;
+  --color-accent-hover: #b8ebca;
+  --color-accent-fill: #99ddb3;
+  --color-accent-fill-hover: #b8ebca;
+  --color-accent-fill-border: var(--color-control-border);
+  --color-on-accent: #1c1917;
   --color-accent-light: color-mix(in srgb, var(--color-accent) 18%, transparent);
-  --color-accent-underline: color-mix(in srgb, var(--color-accent) 40%, transparent);
-  --color-accent-underline-strong: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  --color-accent-underline: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  --color-accent-underline-strong: color-mix(in srgb, var(--color-accent) 75%, transparent);
 
-  --grid-line: rgba(255, 255, 255, 0.045);
+  /* Highlight: lilac, 5.6:1 on the page and 4.9:1 on a surface. */
+  --color-highlight: #b27ece;
+  --color-on-highlight: #1c1917;
+  --color-highlight-text: #cba5e0;
+  --color-highlight-dim: color-mix(in srgb, var(--color-highlight) 18%, transparent);
 
-  /* Signal: the accent, as in light mode. */
-  --color-signal: var(--color-accent);
-  --color-signal-mark: #e85ee4;
+  --grid-line: rgba(241, 232, 217, 0.045);
 
-  /* 3.9:1 against the page, 3.5:1 on a surface. */
-  --color-control-border: #74767d;
+  /* Signal: the highlight, as in light mode. */
+  --color-signal: var(--color-highlight);
+  --color-signal-mark: var(--color-highlight);
+
+  /* 4.2:1 against the page, 3.6:1 on a surface. */
+  --color-control-border: #857a70;
 
   /* Borders */
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-border-bg: rgba(255, 255, 255, 0.07);
-  --color-border-alt: rgba(255, 255, 255, 0.2);
+  --color-border: rgba(241, 232, 217, 0.14);
+  --color-border-bg: rgba(241, 232, 217, 0.08);
+  --color-border-alt: rgba(241, 232, 217, 0.23);
 
   /* Semantic surface tokens */
-  --color-surface-subtle: rgba(255, 255, 255, 0.04);
-  --color-surface-hover: rgba(255, 255, 255, 0.07);
-  --color-fg-muted: rgba(255, 255, 255, 0.5);
+  --color-surface-subtle: rgba(241, 232, 217, 0.04);
+  --color-surface-hover: rgba(241, 232, 217, 0.07);
+  --color-fg-muted: rgba(241, 232, 217, 0.5);
 
   /* Metrics drawing: the banned-gap red and the roots, lifted for ink. */
   --color-metric-no: #f2686e;
@@ -93,13 +101,13 @@
 /* Link underlines — scoped to `p` to match base/links.css */
 [data-theme='dark'] p a:not(.hero-highlight, .nav-cv) {
   background-image: linear-gradient(
-    transparent calc(100% - 1.5px),
-    var(--color-accent-underline) 1.5px
+    transparent calc(100% - 2px),
+    var(--color-accent-underline) 2px
   );
 }
 
 [data-theme='dark'] p a:not(.hero-highlight, .nav-cv):hover {
-  background-image: linear-gradient(transparent calc(100% - 1.5px), var(--color-accent) 1.5px);
+  background-image: linear-gradient(transparent calc(100% - 2px), var(--color-accent) 2px);
 }
 
 /* Prose links use text-decoration only, no background-image */

@@ -5,7 +5,7 @@ import { analyticsEvents } from '@/data/analytics';
 import { LANGS } from '@/lib/i18n';
 
 import ContactIcons from '../../Contact/ContactIcons';
-import CvLinks from '../../Template/CvLinks';
+import Footer from '../../Template/Footer';
 import TrackedLink from '../../Template/TrackedLink';
 
 describe('TrackedLink', () => {
@@ -76,7 +76,7 @@ describe('TrackedLink', () => {
   it.each(LANGS)(
     'counts each CV download with its version, language and place (%s)',
     (lang) => {
-      render(<CvLinks from="footer" lang={lang} />);
+      render(<Footer lang={lang} />);
 
       for (const cv of cvDownloadsFor(lang)) {
         fireEvent.click(screen.getByRole('link', { name: cv.label }));
