@@ -9,7 +9,15 @@ export default defineConfig({
     globals: false,
     setupFiles: ['./vitest.setup.tsx'],
     include: ['**/__tests__/**/*.{ts,tsx}', '**/*.{test,spec}.{ts,tsx}'],
-    exclude: ['node_modules', '.next', 'build', 'out', '_parked'],
+    exclude: [
+      '**/node_modules/**',
+      '.next',
+      'build',
+      'out',
+      '_parked',
+      // Local agent worktrees hold full copies of the repo, tests included
+      '.claude/**',
+    ],
     sequence: {
       shuffle: true,
     },
