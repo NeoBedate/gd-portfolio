@@ -5,12 +5,7 @@
  */
 
 export type ProjectLinkKind =
-  | 'steam'
-  | 'itch'
-  | 'youtube'
-  | 'doc'
-  | 'press'
-  | 'other';
+  'steam' | 'itch' | 'youtube' | 'doc' | 'press' | 'other';
 
 /** A link out: a store page, a video, a document, press coverage… */
 export interface ProjectLink {

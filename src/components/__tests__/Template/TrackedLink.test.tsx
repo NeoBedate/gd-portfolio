@@ -73,20 +73,21 @@ describe('TrackedLink', () => {
     ).not.toThrow();
   });
 
-  it.each(
-    LANGS,
-  )('counts each CV download with its version, language and place (%s)', (lang) => {
-    render(<CvLinks from="footer" lang={lang} />);
+  it.each(LANGS)(
+    'counts each CV download with its version, language and place (%s)',
+    (lang) => {
+      render(<CvLinks from="footer" lang={lang} />);
 
-    for (const cv of cvDownloadsFor(lang)) {
-      fireEvent.click(screen.getByRole('link', { name: cv.label }));
-      expect(track).toHaveBeenLastCalledWith('CV download', {
-        cv: cv.label,
-        lang,
-        from: 'footer',
-      });
-    }
-  });
+      for (const cv of cvDownloadsFor(lang)) {
+        fireEvent.click(screen.getByRole('link', { name: cv.label }));
+        expect(track).toHaveBeenLastCalledWith('CV download', {
+          cv: cv.label,
+          lang,
+          from: 'footer',
+        });
+      }
+    },
+  );
 
   it('counts LinkedIn and email clicks from the footer icons, not GitHub', () => {
     render(<ContactIcons />);

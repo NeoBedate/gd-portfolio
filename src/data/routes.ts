@@ -3,12 +3,7 @@ import { t } from '@/lib/ui';
 import { AUTHOR_NAME } from '@/lib/utils';
 
 type NavKey =
-  | 'about'
-  | 'experience'
-  | 'portfolio'
-  | 'archive'
-  | 'contact'
-  | 'devlog';
+  'about' | 'experience' | 'portfolio' | 'archive' | 'contact' | 'devlog';
 
 export interface Route {
   /** The English label. Use {@link routeLabel} to show it. */
