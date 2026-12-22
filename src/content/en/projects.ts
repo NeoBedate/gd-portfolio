@@ -64,6 +64,11 @@ export interface ProjectDetails {
   endDate?: string;
   publishingDate?: string;
   name: string;
+  /**
+   * The case study's browser and search title, where `name` is too long: with
+   * my name after it, search results cut off at about 60 characters.
+   */
+  searchName?: string;
   /** What the game goes by where space is short, e.g. 'Dragons' on the next-project button. */
   shortName?: string;
   studio?: string;
@@ -392,6 +397,7 @@ const data: ProjectDetails[] = [
     endDate: '2024-08-15',
     publishingDate: '2024-10-18',
     name: 'Teenage Mutant Ninja Turtles: Mutants Unleashed',
+    searchName: 'TMNT: Mutants Unleashed',
     shortName: 'TMNT',
     studio: 'AHEARTFULOFGAMES',
     overview:
@@ -1189,6 +1195,7 @@ const data: ProjectDetails[] = [
     endDate: '2022-03-15',
     publishingDate: '2022-09-23',
     name: 'DreamWorks Dragons: Legends of the Nine Realms ',
+    searchName: 'Dragons: Legends of the Nine Realms',
     shortName: 'Dragons',
     studio: 'AHEARTFULOFGAMES',
     overview:
@@ -1482,6 +1489,7 @@ const data: ProjectDetails[] = [
     endDate: '2021-03-15',
     publishingDate: '2021-06-01',
     name: "DreamWorks Spirit: Lucky's Big Adventure",
+    searchName: "Spirit: Lucky's Big Adventure",
     shortName: 'Spirit',
     studio: 'AHEARTFULOFGAMES',
     overview:

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 import { LANG_TAG, LANGS, langFromPath, switchLangPath } from '@/lib/i18n';
 import { t } from '@/lib/ui';
 
@@ -17,6 +18,12 @@ export default function LanguageSwitch() {
   const current = langFromPath(pathname);
   const other = LANGS.find((lang) => lang !== current) ?? current;
   const goTo = t(other).languageSwitch.goTo;
+
+  // The root layout is shared by both languages and stays mounted across the
+  // switch, so <html lang> has to follow the page from here.
+  useEffect(() => {
+    document.documentElement.lang = LANG_TAG[current];
+  }, [current]);
 
   return (
     <Link

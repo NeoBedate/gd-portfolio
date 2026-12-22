@@ -45,9 +45,7 @@ describe('case-study pages', () => {
   it('give each page its own title, description and canonical URL', () => {
     const metadata = caseStudyMetadata(TMNT, 'en');
 
-    expect(metadata.title).toBe(
-      'Teenage Mutant Ninja Turtles: Mutants Unleashed · Lead Level Designer',
-    );
+    expect(metadata.title).toBe('TMNT: Mutants Unleashed');
     expect(metadata.description).toMatch(
       /^Lead Level Designer on Teenage Mutant Ninja Turtles: Mutants Unleashed\. Led a team of 4/,
     );

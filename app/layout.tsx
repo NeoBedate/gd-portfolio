@@ -67,8 +67,9 @@ export default function RootLayout({
     >
       <head>
         {/* CSP-safe theme initialization - prevents flash on load. It also
-            marks Spanish pages (/es/…) as such: the root layout is shared by
-            both languages, so the static <html lang> is the English default. */}
+            marks Spanish pages (/es/…) as such where the HTML doesn't already:
+            the root layout is shared by both languages, so it renders "en" and
+            `scripts/set-html-lang.mjs` corrects the built Spanish files. */}
         <Script id="theme-init" strategy="beforeInteractive">
           {`(function(){try{var p=window.location.pathname;if(p==='/es'||p.indexOf('/es/')===0){document.documentElement.lang='es'}}catch(e){}try{var t=window.localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t)}else if(window.matchMedia('(prefers-color-scheme:dark)').matches){document.documentElement.setAttribute('data-theme','dark')}else{document.documentElement.setAttribute('data-theme','light')}}catch(e){}})();`}
         </Script>
