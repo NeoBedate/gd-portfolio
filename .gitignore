@@ -56,3 +56,6 @@ nohup.out
 
 # Parked pages (local only, not deployed)
 _parked/
+
+# Claude Code worktrees and local settings (Biome and Prettier skip them too)
+.claude/
