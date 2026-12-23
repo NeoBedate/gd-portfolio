@@ -34,7 +34,9 @@ export default function ContactPage({ lang }: { lang: Lang }) {
       <section className="contact-page">
         <header className="contact-header">
           <h1 className="page-title">{text.contact.title}</h1>
-          <p className="contact-intro">{text.contact.intro}</p>
+          <div className="page-intro">
+            <p>{text.contact.intro}</p>
+          </div>
         </header>
 
         {/* Side by side from 1024 px, stacked below (contact.css). */}

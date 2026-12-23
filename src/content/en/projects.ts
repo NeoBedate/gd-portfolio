@@ -393,7 +393,7 @@ const data: ProjectDetails[] = [
     cardImage: '/images/home/featured-tmnt.webp',
     dimensions: '3D',
     genre: 'Action platformer',
-    startDate: '2022-03-15',
+    startDate: '2023-01-15',
     endDate: '2024-08-15',
     publishingDate: '2024-10-18',
     name: 'Teenage Mutant Ninja Turtles: Mutants Unleashed',
@@ -1200,7 +1200,7 @@ const data: ProjectDetails[] = [
     studio: 'AHEARTFULOFGAMES',
     overview:
       'A 3D platformer with isometric(ish) view where we take control of Thunder and explore vastly different realms while collecting new allies and fighting powerful dragons.',
-    position: 'Senior Level Designer & Production',
+    position: 'Level Designer & Production',
     summary:
       "When we started 'Dragons' I focused my professional responsibilities within the company on level design, along with mentoring a junior level designer, while still carrying some aspects of project production. Furthermore, I took charge of localization efforts and coordinated with external Production to bring the game to 20+ languages and ship it on time.",
     highlights: [

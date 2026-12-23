@@ -283,7 +283,7 @@ describe('CaseStudyPage: the template', () => {
     expect(fact('Publisher')).toBe('Outright Games');
     expect(fact('Engine')).toBe('Unity');
     expect(fact('Released')).toBe('Oct 2024');
-    expect(fact('On the project')).toBe('Mar 2022 – Aug 2024');
+    expect(fact('On the project')).toBe('Jan 2023 – Aug 2024');
     expect(fact('Platforms')).toContain('Nintendo Switch');
     expect(fact('Genre')).toBe('3D · Action platformer');
     expect(fact('Tech stack')).toBe(

@@ -6,19 +6,7 @@
    ======================================== */
 
 .contact-header {
-  margin-bottom: var(--spacing-8);
-}
-
-.contact-header .page-title {
-  margin-bottom: 1rem;
-}
-
-.contact-intro {
-  max-width: 44rem;
-  margin: 0;
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-  text-wrap: pretty;
+  margin-bottom: var(--spacing-10);
 }
 
 .contact-doors {
@@ -101,10 +89,6 @@
 }
 
 @media (max-width: 639px) {
-  .contact-intro {
-    font-size: var(--text-md);
-  }
-
   .contact-door {
     padding: 1.25rem;
   }
