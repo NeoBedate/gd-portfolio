@@ -22,7 +22,7 @@ export const experience = {
    */
   summary: [
     'I design action spaces for console games: traversal, combat arenas and cameras.',
-    `In my ${profile.professionalYears} years in the industry I've shipped 3 console games for DreamWorks and Nickelodeon IPs (published by Outright Games), and I led the level design team that delivered 40 levels for TMNT: Mutants Unleashed. At AHEARTFULOFGAMES I worked a double role in design and production, from Jira pipelines to the day-to-day with external clients, while the studio grew from 6 to 31 people.`,
+    `In my ${profile.professionalYears} years in the industry I've shipped 3 console games for DreamWorks and Nickelodeon IPs (published by Outright Games) on PC, PlayStation, Xbox and Nintendo Switch, and I led the level design team that delivered 40 levels for TMNT: Mutants Unleashed. At AHEARTFULOFGAMES I worked a double role in design and production, from Jira pipelines to the day-to-day with external clients, while the studio grew from 6 to 31 people.`,
     "I've also taught game design at university to 300+ students, and these days I consult on game and level design for an unannounced 3D action game (under NDA).",
   ],
   skills: 'Skills',
@@ -106,7 +106,7 @@ export const companies: CompanyDetails[] = [
     startDate: '2013-07-18',
     endDate: '2015-10-29',
     name: 'Unusual Wonder',
-    description: `I started my journey in video games as an intern for 11 months, performing Level Designer tasks during most of that period. After that time, I was promoted to Junior Game Designer and started working on Fútbol Cuatro Fantasy (previously Epic Eleven) for the remainder of my time in the company, expanding further my responsibilities as designer and learning art and code from several seniors.`,
+    description: `I started my journey in video games as an intern for 11 months, performing Level Designer tasks during most of that period. After that time, I was promoted to Junior Game Designer and started working on Fútbol Cuatro Fantasy (previously Epic Eleven) for the remainder of my time in the company, expanding further my responsibilities as designer and learning art and code from several seniors. It's also where I got my experience in mobile development: free-to-play monetization, screen flows to communicate scope, whiteboxing levels in Unity, balancing economies before and after release, and analyzing feedback to introduce new features.`,
   },
   {
     id: '01_pelta',
@@ -141,6 +141,15 @@ export const skillGroups: SkillGroup[] = [
       'Level flowcharts',
       'Puzzles',
       'Open-world maps',
+    ],
+  },
+  {
+    name: 'Game Design',
+    skills: [
+      'F2P monetization',
+      'Economy balancing',
+      'Screen flows',
+      'Feedback analysis',
     ],
   },
   {

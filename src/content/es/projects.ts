@@ -107,7 +107,7 @@ const projects: Record<string, ProjectTranslation> = {
       'Dirigí un equipo de 4 level designers y el escalado de los flujos de producción para crear 40 niveles.',
       'Diseñé el 30 % de los niveles del juego y supervisé directamente el resto.',
       'Desarrollé un sistema de documentación para mejorar la calidad del feedback entre los clientes internos y externos y el equipo de diseño de niveles.',
-      'Apoyé a Producción y QA con una implantación exitosa en Jira de nuestro calendario de producción y del pipeline de creación de niveles.',
+      'Apoyé a Producción y QA con una implantación exitosa en Jira de nuestro calendario de producción y del pipeline de creación de niveles, para un equipo de más de 25 personas.',
     ],
     team: '31 personas',
     roleDetail: 'Equipo de diseño de niveles de 4 personas, incluido yo',
@@ -721,7 +721,7 @@ const projects: Record<string, ProjectTranslation> = {
     summary:
       'Hice a la vez de Game Designer y Producer mientras nos llevábamos la producción a casa y sacábamos adelante el proyecto durante la pandemia de COVID. Me ocupé de la localización, las tareas del proyecto, las reuniones con el cliente externo, la UI y, junto a otro diseñador, el diseño de niveles.',
     highlights: [
-      'Creé los flujos de producción y dirigí el día a día del equipo, gestionando los hitos y el reporting a stakeholders internos y externos.',
+      'Creé los flujos de producción en Hack N Plan para un equipo de más de 10 personas y dirigí el día a día, gestionando los hitos y el reporting a stakeholders internos y externos.',
       'Fui mentor de artistas y game designers, generé confianza con los equipos de Arte y Programación y ayudé a cultivar una cultura sana en la empresa.',
       'Compartí el diseño de niveles con otro diseñador y me hice cargo del mapa del mundo: desarrollé la funcionalidad desde el concepto hasta la implementación final.',
       'Creé varios puzles de traversal, animales y coleccionables para poblar el mapa del mundo.',

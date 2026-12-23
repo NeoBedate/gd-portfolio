@@ -16,7 +16,7 @@ export const experience: ExperienceText = {
   description: `Trayectoria completa de ${AUTHOR_NAME}: AHEARTFULOFGAMES, CEU San Pablo, U-TAD, Gamelearn, Unusual Wonder.`,
   summary: [
     'Diseño espacios de acción para juegos de consola: traversal, arenas de combate y cámaras.',
-    `En mis ${profile.professionalYears} años en la industria he lanzado 3 juegos de consola con licencias de DreamWorks y Nickelodeon (publicados por Outright Games), y dirigí el equipo de diseño de niveles que entregó los 40 niveles de TMNT: Mutants Unleashed. En AHEARTFULOFGAMES tuve un doble rol en diseño y producción, de los pipelines en Jira al día a día con clientes externos, mientras el estudio crecía de 6 a 31 personas.`,
+    `En mis ${profile.professionalYears} años en la industria he lanzado 3 juegos de consola con licencias de DreamWorks y Nickelodeon (publicados por Outright Games) en PC, PlayStation, Xbox y Nintendo Switch, y dirigí el equipo de diseño de niveles que entregó los 40 niveles de TMNT: Mutants Unleashed. En AHEARTFULOFGAMES tuve un doble rol en diseño y producción, de los pipelines en Jira al día a día con clientes externos, mientras el estudio crecía de 6 a 31 personas.`,
     'También he enseñado diseño de videojuegos en la universidad a más de 300 alumnos, y ahora hago consultoría de diseño de juego y de niveles en un juego de acción 3D sin anunciar (bajo NDA).',
   ],
   skills: 'Habilidades',
@@ -43,7 +43,7 @@ export const companyDescriptions: Record<string, string> = {
   '03_gamelearn':
     'Esta empresa usaba videojuegos para formar a empleados en campos como la negociación, los recursos humanos, la gestión del tiempo o la fidelización de clientes, entre muchos otros. Durante mi año allí ayudé a portar un juego antiguo para mejorar su UX y a desarrollar los procesos para crear juegos mucho más rápido y con mejor tecnología.',
   '02_unusualwonder':
-    'Empecé en los videojuegos con 11 meses de prácticas, haciendo tareas de Level Designer durante la mayor parte de ese tiempo. Después me ascendieron a Junior Game Designer y trabajé en Fútbol Cuatro Fantasy (antes Epic Eleven) el resto de mi etapa en la empresa, ampliando mis responsabilidades como diseñador y aprendiendo arte y programación de varios seniors.',
+    'Empecé en los videojuegos con 11 meses de prácticas, haciendo tareas de Level Designer durante la mayor parte de ese tiempo. Después me ascendieron a Junior Game Designer y trabajé en Fútbol Cuatro Fantasy (antes Epic Eleven) el resto de mi etapa en la empresa, ampliando mis responsabilidades como diseñador y aprendiendo arte y programación de varios seniors. También fue donde adquirí mi experiencia en desarrollo para móviles: monetización free-to-play, flujos de pantallas para comunicar el alcance, whiteboxing de niveles en Unity, equilibrio de economías antes y después del lanzamiento y análisis de feedback para introducir nuevas funcionalidades.',
   '01_pelta':
     'Una comunidad informal de aspirantes a desarrolladores que se juntaron para pasarlo bien y aprender a hacer juegos, en paralelo a los otros trabajos que tuve en esa época.',
 };
@@ -51,6 +51,7 @@ export const companyDescriptions: Record<string, string> = {
 /** Skill group names, by the English name in `../en/experience.ts`. */
 export const skillGroupNames: Record<string, string> = {
   'Level Design': 'Diseño de niveles',
+  'Game Design': 'Diseño de juego',
   Production: 'Producción',
   Leadership: 'Liderazgo',
 };
@@ -66,6 +67,10 @@ export const skillNames: Record<string, string> = {
   'Level flowcharts': 'Diagramas de flujo',
   Puzzles: 'Puzles',
   'Open-world maps': 'Mapas de mundo abierto',
+  'F2P monetization': 'Monetización F2P',
+  'Economy balancing': 'Equilibrio de economías',
+  'Screen flows': 'Flujos de pantallas',
+  'Feedback analysis': 'Análisis de feedback',
   'Jira pipelines': 'Pipelines en Jira',
   Scheduling: 'Planificación',
   Documentation: 'Documentación',

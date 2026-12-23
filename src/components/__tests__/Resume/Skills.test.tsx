@@ -45,6 +45,7 @@ describe('Skills', () => {
     ).toBeInTheDocument();
     expect(groupTitles()).toEqual([
       'Diseño de niveles',
+      'Diseño de juego',
       'Producción',
       'Liderazgo',
     ]);
