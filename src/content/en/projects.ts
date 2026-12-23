@@ -409,7 +409,7 @@ const data: ProjectDetails[] = [
       'Led a team of 4 level designers and a scale-up in production workflows to produce 40 levels.',
       "Authored 30% of the game's levels and directly supervised the rest.",
       'Developed a documentation system to increase feedback quality between internal and external clients, and the Level Design team.',
-      'Supported Production and QA through a successful Jira implementation of our Production schedule and level creation pipeline.',
+      'Supported Production and QA through a successful Jira implementation of our Production schedule and level creation pipeline, for a team of 25+ people.',
     ],
     images: [
       '/images/projects/12_tmnt/tmnt-mu-title.webp',
@@ -1498,7 +1498,7 @@ const data: ProjectDetails[] = [
     summary:
       'I doubled as Game Designer and Producer while taking the production home and pushing through the COVID Pandemic. I handled localization, project tasks, external client meetings, UI tasks and, with another designer, level design.',
     highlights: [
-      'Built production workflows and led day-to-day operations within the team, managing milestones and reporting to internal and external stakeholders.',
+      'Built production workflows on Hack N Plan for a team of 10+ people and led day-to-day operations, managing milestones and reporting to internal and external stakeholders.',
       'Mentored artists and game designers alike, built trust with the Art & Code teams and helped to nurture a healthy culture within the company.',
       'Shared level design with another designer, and took ownership of the world map: developed the feature from concept to final implementation.',
       'Created several traversal puzzles, animals and collectibles, populating the world map.',
