@@ -10,6 +10,9 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + var(--sticky-bar-height, 0px));
+    /* Keep the scrollbar's room on pages too short to scroll (Contact on a
+       tall window), so the layout doesn't shift from page to page. */
+    scrollbar-gutter: stable;
   }
 
   /* The section menu reports its own height (SectionNav). It sticks one

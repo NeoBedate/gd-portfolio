@@ -418,7 +418,7 @@ function levelDesignCv(lang: CvLang): CvVariant {
           },
           {
             name: DRAGONS,
-            role: 'Senior Level Designer & Production',
+            role: 'Level Designer & Production',
             bullets: [text.dragonsAuthored, text.dragonsKit, text.dragonsLoc],
           },
           {
@@ -458,7 +458,7 @@ function productionCv(lang: CvLang): CvVariant {
           },
           {
             name: DRAGONS,
-            role: 'Production & Senior Level Designer',
+            role: 'Production & Level Designer',
             bullets: [text.dragonsLoc, text.dragonsKit, text.dragonsMentor],
           },
           {
