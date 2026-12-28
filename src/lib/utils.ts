@@ -16,10 +16,10 @@ export const CREDITS_URL = profile.creditsUrl;
  * The portrait. Used for JSON-LD `image`, where the value should be a picture
  * of the person, not a designed card.
  */
-export const SITE_IMAGE_PATH = '/images/me.png';
+export const SITE_IMAGE_PATH = '/images/me.webp';
 export const SITE_IMAGE_DIMENSIONS = {
-  width: 256,
-  height: 256,
+  width: 640,
+  height: 640,
 } as const;
 
 /** The site's headline: the three roles, most important first. */
