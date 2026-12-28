@@ -214,15 +214,15 @@
   height: auto;
 }
 
-/* The source portrait sits on a white field; pulled down a little so it
-   doesn't out-shine the name on the dark veil. */
+/* A touch under full brightness, so the name stays the brightest thing on
+   the dark veil; it comes up to full on hover. */
 .hero-portrait img {
-  filter: brightness(0.82) contrast(1.05);
+  filter: brightness(0.95);
   transition: filter var(--duration-normal) var(--ease-out);
 }
 
 .hero-portrait:hover img {
-  filter: brightness(0.95) contrast(1);
+  filter: brightness(1);
 }
 
 @media (min-width: 640px) {

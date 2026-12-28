@@ -72,15 +72,6 @@
   background: var(--color-bg-alt);
 }
 
-/* Portrait — soften the white field for dark mode.
-   Scoped with :where() so it carries zero specificity and cannot override
-   the per-context treatments in home.css and footer.css. Unscoped, this rule
-   won on source order and silently reduced the hero portrait to
-   brightness(0.85), discarding its greyscale entirely. */
-[data-theme='dark'] :where(.theme-portrait) img {
-  filter: brightness(0.85);
-}
-
 /* Course rows, tool and skill tags, and the contact readout are all
    transparent and hairline-bounded in the base styles now, and the tokens
    above already carry their dark values. The filled backgrounds and heavy
