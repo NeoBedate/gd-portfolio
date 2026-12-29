@@ -15,6 +15,8 @@ import TrackedLink from './TrackedLink';
 
 const linkedIn = contact.find((item) => item.label === 'LinkedIn');
 
+const [leadRole, ...otherRoles] = AUTHOR_HEADLINE.split(' · ');
+
 export default function Hero({ lang = 'en' }: { lang?: Lang }) {
   const text = t(lang);
   const { heroTagline, currently } = homeContent(lang);
@@ -32,7 +34,12 @@ export default function Hero({ lang = 'en' }: { lang?: Lang }) {
         <div className="hero-primary">
           <h1 className="hero-title">
             <span className="hero-name">{profile.name}</span>
-            <span className="hero-headline">{AUTHOR_HEADLINE}</span>
+            {/* Too narrow for one line, it breaks at the first dot (home.css). */}
+            <span className="hero-headline">
+              {leadRole}
+              <span className="hero-headline-break"> · </span>
+              {otherRoles.join(' · ')}
+            </span>
           </h1>
           <p className="hero-tagline">
             {heroTagline.before}

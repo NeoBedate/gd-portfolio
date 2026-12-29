@@ -31,8 +31,8 @@
 
 /* The page's columns: the portrait takes the first 3 of 12 from 1024 px
    and 2 of 6 from 640 px, the text the rest, top-aligned so the name sits
-   level with the portrait. On phones the portrait, one column wide, goes
-   above the name. */
+   level with the portrait. On phones the portrait takes 1 of 3 and only
+   the name sits beside it (see HERO: RESPONSIVE). */
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
@@ -87,6 +87,16 @@
   line-height: var(--leading-snug);
   color: var(--color-highlight-text);
   text-wrap: balance;
+}
+
+/* Where the three don't fit on one line (they run about 32rem wide), the
+   lead role takes its own and the dot after it hides. */
+@container (max-width: 33rem) {
+  .hero-headline-break {
+    display: block;
+    height: 0;
+    overflow: hidden;
+  }
 }
 
 /* Tagline: reading size, as wide as the text's columns. */
@@ -162,10 +172,23 @@
   padding: 0;
 }
 
-.hero-open-facts li + li::before,
-.home-closing-facts li + li::before {
+/* Every fact carries its dot in front, and the list hangs out to the left
+   by a dot's width and clips it: the dot never shows at the start of a
+   line, however the facts wrap. */
+.hero-open-facts,
+.home-closing-facts {
+  --dot-width: 1.5rem;
+
+  margin-left: calc(-1 * var(--dot-width));
+  clip-path: inset(0 0 0 var(--dot-width));
+}
+
+.hero-open-facts li::before,
+.home-closing-facts li::before {
   content: '·';
-  margin: 0 0.5rem;
+  display: inline-block;
+  width: var(--dot-width);
+  text-align: center;
 }
 
 .hero-currently {
@@ -309,50 +332,97 @@
    HERO: RESPONSIVE
    ======================================== */
 
-/* Stacked: the portrait goes above the name, small enough that the name
-   and headline still make the first screen. One line would leave the name
-   too small here, so it takes two, the surnames together on the second:
-   sized so they just fit (8.2 ems), which leaves no room for the first
-   name too. */
+/* The name sits beside the portrait here too, a word to a line, and the
+   three lines stand as tall as the portrait. Everything else runs the full
+   width under the two. */
 @media (max-width: 639px) {
   .hero {
-    padding: 2.5rem 0 2rem;
+    padding: 2rem 0;
   }
 
+  /* The portrait and the text share one row, so the name can indent past
+     the portrait while the rest starts back at the left margin. */
+  .hero-portrait,
+  .hero-primary {
+    grid-row: 1;
+  }
+
+  /* Above the text's box, which covers it. */
+  .hero-portrait {
+    z-index: 1;
+  }
+
+  /* 100cqi is the grid's width, so --portrait is one of its columns: the
+     portrait's side. Three lines at 0.92 come out as tall as it, from the
+     top of the capitals to the last baseline, at 1/2.54 of that. */
   .hero-name {
-    font-size: min(var(--text-display), 100cqi / 8.5);
-    white-space: normal;
-    text-wrap: balance;
-  }
+    --portrait: calc((100cqi - 2 * var(--grid-gutter)) / 3);
 
-  .hero-tagline {
-    font-size: var(--text-md);
+    display: grid;
+    align-content: center;
+    height: var(--portrait);
+    margin-left: calc(var(--portrait) + 1rem);
+    font-size: calc(var(--portrait) / 2.54);
+    white-space: normal;
   }
 
   .hero-headline {
+    margin-top: 1.25rem;
     font-size: var(--text-base);
   }
 
-  .hero-cta {
-    display: grid;
+  .hero-tagline {
+    font-size: var(--text-base);
+    line-height: 1.55;
   }
 
-  /* The CV's link sits in a wrapper that holds its tooltip: the wrapper
-     takes the row, the link fills it. */
+  .hero-open {
+    font-size: var(--text-base);
+  }
+
+  /* See my work takes a row. LinkedIn and the CV share the next with the
+     loop's toggle, whose place at the right is kept clear. */
+  .hero-cta {
+    --toggle-space: calc(2.75rem + 0.75rem);
+
+    position: relative;
+    margin-top: 1.5rem;
+    padding-right: var(--toggle-space);
+  }
+
+  .hero-cta > * {
+    flex: 1 1 auto;
+  }
+
+  .hero-cta .button-secondary {
+    padding-inline: 0.75rem;
+  }
+
+  .hero-cta > .button-primary {
+    flex: none;
+    width: calc(100% + var(--toggle-space));
+  }
+
+  /* The CV's link sits in a wrapper that holds its tooltip: the link fills
+     the wrapper, and the tooltip hangs from the whole block, where it has
+     the width it needs. */
+  .hero-cta .cv-button {
+    position: static;
+  }
+
   .hero-cta .cv-button > .button {
     flex: 1;
   }
 
-  /* Stacked, the text spans the width: one even veil. The toggle moves to
-     the top corner beside the portrait, where the full-width CTAs aren't. */
+  /* The text spans the width: one even veil. */
   .hero-sizzle::after {
     background: var(--color-media-veil-mid);
   }
 
+  /* As tall as the buttons it shares the row with. */
   .hero-sizzle-toggle {
-    top: 1rem;
-    right: 0;
-    bottom: auto;
+    bottom: 2rem;
+    height: 2.875rem;
   }
 }
 
